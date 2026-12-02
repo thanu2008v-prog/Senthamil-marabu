@@ -76,6 +76,10 @@ jobs:
       - name: robots.txt — AI சேகரிப்பி மறுப்பு (SECURITY.md)
         run: |
           printf 'User-agent: GPTBot\nDisallow: /\n\nUser-agent: ChatGPT-User\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: anthropic-ai\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: PerplexityBot\nDisallow: /\n\nUser-agent: Bytespider\nDisallow: /\n\nUser-agent: *\nAllow: /\n' > build/site/robots.txt
+      - name: noai meta — ஒவ்வொரு பக்கத்திலும் AI பயிற்சி மறுப்பு (SECURITY.md)
+        run: |
+          find build/site -name '*.html' -print0 | xargs -0 -r sed -i '0,/<head[^>]*>/s//&<meta name="robots" content="noai, noimageai">/'
+          grep -rL 'content="noai' --include='*.html' build/site | head -5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/site
