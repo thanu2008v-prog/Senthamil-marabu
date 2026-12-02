@@ -80,7 +80,7 @@ jobs:
         run: |
           find build/site -name '*.html' -print0 | xargs -0 -r sed -i '0,/<head[^>]*>/s//&<meta name="robots" content="noai, noimageai">/'
           grep -rL 'content="noai' --include='*.html' build/site | head -5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: build/site
   deploy:
