@@ -103,7 +103,7 @@ jobs:
           pip install .
           cd /tmp && python -c "import senthamil_marabu as sm; assert sm.info()['sutras'] == 1602"
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: senthamil-build
           path: |
