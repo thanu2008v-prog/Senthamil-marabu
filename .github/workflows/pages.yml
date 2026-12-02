@@ -51,7 +51,6 @@ jobs:
             /CONTRIBUTING.md
             /datapackage.json
             /ai_console.py
-            /hfst-3.12.2.4b0.tar.gz
             /index.html
             /install_tamil_font.bat
             /install_tamil_font.ps1
