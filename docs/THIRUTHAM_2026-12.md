@@ -80,20 +80,20 @@
 
 ## மாற்றிய கோப்புகள்
 
-- `alavai/alavai.jsonl`
+- `.github/workflows/pages.yml`
+- `.github/workflows/validate.yml`
+- `data/sutras/ezhuthu/othu-01.jsonl`
 - `data/sutras/ezhuthu/othu-03.jsonl`
-- `data/sutras/ezhuthu/othu-04.jsonl`
-- `data/sutras/ezhuthu/othu-05.jsonl`
-- `data/sutras/ezhuthu/othu-06.jsonl`
-- `data/sutras/ezhuthu/othu-07.jsonl`
+- `data/sutras/ezhuthu/othu-08.jsonl`
 - `data/sutras/ezhuthu/othu-09.jsonl`
 - `data/sutras/porul/othu-01.jsonl`
 - `data/sutras/porul/othu-02.jsonl`
-- `data/sutras/porul/othu-05.jsonl`
-- `data/sutras/porul/othu-07.jsonl`
+- `data/sutras/porul/othu-03.jsonl`
+- `data/sutras/porul/othu-06.jsonl`
 - `data/sutras/porul/othu-08.jsonl`
 - `data/sutras/porul/othu-09.jsonl`
 - `data/sutras/sol/othu-01.jsonl`
+- `data/sutras/sol/othu-02.jsonl`
 - `data/sutras/sol/othu-03.jsonl`
 - `data/sutras/sol/othu-04.jsonl`
 - `data/sutras/sol/othu-05.jsonl`
@@ -102,20 +102,12 @@
 - `data/sutras/sol/othu-08.jsonl`
 - `data/sutras/sol/othu-09.jsonl`
 - `data_v2/ezhuthu/othu-01.jsonl`
-- `data_v2/ezhuthu/othu-02.jsonl`
 - `data_v2/ezhuthu/othu-03.jsonl`
-- `data_v2/ezhuthu/othu-04.jsonl`
-- `data_v2/ezhuthu/othu-05.jsonl`
-- `data_v2/ezhuthu/othu-06.jsonl`
-- `data_v2/ezhuthu/othu-07.jsonl`
 - `data_v2/ezhuthu/othu-08.jsonl`
 - `data_v2/ezhuthu/othu-09.jsonl`
-- `data_v2/porul/othu-01.jsonl`
 - `data_v2/porul/othu-02.jsonl`
 - `data_v2/porul/othu-03.jsonl`
-- `data_v2/porul/othu-05.jsonl`
 - `data_v2/porul/othu-06.jsonl`
-- `data_v2/porul/othu-07.jsonl`
 - `data_v2/porul/othu-08.jsonl`
 - `data_v2/porul/othu-09.jsonl`
 - `data_v2/sol/othu-01.jsonl`
@@ -127,13 +119,8 @@
 - `data_v2/sol/othu-07.jsonl`
 - `data_v2/sol/othu-08.jsonl`
 - `data_v2/sol/othu-09.jsonl`
-- `docs/THOGUPPU.md`
-- `pothu/AMAIPPU_PARVAI.tsv`
-- `pothu/pothu.jsonl`
-- `schema/example.v2.ezhu62.json`
-- `senthamil_marabu/data/pothu.jsonl`
-- `senthamil_marabu/data/sutras.jsonl`
-- `sources/ethu_654.json`
-- `sources/moolam.json`
+- `docs/THIRUTHAM_2026-12.md`
+- `sources/kaandigai_live.json`
 - `sources/urai.json`
 - `sources/urai_live.json`
+- `sources/urai_sol_othu02-09.json`

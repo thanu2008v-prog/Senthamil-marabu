@@ -357,7 +357,7 @@ with tempfile.TemporaryDirectory() as d:
     (d / "sari.py").write_text(SARI, "utf-8")
     shutil.copy(OUT / NOOL_F, d / NOOL_F)
     good = d / "a.md"
-    good.write_text(f"{q('ezhuthu', 7)} மற்றும் «முப்பஃ தென்ப» (எழு. 1) மற்றும் «நாள்முன் … தொழில்நிலைக் கிளவிக்கு» (எழு. 247)", "utf-8")
+    good.write_text(f"{q('ezhuthu', 7)} மற்றும் «முப்பஃ தென்ப» (எழு. 1) மற்றும் «நாண்முன் … தொழினிலைக் கிளவிக்கு» (எழு. 247)", "utf-8")
     r = subprocess.run([sys.executable, "-I", str(d / "sari.py"), str(good), str(d / NOOL_F)], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
     badf = d / "b.md"
