@@ -51,7 +51,6 @@ jobs:
             /CONTRIBUTING.md
             /datapackage.json
             /ai_console.py
-            /hfst-3.12.2.4b0.tar.gz
             /index.html
             /install_tamil_font.bat
             /install_tamil_font.ps1
@@ -74,6 +73,9 @@ jobs:
         run: |
           python karuvi/build.py
           python scripts/build_site.py
+      - name: robots.txt — AI சேகரிப்பி மறுப்பு (SECURITY.md)
+        run: |
+          printf 'User-agent: GPTBot\nDisallow: /\n\nUser-agent: ChatGPT-User\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: anthropic-ai\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: PerplexityBot\nDisallow: /\n\nUser-agent: Bytespider\nDisallow: /\n\nUser-agent: *\nAllow: /\n' > build/site/robots.txt
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/site

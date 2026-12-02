@@ -1,16 +1,16 @@
 {
  "round_trip_bad": [],
  "size": {
-  "unicode_cp": 125989,
-  "utf8": 346699,
-  "utf16": 251978,
-  "marabu_units": 80340,
-  "ezhuthu": 64706,
-  "tamil_cp": 110355
+  "unicode_cp": 125977,
+  "utf8": 346661,
+  "utf16": 251954,
+  "marabu_units": 80334,
+  "ezhuthu": 64699,
+  "tamil_cp": 110342
  },
  "maathirai": {
-  "எழுத்து": "15431",
-  "சொல்": "16582",
+  "எழுத்து": "30857/2",
+  "சொல்": "16581",
   "பொருள்": "32868"
  },
  "maathirai_none": 0,
@@ -78,6 +78,6 @@
   "ப": "ம",
   "ற": "ன"
  },
- "words": 17236,
- "maathirai_mottham": "64881"
+ "words": 17237,
+ "maathirai_mottham": "129755/2"
 }
