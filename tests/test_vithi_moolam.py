@@ -56,3 +56,20 @@ def test_moolam_quotes_verbatim():
     assert len(quotes) >= 90
     missing = [q for q in quotes if q not in nool]
     assert not missing, f"நூலில் இல்லாத மேற்கோள்: {missing}"
+
+
+def test_vithi_parses_and_every_sutra_has_a_rule():
+    """விதி மூலம் முழுதும் பகுபடும்; 1602 நூற்பாவுக்கும் நேர் விதி; நூல்முறைக் கோப்பு புதியது."""
+    import subprocess
+    import sys
+
+    sys.path.insert(0, str(ROOT / "tamizh_kuriyiyal"))
+    from vithi_parser import parse
+
+    parse(VITHI.read_text(encoding="utf-8"))
+    out = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "build_vithi_noolmurai.py"), "--check"],
+        capture_output=True, text=True,
+    )
+    assert out.returncode == 0, out.stderr or out.stdout
+    assert "'நூற்பா': 1602" in out.stdout and "'விதியுடன்': 1602" in out.stdout
