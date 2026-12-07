@@ -6,7 +6,8 @@
   விதிகள்        — விதிகள்.விதியில் அந்நூற்பாவைச் சுட்டும் விதிகளின் இடம்
   பிற_சுட்டு     — தனி விதி இல்லாத நூற்பா பிற விதிகளுள் (எடுத்துக்காட்டு, தொடர்பு, மேல் …) சுட்டப்படும் இடம்
   உத்தி          — 32 உத்தி (பொருள். 656) வரிசையில்: விதி மூலத்தின் உத்திக் குறி ∪ நூலின் சொல் அடையாளம்
-  உத்தி_அடையாளம் — உத்தியைச் சுட்டும் சூத்திரச் சொல் (tamizh_kuriyiyal/உத்தி_அடையாளம்.json)
+  உத்தி_அடையாளம் — உத்தியைச் சுட்டும் சூத்திரச் சொல் (tamizh_kuriyiyal/உத்தி_அடையாளம்.json);
+                   அது இல்லையேல் விதி மூலத்தின் உத்தி_வரையறை தரும் «சொல்_அடையாளம்»
   உத்தி_நிலை     — எதிலிருந்து; இரண்டும் இல்லையேல் «பொருளால் அறிய வேண்டியது — ஒருதலை அன்மை»
 
 மூலம் விதிகள்.விதி மட்டுமே; இக்கோப்பு அதிலிருந்து உருவாவது — நேரடியாகத் திருத்தக் கூடாது.
@@ -78,6 +79,41 @@ def utti_order(vithi):
     return [n.replace(" ", "_") for n in names]
 
 
+# உத்தி_வரையறையின் «சொல்_அடையாளம்» தொடராக வரவேண்டியவை (தனிச் சொல் அல்ல)
+PHRASES = {
+    "எதிரது_போற்றல்": ["முன்னர்த் தோன்றும்"],
+    "உய்த்துக்கொண்டு_உணர்த்தல்": ["உணர்ந்தனர் கொள", "நாடினர் கொளினே"],
+}
+
+
+def signals(vithi):
+    """உத்தி_வரையறையின் சொல் அடையாளம்: உத்தி → (சொற்கள், தொடர்கள்). «எண்சொல்» போன்ற வகைப்பெயர் விலக்கு."""
+    found = []
+
+    def walk(o):
+        if isinstance(o, dict):
+            if "உத்தி_வரையறை" in o:
+                found.append(o["உத்தி_வரையறை"])
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+
+    walk(vithi)
+    out = {}
+    for u in found[0]["விதிகள்"][0]["உத்திகள்"]:
+        name = u["பெயர்"].replace(" ", "_")
+        sig = (u.get("சொல்_அடையாளம்") or "").strip()
+        if not sig or sig == "எண்சொல்":
+            continue
+        if name in PHRASES:
+            out[name] = ([], PHRASES[name])
+        else:
+            out[name] = (sig.split(), [])
+    return out
+
+
 def collect(vithi):
     """நூற்பா → (விதி இடங்கள், உத்திக் குறிகள்)."""
     places, utti, other = {}, {}, {}
@@ -135,6 +171,7 @@ def build():
     vithi = parse(VITHI.read_text(encoding="utf-8"))
     order = utti_order(vithi)
     places, utti, other = collect(vithi)
+    sigs = signals(vithi)
     moolam = json.loads(MOOLAM.read_text(encoding="utf-8"))
     othu_names = json.loads(OTHU.read_text(encoding="utf-8"))
     adai = json.loads(ADAIYALAM.read_text(encoding="utf-8"))["நூற்பாக்கள்"]
@@ -174,7 +211,16 @@ def build():
                 src_tags = utti.get(key, set())
                 book = adai.get(sid, [])
                 book_tags = {b["உத்தி"].replace(" ", "_") for b in book}
-                keys = {canon(t) for t in src_tags | book_tags}
+                sig_hits = []
+                if not src_tags and not book_tags:
+                    text = " ".join(moolam[sid].split())
+                    words = text.split()
+                    for name, (ws, ps) in sigs.items():
+                        hit = [w for w in ws if w in words] + [x for x in ps if x in text]
+                        if hit:
+                            sig_hits.append((name, hit))
+                sig_tags = {n for n, _ in sig_hits}
+                keys = {canon(t) for t in src_tags | book_tags | sig_tags}
                 all_tags = [u for u in order if canon(u) in keys]
                 unknown = keys - {canon(u) for u in order}
                 assert not unknown, (sid, unknown)
@@ -194,12 +240,17 @@ def build():
                         for b in book
                     )
                     L.append(f"              உத்தி_அடையாளம்: ( {items} )")
+                if sig_hits:
+                    items = " ".join("{ உத்தி: " + n + "  சொல்: ( " + " ".join(q(w) for w in h) + " ) }" for n, h in sig_hits)
+                    L.append(f"              உத்தி_அடையாளம்: ( {items} )")
                 if src_tags and book_tags:
                     nilai = "விதி மூலம் + சூத்திரச் சொல் அடையாளம்"
                 elif src_tags:
                     nilai = "விதி மூலம் (32 உத்தி வாசிப்பு)"
                 elif book_tags:
                     nilai = "சூத்திரச் சொல் அடையாளம் — நூலில் நேரடியாக"
+                elif sig_tags:
+                    nilai = "உத்தி வரையறையின் சொல் அடையாளம் (விதி மூலம்) — நூலில் நேரடியாக"
                 else:
                     nilai = "பொருளால் அறிய வேண்டியது — ஒருதலை அன்மை (பொருள்.௬௫௬)"
                 if all_tags:
