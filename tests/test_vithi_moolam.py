@@ -41,3 +41,18 @@ def test_no_pre_correction_forms():
         if o in text and not any(o in n for n in pairs.values())
     }
     assert not left, f"திருத்தத்துக்கு முந்திய வடிவம்: {left}"
+
+
+def test_moolam_quotes_verbatim():
+    """«மூலம்:» என்று சுட்டும் ஒவ்வொரு மேற்கோளும் நூற்பாப் பாடத்தில் எழுத்துக்கு எழுத்து இருக்க வேண்டும்."""
+    import json
+
+    def norm(x):
+        return re.sub(r"\s+", " ", x).strip()
+
+    nool = " || ".join(norm(v) for v in json.loads(MOOLAM.read_text(encoding="utf-8")).values())
+    text = VITHI.read_text(encoding="utf-8")
+    quotes = [norm(q).rstrip(".…").strip() for q in re.findall(r"மூலம்: «([^«»]+)»", text)]
+    assert len(quotes) >= 90
+    missing = [q for q in quotes if q not in nool]
+    assert not missing, f"நூலில் இல்லாத மேற்கோள்: {missing}"
