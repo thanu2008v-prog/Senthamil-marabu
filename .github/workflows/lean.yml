@@ -1,0 +1,19 @@
+# © Thanushanthan Varnakulasingam — 216 உயிர்மெய் தேற்றங்களை Lean 4 இல் நிறுவுதல்
+name: lean
+on:
+  push:
+    paths: ["lean/**", ".github/workflows/lean.yml"]
+  pull_request:
+    paths: ["lean/**", ".github/workflows/lean.yml"]
+jobs:
+  theorems:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check theorems
+        working-directory: lean
+        run: lean TamilUyirmei.lean
