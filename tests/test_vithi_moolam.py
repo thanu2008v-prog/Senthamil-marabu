@@ -1,0 +1,43 @@
+# © 2026 Thanushanthan Varnakulasingam — செந்தமிழ் மரபு.
+"""விதிகள்.விதி ↔ sources/moolam.json ஒத்திசைவு.
+
+மூலம் மாறினால் விதி மூலமும் அதனோடு மாற வேண்டும்:
+1. விதி மூலம் சுட்டும் «மூலக்_கைச்சாத்து» இன்றைய moolam.json-இன் SHA-256 ஆக இருக்க வேண்டும்.
+2. நூல்விதித் திருத்தம் 2026-12 நீக்கிய பழைய வடிவம் எதுவும் விதி மூலத்தில் இருக்கக் கூடாது.
+"""
+import hashlib
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+VITHI = ROOT / "tamizh_kuriyiyal" / "விதிகள்.விதி"
+MOOLAM = ROOT / "sources" / "moolam.json"
+THIRUTHAM = ROOT / "docs" / "THIRUTHAM_2026-12.md"
+
+
+def _thirutham_pairs():
+    t = THIRUTHAM.read_text(encoding="utf-8")
+    pairs = dict(
+        (o, n) for _, o, n in re.findall(r"^\| (\w+\.\d+) \| ([^|]+?) \| ([^|]+?) \|", t, re.M)
+    )
+    pairs.update(re.findall(r"^\| ([^|\d][^|]*?) \| ([^|]+?) \| [^|]+ \| \d+ \|$", t, re.M))
+    return pairs
+
+
+def test_moolam_fingerprint():
+    text = VITHI.read_text(encoding="utf-8")
+    m = re.search(r"மூலக்_கைச்சாத்து:\s*([0-9a-f]{64})", text)
+    assert m, "மூலக்_கைச்சாத்து இல்லை"
+    assert m.group(1) == hashlib.sha256(MOOLAM.read_bytes()).hexdigest()
+
+
+def test_no_pre_correction_forms():
+    text = VITHI.read_text(encoding="utf-8")
+    pairs = _thirutham_pairs()
+    assert len(pairs) >= 40
+    left = {
+        o: text.count(o)
+        for o in pairs
+        if o in text and not any(o in n for n in pairs.values())
+    }
+    assert not left, f"திருத்தத்துக்கு முந்திய வடிவம்: {left}"
