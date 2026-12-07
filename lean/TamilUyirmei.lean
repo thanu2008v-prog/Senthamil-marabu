@@ -40,7 +40,7 @@ def choose2 (n : Nat) : Nat := n * (n - 1) / 2
 
 /-- உயிர் 12 = குறில் 5 + நெடில் 7 (எழு. 3, 4, 8) -/
 theorem uyir_kuril_nedil :
-    ((List.range 12).map (· + 1)).filter kuril |>.length = 5 := by native_decide
+    (((List.range 12).map (· + 1)).filter kuril).length = 5 := by native_decide
 
 /-- உயிர்மெய் 18 × 12 = 216 -/
 theorem uyirmei_216 : pairs.length = 216 := by native_decide
@@ -51,6 +51,33 @@ theorem maathirai_342 : sumBy uyirmeiHalf pairs = 684 := by native_decide
 /-- மெய் அரையைக் கூட்டினால் 450 (×2 = 900); வேறுபாடு 108 (×2 = 216) — எழு. 10, 11 -/
 theorem maathirai_450_108 :
     sumBy addedHalf pairs = 900 ∧ sumBy addedHalf pairs - sumBy uyirmeiHalf pairs = 216 := by
+  native_decide
+
+/-! ## கணம்: உயிர்மெய் = மெய் × உயிர் (வரிசைப்பட்ட இணைகள்), எண் n = 12(m − 1) + v -/
+
+def M : List Nat := (List.range 18).map (· + 1)
+def V : List Nat := (List.range 12).map (· + 1)
+
+/-- இணைக் கணம் M × V இன் ஒவ்வோர் உறுப்பும் pairs இல்; pairs இன் ஒவ்வோர் உறுப்பும் M × V இல் -/
+theorem pairs_eq_product :
+    M.all (fun m => V.all (fun v => pairs.contains (m, v))) = true ∧
+    pairs.all (fun p => M.contains p.1 && V.contains p.2) = true := by native_decide
+
+def num (p : Nat × Nat) : Nat := 12 * (p.1 - 1) + p.2
+
+def allDistinctN : List Nat → Bool
+  | [] => true
+  | x :: xs => !xs.contains x && allDistinctN xs
+
+/-- n : M × V → {1..216} இருமுனைப் பொருத்தம் (ஒன்றுக்கொன்று, முழுமை) -/
+theorem num_bijective :
+    allDistinctN (pairs.map num) = true ∧
+    pairs.all (fun p => 1 ≤ num p && num p ≤ 216) = true ∧
+    (pairs.map num).length = 216 := by native_decide
+
+/-- மீட்பு: m = (n − 1)/12 + 1, v = (n − 1) % 12 + 1 -/
+theorem num_recover :
+    pairs.all (fun p => (num p - 1) / 12 + 1 == p.1 && (num p - 1) % 12 + 1 == p.2) = true := by
   native_decide
 
 /-! ## பகுதி B — நூலின் அமைப்புக்குப் பொருத்திய கணிதம் -/
