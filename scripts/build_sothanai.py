@@ -44,6 +44,7 @@ ADIPPADAI = {
     "test_attavanai.py": {"test_meelkai_1602": "இ", "test_attavanai_alavu": "அ", "test_puram_maRukkappadum": "இ", "test_mozhi_nilai_moonRu": "அ", "test_iru_ennal": "அ"},
     "test_niruval_pirappiyal.py": {"test_thetrangal_pathu": "அ", "test_varaiyarai_noolil": "இ"},
     "test_niruval_uyirmei.py": {"test_thetrangal_ezhu": "அ"},
+    "test_niruval_adukku.py": {"test_moondru_adukku": "அ"},
 }
 
 t0 = time.time()

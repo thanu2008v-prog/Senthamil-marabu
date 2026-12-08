@@ -66,7 +66,7 @@ def nilai_meelkattu():
 
 # (நிலை, சார்ந்த நூற்பா, இயக்கி) — நூலின் வரிசை (பொருள். 656 «அதிகார முறை»)
 NILAIGAL = [
-    ("எழுத்து", "எழு. 1–102", lambda: nilai_pytest(["tests/test_niruval_pirappiyal.py", "tests/test_niruval_uyirmei.py", "tests/test_attavanai.py", "tests/test_ezhuthu_vithi.py", "tests/test_mozhimarabu.py", "tests/test_adimaanam.py"])),
+    ("எழுத்து", "எழு. 1–102", lambda: nilai_pytest(["tests/test_niruval_pirappiyal.py", "tests/test_niruval_uyirmei.py", "tests/test_niruval_adukku.py", "tests/test_attavanai.py", "tests/test_ezhuthu_vithi.py", "tests/test_mozhimarabu.py", "tests/test_adimaanam.py"])),
     ("சொல் — புணர்ச்சி", "எழு. 103–483", lambda: nilai_pytest(["tests/test_punarchi.py", "tests/test_thanisol.py", "tests/test_urupu.py", "tests/test_en.py", "tests/test_en_adai.py"])),
     ("சொல் — பெயர், வினை, விளி", "சொல். 1–463", lambda: nilai_pytest(["tests/test_vinai.py", "tests/test_vili.py"])),
     ("பொருள் — பொது வடிவம், தருக்கம்", "பொருள். 1–656", lambda: nilai_pytest(["tests/test_pothu.py"])),
