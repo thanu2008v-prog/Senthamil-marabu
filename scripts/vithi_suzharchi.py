@@ -95,29 +95,43 @@ def munmozhivu():
     return out
 
 
+MOOLAP_KOPPUGAL = ["data_v2/*/*.jsonl", "data/sutras/*/*.jsonl", "sources/moolam.json"]
+
+
 def apply(approved, props):
-    """ஒப்புதல் பெற்றதை data_v2, sources/moolam.json-இல் செயற்படுத்தல் (வரிப் பிரிப்பு மட்டும் — சொல் மாறவில்லை என உறுதிசெய்து)."""
-    todo = {p["id"]: p for p in props if p["id"] in approved}
+    """ஒப்புதல் பெற்றதை மூலப் பாடம் உள்ள எல்லாக் கோப்பிலும் செயற்படுத்தல். சொல் மாறவில்லை என உறுதிசெய்த பின்;
+    பழைய பாடம் docs/suzharchi/seyarpaduththiyavai.jsonl-இல் நிலைத்து நிற்கும் (பொருள். 652 — முதல்வன் மேல் பிழை ஏற்றாமை)."""
+    todo = [p for p in props if p["id"] in approved]
     if not todo:
         return 0
-    for p in todo.values():
+    for p in todo:
         assert p["pazhaiyathu"].split() == p["puthiyathu"].split(), p["id"]
-    for f in sorted((ROOT / "data_v2").glob("*/*.jsonl")):
-        lines = f.read_text("utf-8").splitlines(); ch = False
-        for i, l in enumerate(lines):
-            r = json.loads(l)
-            if r["id"] in todo:
-                r["moolam"] = todo[r["id"]]["puthiyathu"]
-                lines[i] = json.dumps(r, ensure_ascii=False, separators=(",", ":")); ch = True
-        if ch:
-            f.write_text("\n".join(lines) + "\n", "utf-8")
-    mp = ROOT / "sources/moolam.json"
-    m = json.loads(mp.read_text("utf-8"))
-    for k, p in todo.items():
-        m[k] = p["puthiyathu"]
-    mp.write_text(json.dumps(m, ensure_ascii=False), "utf-8")
+    files = [f for g in MOOLAP_KOPPUGAL for f in sorted(ROOT.glob(g))]
+    for f in files:
+        t = f.read_text("utf-8"); t0 = t
+        for p in todo:
+            o = json.dumps(p["pazhaiyathu"], ensure_ascii=False)[1:-1]
+            n = json.dumps(p["puthiyathu"], ensure_ascii=False)[1:-1]
+            if t.count(o) > 1:
+                raise SystemExit(f"{f}: {p['id']} பாடம் ஒன்றுக்கு மேல் — நிறுத்தம்")
+            t = t.replace(o, n)
+        if t != t0:
+            f.write_text(t, "utf-8")
     for cmd in (["scripts/pack_data.py"], ["scripts/build_nool_dsl.py"]):
-        run([PY] + cmd)
+        c, out = run([PY] + cmd)
+        if c:
+            raise SystemExit(out)
+    import hashlib
+    sums = ROOT / "SHA256SUMS"
+    lines = []
+    for l in sums.read_text("utf-8").splitlines():
+        h, name = l.split("  ", 1)
+        fp = ROOT / name
+        lines.append(f"{hashlib.sha256(fp.read_bytes()).hexdigest()}  {name}" if fp.exists() else l)
+    sums.write_text("\n".join(lines) + "\n", "utf-8")
+    with (LOGD / "seyarpaduththiyavai.jsonl").open("a", encoding="utf-8") as f:
+        for p in todo:
+            f.write(json.dumps({**p, "oppudhal": "ஆசிரியர்", "naal": time.strftime("%Y-%m-%d")}, ensure_ascii=False) + "\n")
     return len(todo)
 
 
@@ -130,7 +144,9 @@ def main():
         opp.write_text("[]\n", "utf-8")
     if "--apply" in sys.argv:
         n = apply(set(json.loads(opp.read_text("utf-8"))), props)
-        print(f"ஒப்புதல் பெற்ற {n} முன்மொழிவு செயற்படுத்தப்பட்டது")
+        print(f"ஒப்புதல் பெற்ற {n} முன்மொழிவு செயற்படுத்தப்பட்டது — புதிய சுற்று")
+        import os
+        os.execv(PY, [PY, __file__])
     commit = run(["git", "rev-parse", "--short", "HEAD"])[1].strip()
     t0 = time.time()
     res = []
