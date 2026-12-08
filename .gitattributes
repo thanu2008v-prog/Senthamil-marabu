@@ -3,3 +3,6 @@
 *.md text eol=lf
 *.py text eol=lf
 *.yaml text eol=lf
+*.nool text eol=lf
+*.pindam text eol=lf
+*.cs text eol=lf
