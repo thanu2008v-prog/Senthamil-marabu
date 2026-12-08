@@ -43,6 +43,7 @@ ADIPPADAI = {
     "test_ezhuthu_vithi.py": {"test_achup_pirippu_aiyam_illai": "இ", "test_mei_pin_uyir_pirivu": "அ", "test_puravezhuthu": "இ", "test_aytham_valliyalla": "அ", "test_sunnath_thunippu": "இ"},
     "test_attavanai.py": {"test_meelkai_1602": "இ", "test_attavanai_alavu": "அ", "test_puram_maRukkappadum": "இ", "test_mozhi_nilai_moonRu": "அ", "test_iru_ennal": "அ"},
     "test_niruval_pirappiyal.py": {"test_thetrangal_pathu": "அ", "test_varaiyarai_noolil": "இ"},
+    "test_niruval_uyirmei.py": {"test_thetrangal_ezhu": "அ"},
 }
 
 t0 = time.time()
