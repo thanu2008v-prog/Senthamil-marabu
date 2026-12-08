@@ -28,6 +28,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import ezhuthu_vithi as EV  # noqa: E402
 sys.path.insert(0, str(ROOT))
 from senthamil_marabu.yappu import check as yappu_check  # noqa: E402
+import porulkol  # noqa: E402
+_VOC = porulkol.sorkalanjiyam(json.loads((ROOT / "sources/moolam.json").read_text("utf-8")))
 
 NAMES = json.loads((ROOT / "sources/othu_names.json").read_text("utf-8"))
 ORDER = {"ezhuthu": 0, "sol": 1, "porul": 2}
@@ -60,7 +62,10 @@ def sothi(r, by, moolam):
             kaaranam.append(f"அடி: «{l['line']}» {l['ezhuthu']} எழுத்து — {l['vagai']} ({l['vref']})")
         for sr in l["seer"]:
             if sr["vagai"].startswith("நூல் கூறும்"):
-                kaaranam.append(f"சீர்: «{sr['s']}» {len(sr['asai'])} அசை — பொருள். 320")
+                ab = porulkol.thunippu(sr["s"], _VOC)
+                vazhi = (f"சுண்ணத் துணிப்பு «{ab[0]} {ab[1]}» முன்மொழிவு — சொல். 406, 409" if ab else
+                         "அசைநிலை சீர் நிலை / கூன் — பொருள். 335, 355; ஒருதலை அன்மை")
+                kaaranam.append(f"சீர்: «{sr['s']}» {len(sr['asai'])} அசை — பொருள். 320 [{vazhi}]")
     return kaaranam, y
 
 

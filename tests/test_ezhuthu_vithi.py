@@ -33,3 +33,14 @@ def test_puravezhuthu(w):
 def test_aytham_valliyalla(w):
     """ஆய்தம் குறிலின் பின், உயிர்மெய் வல்லினத்தின் முன் மட்டும் (எழு. 38)."""
     assert any(k == "ஆய்தம்" for k, d, st in e.check_word(w)[1])
+
+
+def test_sunnath_thunippu():
+    """சுண்ணம் (சொல். 406): நூலின் சொல்லாலேயே துணிப்பு; எழுத்து மாறாது."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import porulkol
+    voc = porulkol.sorkalanjiyam(M)
+    assert porulkol.thunippu("சினைமுதற்பெயரே", voc) == ("சினைமுதற்", "பெயரே")
+    assert porulkol.thunippu("கிளவியும்", voc) is None                 # மூன்று அசைக்குள் — துணிப்பு இல்லை
+    for k, v in M.items():
+        assert "".join(porulkol.sutra_thunippu(v, voc).split()) == "".join(v.split())

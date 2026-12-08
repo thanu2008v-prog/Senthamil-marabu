@@ -92,6 +92,16 @@ def munmozhivu():
                 new.append(L[i]); i += 1
         if new != L and all("நூல் கூறும்" not in l["vagai"] for l in check("\n".join(new))["lines"]):
             out.append({"id": r["id"], "vagai": "அடிப் பிரிப்பு", "sutra": "பொருள். 342, 344", "pazhaiyathu": r["moolam"], "puthiyathu": "\n".join(new)})
+    # சுண்ணம் — சீர்த் துணிப்பு (சொல். 406, 409; பொருள். 320)
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import porulkol
+    seen = {p["id"] for p in out}
+    m = {r["id"]: r["moolam"] for r in sm.sutras()}
+    voc = porulkol.sorkalanjiyam(m)
+    for k, v in m.items():
+        nv = porulkol.sutra_thunippu(v, voc)
+        if nv != v and k not in seen:
+            out.append({"id": k, "vagai": "சீர்த் துணிப்பு", "sutra": "சொல். 406, 409; பொருள். 320", "pazhaiyathu": v, "puthiyathu": nv})
     return out
 
 
@@ -105,7 +115,9 @@ def apply(approved, props):
     if not todo:
         return 0
     for p in todo:
-        assert p["pazhaiyathu"].split() == p["puthiyathu"].split(), p["id"]
+        assert "".join(p["pazhaiyathu"].split()) == "".join(p["puthiyathu"].split()), p["id"]   # எழுத்து ஒன்றும் மாறாது
+        if p["vagai"] == "அடிப் பிரிப்பு":
+            assert p["pazhaiyathu"].split() == p["puthiyathu"].split(), p["id"]
     files = [f for g in MOOLAP_KOPPUGAL for f in sorted(ROOT.glob(g))]
     for f in files:
         t = f.read_text("utf-8"); t0 = t
