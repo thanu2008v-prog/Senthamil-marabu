@@ -8,6 +8,8 @@
   5. உத்திச் சான்று நூற்பாவுள் உள்ளது (656)
   6. நூற்பாச் சொல் ஒவ்வொன்றும் எழுத்து விதிக்கு அமைகிறது — மொழிமுதல், ஈறு, மயக்கம், ஆய்தம் (scripts/ezhuthu_vithi.py);
      தம்பெயர் (எழு. 66) ஏற்கப்படும்
+  7. அடி ஒவ்வொன்றும் நூல் கூறும் அளவுக்குள் — 4 முதல் 20 எழுத்து, உயிரில் எழுத்து எண்ணப்படாது (பொருள். 342–348, 351)
+  8. சீர் ஒவ்வொன்றும் நான்கு அசைக்குக் குறைவு (பொருள். 320) — senthamil_marabu.yappu
 
 ஒன்று தவறினாலும் அந்நூற்பா ஐயப் பட்டியலில் — காரணத்தோடு. ஒவ்வொரு சுற்றிலும் மீண்டும் ஓட்டி, ஐயம் குறைவதைக் காணலாம்
 («மனத்தின் எண்ணி மாசு அறத் தெரிந்து», பொருள். 656).
@@ -24,6 +26,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import ezhuthu_vithi as EV  # noqa: E402
+sys.path.insert(0, str(ROOT))
+from senthamil_marabu.yappu import check as yappu_check  # noqa: E402
 
 NAMES = json.loads((ROOT / "sources/othu_names.json").read_text("utf-8"))
 ORDER = {"ezhuthu": 0, "sol": 1, "porul": 2}
@@ -50,7 +54,14 @@ def sothi(r, by, moolam):
     for w, kind, det, st in EV.check_sutra(r["moolam"]):
         if st not in OK_EZHUTHU:
             kaaranam.append(f"எழுத்து: «{w}» {det} [{st}]")
-    return kaaranam
+    y = yappu_check(r["moolam"])
+    for l in y["lines"]:
+        if "நூல் கூறும்" in l["vagai"]:
+            kaaranam.append(f"அடி: «{l['line']}» {l['ezhuthu']} எழுத்து — {l['vagai']} ({l['vref']})")
+        for sr in l["seer"]:
+            if sr["vagai"].startswith("நூல் கூறும்"):
+                kaaranam.append(f"சீர்: «{sr['s']}» {len(sr['asai'])} அசை — பொருள். 320")
+    return kaaranam, y
 
 
 def main():
@@ -59,15 +70,20 @@ def main():
     by = {r["id"]: r for r in recs}
     moolam = json.loads((ROOT / "sources/moolam.json").read_text("utf-8"))
     rows, per = [], defaultdict(Counter)
+    tot_alavu = Counter()
     for r in recs:
-        k = sothi(r, by, moolam)
+        k, y = sothi(r, by, moolam)
+        for l in y["lines"]:
+            tot_alavu["அடி"] += 1; tot_alavu["சீர்"] += len(l["seer"]); tot_alavu["எழுத்து (உயிருள்ளவை)"] += l["ezhuthu"]
+            tot_alavu["அசை"] += sum(len(sr["asai"]) for sr in l["seer"])
         key = (r["padalam"], r["othu"])
         per[key]["மொத்தம்"] += 1
         per[key]["உறுதி" if not k else "ஐயம்"] += 1
         if any(x.startswith("துணிவு") for x in k):
             per[key]["துணிவு ஐயம்"] += 1
-        if any(x.startswith("எழுத்து") for x in k):
-            per[key]["எழுத்து ஐயம்"] += 1
+        for tag in ("எழுத்து", "அடி", "சீர்"):
+            if any(x.startswith(tag) for x in k):
+                per[key][tag + " ஐயம்"] += 1
         rows.append({"id": r["id"], "padalam": PAD[r["padalam"]], "othu": NAMES[r["padalam"]][str(r["othu"])],
                      "nilai": "உறுதி" if not k else "ஐயம்", "kaaranam": " · ".join(k)})
     with open(ROOT / "docs/uruthi.csv", "w", encoding="utf-8", newline="") as f:
@@ -77,15 +93,18 @@ def main():
     L = ["# உறுதி அட்டவணை — ஓத்து வாரியாக", "",
          "`scripts/uruthi_attavanai.py` உருவாக்கியது. ஆறு சோதனையும் ஒத்த நூற்பா «உறுதி»; ஒன்று தவறினாலும் «ஐயம்» "
          "(காரணம்: `docs/uruthi.csv`). ஒவ்வொரு சுற்றிலும் ஐயம் குறைய வேண்டும் — «மனத்தின் எண்ணி மாசு அறத் தெரிந்து» (பொருள். 656).", "",
-         "| படலம் | ஓத்து | நூற்பா | உறுதி | ஐயம் | துணிவு ஐயம் | எழுத்து ஐயம் | உறுதி % |", "|---|---|---|---|---|---|---|---|"]
+         "| படலம் | ஓத்து | நூற்பா | உறுதி | ஐயம் | துணிவு | எழுத்து | அடி | சீர் | உறுதி % |", "|---|---|---|---|---|---|---|---|---|---|"]
     for (pad, o), c in sorted(per.items(), key=lambda x: (ORDER[x[0][0]], x[0][1])):
         tot.update(c)
         L.append(f"| {PAD[pad]} | {o:02d} {NAMES[pad][str(o)]} | {c['மொத்தம்']} | {c['உறுதி']} | {c['ஐயம்']} | "
-                 f"{c['துணிவு ஐயம்']} | {c['எழுத்து ஐயம்']} | {100 * c['உறுதி'] / c['மொத்தம்']:.1f} |")
+                 f"{c['துணிவு ஐயம்']} | {c['எழுத்து ஐயம்']} | {c['அடி ஐயம்']} | {c['சீர் ஐயம்']} | {100 * c['உறுதி'] / c['மொத்தம்']:.1f} |")
     L.append(f"| **மொத்தம்** | 27 | **{tot['மொத்தம்']}** | **{tot['உறுதி']}** | **{tot['ஐயம்']}** | {tot['துணிவு ஐயம்']} | "
-             f"{tot['எழுத்து ஐயம்']} | **{100 * tot['உறுதி'] / tot['மொத்தம்']:.1f}** |")
+             f"{tot['எழுத்து ஐயம்']} | {tot['அடி ஐயம்']} | {tot['சீர் ஐயம்']} | **{100 * tot['உறுதி'] / tot['மொத்தம்']:.1f}** |")
+    L += ["", "## அளவு — நூல் முழுதும் (கூட்டல்)", "", "| அலகு | எண்ணிக்கை |", "|---|---|"]
+    L += [f"| {k} | {v} |" for k, v in tot_alavu.items()]
     (ROOT / "docs/URUTHI_ATTAVANAI.md").write_text("\n".join(L) + "\n", "utf-8")
-    print(f"உறுதி {tot['உறுதி']} / {tot['மொத்தம்']} · ஐயம் {tot['ஐயம்']} (துணிவு {tot['துணிவு ஐயம்']}, எழுத்து {tot['எழுத்து ஐயம்']})")
+    print(f"உறுதி {tot['உறுதி']} / {tot['மொத்தம்']} · ஐயம் {tot['ஐயம்']} (துணிவு {tot['துணிவு ஐயம்']}, எழுத்து {tot['எழுத்து ஐயம்']}, "
+          f"அடி {tot['அடி ஐயம்']}, சீர் {tot['சீர் ஐயம்']}) · {dict(tot_alavu)}")
 
 
 if __name__ == "__main__":
