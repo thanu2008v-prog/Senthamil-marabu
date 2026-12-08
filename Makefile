@@ -79,3 +79,15 @@ llm:
 	$(PY) scripts/build_llm_kit.py
 md:
 	$(PY) scripts/export_md.py
+nool-dsl:
+	$(PY) scripts/build_nool_dsl.py
+	$(PY) -m senthamil_marabu.nool
+nool-cs:
+	dotnet run --project csharp/SenthamilMarabu.Nool -- nool
+.PHONY: nool-dsl nool-cs
+uruthi:
+	$(PY) scripts/uruthi_attavanai.py
+.PHONY: uruthi
+suzharchi:
+	$(PY) scripts/vithi_suzharchi.py
+.PHONY: suzharchi

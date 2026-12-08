@@ -38,6 +38,15 @@ ADIPPADAI = {
     "test_urupu.py": {"test_ennin_saariyai": "அ", "test_kurumuthal_naankan_aaran": "ஆ", "test_nool_vadivu": "அ", "test_nool_vadivu_161": "அ", "test_palavai_vatru": "ஆ"},
     "test_vili.py": {"test_vili": "ஆ", "test_vili_kollaathavai": "ஆ"},
     "test_vinai.py": {"test_eeru_ennikkai": "அ", "test_nool_sol": "அ"},
+    "test_nool_dsl.py": {"test_build_in_sync": "இ", "test_thogai_murai": "அ", "test_moolam_unchanged": "இ", "test_othu_thalaippu_utthi": "அ",
+                         "test_utthi_saanru_in_moolam": "அ", "test_tamper_detected": "இ", "test_bad_saanru_rejected": "இ"},
+    "test_ezhuthu_vithi.py": {"test_achup_pirippu_aiyam_illai": "இ", "test_mei_pin_uyir_pirivu": "அ", "test_puravezhuthu": "இ", "test_aytham_valliyalla": "அ", "test_sunnath_thunippu": "இ"},
+    "test_attavanai.py": {"test_meelkai_1602": "இ", "test_attavanai_alavu": "அ", "test_puram_maRukkappadum": "இ", "test_mozhi_nilai_moonRu": "அ", "test_iru_ennal": "அ"},
+    "test_niruval_pirappiyal.py": {"test_thetrangal_pathu": "அ", "test_varaiyarai_noolil": "இ"},
+    "test_niruval_uyirmei.py": {"test_thetrangal_ezhu": "அ"},
+    "test_niruval_adukku.py": {"test_moondru_adukku": "அ"},
+    "test_niruval_iyarpiyal.py": {"test_iyarpiyal": "அ"},
+    "test_kotpaadu.py": {"test_kotpaadu": "அ"},
 }
 
 t0 = time.time()

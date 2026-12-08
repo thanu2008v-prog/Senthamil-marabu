@@ -7,3 +7,7 @@ __pycache__/
 *.egg-info/
 node_modules/
 dist/
+
+# C# (csharp/)
+csharp/**/bin/
+csharp/**/obj/
