@@ -41,6 +41,7 @@ ADIPPADAI = {
     "test_nool_dsl.py": {"test_build_in_sync": "இ", "test_thogai_murai": "அ", "test_moolam_unchanged": "இ", "test_othu_thalaippu_utthi": "அ",
                          "test_utthi_saanru_in_moolam": "அ", "test_tamper_detected": "இ", "test_bad_saanru_rejected": "இ"},
     "test_ezhuthu_vithi.py": {"test_achup_pirippu_aiyam_illai": "இ", "test_mei_pin_uyir_pirivu": "அ", "test_puravezhuthu": "இ", "test_aytham_valliyalla": "அ", "test_sunnath_thunippu": "இ"},
+    "test_attavanai.py": {"test_meelkai_1602": "இ", "test_attavanai_alavu": "அ", "test_puram_maRukkappadum": "இ", "test_mozhi_nilai_moonRu": "அ"},
 }
 
 t0 = time.time()
