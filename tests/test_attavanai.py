@@ -27,3 +27,10 @@ def test_puram_maRukkappadum():
 def test_mozhi_nilai_moonRu():
     """எழு. 45 — ஓரெழுத்து, ஈரெழுத்து, தொடர்மொழி."""
     assert [v for _, v in A.mozhigal(A.kuri("ஆ மணி பவளம்"))] == ["ஓரெழுத்து ஒருமொழி", "ஈரெழுத்து ஒருமொழி", "தொடர்மொழி"]
+
+
+def test_iru_ennal():
+    """எழுத்ததிகாரம் புள்ளியை எண்ணும் (எழு. 407 «ஈரொற்றுத் தொடர்மொழி»); யாப்பு எண்ணாது (பொருள். 351)."""
+    c = A.kuri("பட்டு அம்")
+    assert [v for _, v in A.mozhigal(c)] == ["தொடர்மொழி", "ஈரெழுத்து ஒருமொழி"]
+    assert [v for _, v in A.mozhigal(c, pulli=False)] == ["ஈரெழுத்து ஒருமொழி", "ஓரெழுத்து ஒருமொழி"]
