@@ -31,6 +31,12 @@ def letters(word):
                 out.append(('uyirmei', c, SIGNS[nxt])); i += 2
             else:
                 out.append(('uyirmei', c, 'அ')); i += 1
+        elif "\u0b80" <= c <= "\u0bff" and c not in SIGNS and c != "்":
+            # நூல் எண்ணும் முப்பதும் சார்பு மூன்றும் அல்லாத எழுத்து/குறி (ஶ ஜ ஷ ஸ ஹ ௐ ௵ ௷ …) — எழு. 1, 2; சொல். 401
+            j = i + 1
+            while j < len(w) and (w[j] == "்" or w[j] in SIGNS):
+                j += 1
+            out.append(('puram', w[i:j], None)); i = j
         else:
             i += 1  # punctuation etc.
     return out
@@ -65,6 +71,12 @@ def check_word(word):
     lt = letters(word)
     flags = []
     if not lt: return lt, flags
+    pu = [c for k, c, v in lt if k == 'puram']
+    if pu:
+        flags.append(('புறவெழுத்து', f'{" ".join(pu)} — நூல் எண்ணும் எழுத்துக்குள் இல்லை (எழு. 1, 2); வடசொல் எனின் வட எழுத்து ஒரீஇ (சொல். 401)', 'நூலில் இல்லை'))
+        if lt[0][0] == 'puram':
+            return lt, flags                                    # முதல் எழுத்தே புறம் — மொழிமுதல் விதி இங்கு பொருந்தாது
+        lt = [x for x in lt if x[0] != 'puram']
     k, c, v = lt[0]
     tp = is_tampeyar(word)
     if k == 'mei':

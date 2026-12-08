@@ -20,3 +20,16 @@ def test_achup_pirippu_aiyam_illai(nid):
 
 def test_mei_pin_uyir_pirivu():
     assert e._payir_pirippu("உயிர்ஔ") == ["உயிர்", "ஔ"]
+
+
+@pytest.mark.parametrize("w", ["ௐ", "ஶ்ரீ", "௵", "௷", "ஜெயம்"])
+def test_puravezhuthu(w):
+    """நூல் எண்ணும் எழுத்துக்குள் இல்லாதவை (எழு. 1, 2; சொல். 401) — நழுவாமல் «நூலில் இல்லை» எனக் காட்டல்."""
+    fl = e.check_word(w)[1]
+    assert fl and all(k == "புறவெழுத்து" for k, d, st in fl)
+
+
+@pytest.mark.parametrize("w", ["அஃவ்", "அஃய்", "அஃஉ"])
+def test_aytham_valliyalla(w):
+    """ஆய்தம் குறிலின் பின், உயிர்மெய் வல்லினத்தின் முன் மட்டும் (எழு. 38)."""
+    assert any(k == "ஆய்தம்" for k, d, st in e.check_word(w)[1])
