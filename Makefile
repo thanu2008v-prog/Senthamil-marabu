@@ -85,3 +85,6 @@ nool-dsl:
 nool-cs:
 	dotnet run --project csharp/SenthamilMarabu.Nool -- nool
 .PHONY: nool-dsl nool-cs
+uruthi:
+	$(PY) scripts/uruthi_attavanai.py
+.PHONY: uruthi
