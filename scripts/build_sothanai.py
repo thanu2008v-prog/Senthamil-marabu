@@ -46,6 +46,7 @@ ADIPPADAI = {
     "test_niruval_uyirmei.py": {"test_thetrangal_ezhu": "அ"},
     "test_niruval_adukku.py": {"test_moondru_adukku": "அ"},
     "test_niruval_iyarpiyal.py": {"test_iyarpiyal": "அ"},
+    "test_kotpaadu.py": {"test_kotpaadu": "அ"},
 }
 
 t0 = time.time()
