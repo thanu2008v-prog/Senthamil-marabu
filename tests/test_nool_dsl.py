@@ -57,3 +57,12 @@ def test_bad_saanru_rejected():
     text = "படலம் 1 ezhuthu எழுத்து\nஓத்து 1 x எழு.1-1\nநூற்பா ezhu.1 எழு.1\n| அ\nஉத்தி தொகுத்துக் கூறல் «முப்பஃ»\nமுடிவு\n"
     with pytest.raises(nool.DSLError):
         nool.parse_othu(text)
+
+
+def test_nannool_utthi_oppu():                   # பிறன் கோள் — நன்னூல் பொதுப்பாயிரம் 14
+    from pirankol import nannool_utthi as nu
+    t = nu.table()
+    assert len(t["rows"]) == 32 and len(nu.NANNOOL) == 32
+    assert all(r["nannool"] in nu.NANNOOL + nu.NANNOOL_PIRA for r in t["rows"] if r["nannool"])
+    flat = nu.MOOLAM.replace("\n", "")
+    assert "லெதிரது போற்றல்" in flat and flat.endswith("வுத்தியெண் ணான்கே.")
