@@ -130,12 +130,14 @@ def is_ezhuthu_pattiyal(w):
             core = core[: -len(suf)]
             break
     lt = letters(core)
+    if len(lt) >= 2 and all(k == "uyir" for k, c, v in lt):
+        return True                                             # உயிர் எழுத்துப் பட்டியல் (அஆ, ஏஔ)
     return bool(lt) and all(k == "uyirmei" and v == "அ" for k, c, v in lt) or (lt and lt[0][0] == "aytham" and is_tampeyar(w))
 
 
 def _pattiyal_thodakkam(lt):
     """இரண்டு வெறும் அகர மெய் எழுத்தில் தொடங்கும் துண்டு — எழுத்துப் பெயர்ப் பட்டியலின் தொடக்கம் (ரழவலங் = ர ழ அலங்)."""
-    return len(lt) >= 2 and all(k == "uyirmei" and v == "அ" for k, c, v in lt[:2]) and lt[0][1] not in INITIAL
+    return len(lt) >= 2 and all(k == "uyirmei" and v == "அ" for k, c, v in lt[:2]) and not _ok_initial(lt[:1])
 
 
 def _ok_initial(lt):
@@ -147,13 +149,25 @@ def _ok_initial(lt):
     return c in INITIAL and v in INITIAL[c]
 
 
+def _eeru_maaru(w):
+    lt, fl = check_word(w)
+    return bool(lt) and lt[-1][0] == "uyirmei" and any(k == "ஈறு" and st == "மாறு" for k, d, st in fl)
+
+
+def _payir_pirippu(w):
+    """சொல்லுக்குள் மெய்யின் பின் தனி உயிர் வர இயலாது (புணர்ந்தால் உயிர்மெய் ஆகும், எழு. 18) — அச்சில் இணைந்த இரு சொல் (உயிர்ஔ = உயிர் ஔ)."""
+    return [x for x in re.split(r"(?<=்)(?=[அ-ஔ])", w) if x]
+
+
 def seer_ottu(ws):
     """சீர்ப் பிரிப்பில் பிரிந்த சொல்லை ஒன்றாக்குதல் (குற்றிய லிகரம் → குற்றியலிகரம்): மொழிமுதல் ஆகா எழுத்தில் தொடங்கும்
     துண்டு முன் துண்டோடு சேரும். ஓரெழுத்துத் துண்டு எழுத்தின் பெயர் (தம்பெயர், எழு. 66) — தனியே நிற்கும்."""
     out = []
     for w in ws:
         lt = letters(w)
-        if out and len(lt) > 1 and not _ok_initial(lt) and not is_tampeyar(w) and not is_ezhuthu_pattiyal(w) \
+        if out and _eeru_maaru(out[-1]):
+            out[-1] = out[-1] + w                                 # முன் துண்டு ஈறு ஆகாத எழுத்தில் முடிகிறது — சீர்ப் பிரிப்பு (முறைதொ கூஉம்)
+        elif out and len(lt) > 1 and not _ok_initial(lt) and not is_tampeyar(w) and not is_ezhuthu_pattiyal(w) \
                 and not _pattiyal_thodakkam(lt):
             out[-1] = out[-1] + w
         else:
@@ -163,7 +177,7 @@ def seer_ottu(ws):
 
 def check_sutra(moolam):
     """ஒரு நூற்பா → [(சொல், வகை, விவரம், நிலை)]."""
-    ws = seer_ottu([w for w in re.split(r"\s+", moolam.replace("\n", " ")) if w])
+    ws = seer_ottu([x for w in re.split(r"\s+", moolam.replace("\n", " ")) if w for x in _payir_pirippu(w)])
     out = []
     for i, w in enumerate(ws):
         lt, fl = check_word(w)
