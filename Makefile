@@ -88,3 +88,6 @@ nool-cs:
 uruthi:
 	$(PY) scripts/uruthi_attavanai.py
 .PHONY: uruthi
+suzharchi:
+	$(PY) scripts/vithi_suzharchi.py
+.PHONY: suzharchi

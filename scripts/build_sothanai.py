@@ -38,6 +38,8 @@ ADIPPADAI = {
     "test_urupu.py": {"test_ennin_saariyai": "அ", "test_kurumuthal_naankan_aaran": "ஆ", "test_nool_vadivu": "அ", "test_nool_vadivu_161": "அ", "test_palavai_vatru": "ஆ"},
     "test_vili.py": {"test_vili": "ஆ", "test_vili_kollaathavai": "ஆ"},
     "test_vinai.py": {"test_eeru_ennikkai": "அ", "test_nool_sol": "அ"},
+    "test_nool_dsl.py": {"test_build_in_sync": "இ", "test_thogai_murai": "அ", "test_moolam_unchanged": "இ", "test_othu_thalaippu_utthi": "அ",
+                         "test_utthi_saanru_in_moolam": "அ", "test_tamper_detected": "இ", "test_bad_saanru_rejected": "இ"},
 }
 
 t0 = time.time()
