@@ -12,5 +12,5 @@ python moolanool_oppeedu.py
 python nool_amaippu.py
 python ezhuthu_oppeedu.py && python muzhu_attavanai.py
 python vidhi_moolanool.py
-python moolanool_sothanai.py && python moolanool_tamil.py veliyeedu\karpanai_vidhi_moolanool.txt
+python moolanool_sothanai.py veliyeedu\karpanai_vidhi_moolanool.txt
 pause
