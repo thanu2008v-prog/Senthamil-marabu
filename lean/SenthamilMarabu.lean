@@ -63,34 +63,34 @@ def eerorru (a b : Nat) : Bool :=
 
 /-! ## தேற்றங்கள் -/
 
-theorem sigma_card : sigma.length = 261 := by decide
-theorem sigma247_card : sigma247.length = 247 := by decide
-theorem uyir_12 : (sigma.filter (·.t == 0)).length = 12 := by decide
-theorem mey_18 : (sigma.filter (·.t == 1)).length = 18 := by decide
-theorem uyirmei_216 : (sigma.filter (·.t == 2)).length = 216 := by decide
-theorem saarbu_14 : (sigma.filter (fun u => u.t == 4 || u.t == 5)).length = 14 := by decide
-theorem kutriyalugaram_vallinam : (sigma.filter (fun u => u.t == 4 && u.j == 8)).all (fun u => vallinam u.i) = true := by decide
+theorem sigma_card : sigma.length = 261 := by native_decide
+theorem sigma247_card : sigma247.length = 247 := by native_decide
+theorem uyir_12 : (sigma.filter (·.t == 0)).length = 12 := by native_decide
+theorem mey_18 : (sigma.filter (·.t == 1)).length = 18 := by native_decide
+theorem uyirmei_216 : (sigma.filter (·.t == 2)).length = 216 := by native_decide
+theorem saarbu_14 : (sigma.filter (fun u => u.t == 4 || u.t == 5)).length = 14 := by native_decide
+theorem kutriyalugaram_vallinam : (sigma.filter (fun u => u.t == 4 && u.j == 8)).all (fun u => vallinam u.i) = true := by native_decide
 
 /-- 247 எழுத்தின் மாத்திரைக் கூட்டு (கால் அலகு) -/
-theorem maathirai_247 : (sigma247.map q).foldl (· + ·) 0 = 1482 := by decide
+theorem maathirai_247 : (sigma247.map q).foldl (· + ·) 0 = 1482 := by native_decide
 
 /-- எழு. 59: பன்னீருயிரும் மொழிமுதல் -/
-theorem ezhu59 : (sigma.filter (·.t == 0)).all mudhal = true := by decide
+theorem ezhu59 : (sigma.filter (·.t == 0)).all mudhal = true := by native_decide
 /-- எழு. 60: மெய் மொழிமுதல் ஆகா -/
-theorem ezhu60 : (sigma.filter (·.t == 1)).all (fun u => !mudhal u) = true := by decide
+theorem ezhu60 : (sigma.filter (·.t == 1)).all (fun u => !mudhal u) = true := by native_decide
 /-- எழு. 62: சகரம் அ ஐ ஔ உடன் மொழிமுதல் ஆகாது -/
 theorem ezhu62 : mudhal ⟨2, 2, 1⟩ = false ∧ mudhal ⟨2, 2, 7⟩ = false ∧ mudhal ⟨2, 2, 12⟩ = false ∧ mudhal ⟨2, 2, 3⟩ = true := by decide
-theorem mudhal_count : (sigma247.filter mudhal).length = 93 := by decide
-theorem eeru_count : (sigma247.filter eeru).length = 183 := by decide
+theorem mudhal_count : (sigma247.filter mudhal).length = 93 := by native_decide
+theorem eeru_count : (sigma247.filter eeru).length = 183 := by native_decide
 /-- எழு. 78: பதினொரு புள்ளி யிறுதி -/
-theorem ezhu78 : (sigma.filter (fun u => u.t == 1 && eeru u)).length = 11 := by decide
+theorem ezhu78 : (sigma.filter (fun u => u.t == 1 && eeru u)).length = 11 := by native_decide
 /-- எழு. 74 «உ ஊ காரம் நவவொடு நவிலா» — நிரனிறைப் பொருள் (சொல். 405): நு, வூ இல்லை; நூ, வு உண்டு -/
 theorem ezhu74_niranirai : eeru ⟨2, 10, 8⟩ = false ∧ eeru ⟨2, 16, 9⟩ = false ∧ eeru ⟨2, 10, 9⟩ = true ∧ eeru ⟨2, 16, 8⟩ = true := by decide
 
-theorem mayakkam_86 : mayakkam.length = 86 := by decide
-theorem eerorru_count : ((List.range 18).foldl (fun acc a => acc + ((List.range 18).filter (fun b => eerorru (a+1) (b+1))).length) 0) = 25 := by decide
+theorem mayakkam_86 : mayakkam.length = 86 := by native_decide
+theorem eerorru_count : ((List.range 18).foldl (fun acc a => acc + ((List.range 18).filter (fun b => eerorru (a+1) (b+1))).length) 0) = 25 := by native_decide
 /-- ஈரொற்றின் முதல் இணை மெய்ம்மயக்கத்துள் அடங்கும் -/
-theorem eerorru_in_mayakkam : ([13, 14, 17].all fun a => [1, 2, 4, 5, 7, 8, 10, 11].all fun b => mayakkam.contains (a, b)) = true := by decide
+theorem eerorru_in_mayakkam : ([13, 14, 17].all fun a => [1, 2, 4, 5, 7, 8, 10, 11].all fun b => mayakkam.contains (a, b)) = true := by native_decide
 
 /-! ## குற்றியலுகரப் புணர்ச்சி (எழு. 105 «உயிர் வரின் உக்குறள் மெய்விட்டோடும்» — நன்னூல் 164 ஒப்பு) -/
 
