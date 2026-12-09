@@ -268,7 +268,7 @@ chk("ஏ எண்", "109 குன்றல் (ன் + ந): 14 பதின�
 chk("ஏ எண்", "ரிப்போ en.py பெயரோடு ஒப்பீடு: வேறுபாடு U, J, 149, 109 குன்றல் (நானூறு), ஆயிரம் இணைப்பு (105, 138), 900 / 9000 (பயனர் முடிவு) விதிகளால் மட்டும்", "பிற" not in dif, dict(dif) | {"ஒத்தவை": TOPN - sum(dif.values())})
 chk("ஏ எண்", "எண் பெயர் அணுக்கள் நூற்பாப் படிகளிலிருந்து: 90 (445), 900 தொள்ளாயிரம் (நன். 194; பயனர் முடிவு), 9000 ஒன்பதாயிரம் (பயனர் முடிவு), அடிகள் (438–444, 460–462, 464–470), 317, 472, 475, 476, 471", en_peyar(90) == "தொண்ணூறு" and en_peyar(900) == "தொள்ளாயிரம்" and en_peyar(100000) == "நூறாயிரம்" and en_peyar(9000) == "ஒன்பதாயிரம்")
 raw91 = [n for n in range(91000, 92000) if set(_en.mathippu(_en.peyar(n)["peyar"])) != {n}]
-chk("ஏ எண்", "en.py பெயரில் 91,000–91,999 இரு மதிப்பு; J விதியோடு ஒன்று", len(raw91) == 1000 and all(en_parse(TOKS[n]) == n for n in range(91000, 92000)))
+chk("ஏ எண்", f"en.py பெயரில் 91,000–91,999 இரு மதிப்பு {len(raw91)} (முன்பு 1000; J, U பொறியில் சேர்ந்த பின் 0); J விதியோடு ஒன்று", len(raw91) == 0 and all(en_parse(TOKS[n]) == n for n in range(91000, 92000)))
 _kk = [(n, w) for n in range(1, TOPN + 1) for w in en_sol_k(n)]
 _k36 = [(n, w) for n, w in _kk if any(u[0] == "k" and not (p == len(w) - 1 and u[2] == 8 and u[1] in V and (len(w) > 2 or w[0][2] not in KURIL)) for p, u in enumerate(w))]
 _miss = [(n, w) for n, w in _kk if w[-1][0] == "yx" and w[-1][2] == 8 and w[-1][1] in V and (len(w) > 2 or w[0][2] not in KURIL)]
