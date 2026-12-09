@@ -81,7 +81,7 @@ CMP = """<table class='cmp'><tr><th>கூறு</th><th>பழைய தொல�
 <div class='src'>ஒப்பீட்டு மூலம்: eap.bl.uk/archive-file/EAP1217-1-1839 · tamilex.uni-hamburg.de (critical editing) · en.wikipedia.org/wiki/Tamil_script</div>"""
 
 
-def page(TL, sha, T):
+def page(TL, sha, T, title=None, intro=None, cmp=None):
     def leaf(i, ls):
         return ("<div class='leaf'><span class='hole l'></span><span class='hole r'></span><div class='fol'>" + tamil_en(i) + "</div><div class='txt'>"
                 + "".join("<div class='ln' data-n='" + html.escape(l) + "'>" + html.escape(l) + "</div>" for l in ls) + "</div></div>")
@@ -101,12 +101,12 @@ if(m)t=t.replace(/்/g,'').replace(/ே/g,'ெ').replace(/ோ/g,'ொ').replace(
 document.getElementById('b0').className=m?'':'on';document.getElementById('b1').className=m?'on':''}"""
     tests = "".join(("✓ " if ok else "✗ ") + html.escape(n) + "<br>" for n, ok in T)
     return ("<!DOCTYPE html><html lang='ta'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
-            "<title>கற்பனை நூல் — ஓலைப் பதிப்பு (தமிழ் எழுத்து)</title><style>" + css + "</style></head><body><div class='wrap'>"
-            "<div class='head'><b>கற்பனை நூல் — ஓலைப் பதிப்பு, தற்கால தமிழ் எழுத்தில்</b><br>"
+            "<title>" + (title or "கற்பனை நூல் — ஓலைப் பதிப்பு (தமிழ் எழுத்து)") + "</title><style>" + css + "</style></head><body><div class='wrap'>"
+            + (intro or ("<div class='head'><b>கற்பனை நூல் — ஓலைப் பதிப்பு, தற்கால தமிழ் எழுத்தில்</b><br>"
             "குறிப் பதிப்பின் ஒவ்வொரு ஓலையும் வரியும் அப்படியே; ஒவ்வொரு கற்பனைக் குறியும் தமிழ் வரிவடிவாக. "
             "நூல் முறை: மெய்க்குப் புள்ளி (எழு. 15), சார்பெழுத்து அதே வடிவு (எழு. 2), ஆய்தம் ஃ, ॥௧॥ நூற்பா எண். "
-            "சுவடி வழக்கு: பிற்காலச் சுவடிகள் போல் புள்ளியும் எ/ஏ, ஒ/ஓ வேறுபாடும் இல்லை. இவை கற்பனைச் சொற்கள்; பொருள் இல்லை.</div>"
-            + CMP +
+            "சுவடி வழக்கு: பிற்காலச் சுவடிகள் போல் புள்ளியும் எ/ஏ, ஒ/ஓ வேறுபாடும் இல்லை. இவை கற்பனைச் சொற்கள்; பொருள் இல்லை.</div>"))
+            + (CMP if cmp is None else cmp) +
             "<div class='bar'><button id='b0' class='on' onclick='md(0)'>நூல் முறை</button><button id='b1' onclick='md(1)'>சுவடி வழக்கு</button></div>"
             + "".join(leaf(i, ls) for i, ls in enumerate(TL, 1))
             + "<div class='t'>" + tests + "</div><div class='sha'>" + sha + "<br>© 2026 தனுசாந்தன் வர்ணகுலசிங்கம் — தமிழுக்கும் உருவாக்கியவருக்குமான உரிமை; தொழில்நுட்ப உதவி: Claude (Anthropic).</div></div>"
