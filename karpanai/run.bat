@@ -5,7 +5,7 @@ python meel_sothanai.py
 python karpanai_ezhuthu.py
 python kattamaippu_veliyeedu.py
 python olai_pathippu.py
-python olai_sothanai.py
+python olai_sothanai.py && python olai_tamil.py
 python moolanool.py
 python moolanool_sothanai.py
 python moolanool_oppeedu.py
