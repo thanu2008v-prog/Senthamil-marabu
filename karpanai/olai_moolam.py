@@ -181,6 +181,36 @@ document.getElementById('b0').className=v?'':'on';document.getElementById('b1').
             + f"<br>SHA-256 (moolam_ola.jsonl): {sha['ola']}</div></div><script>{js}</script></body></html>")
 
 
+def sutra_md(recs):
+    """நூற்பா மட்டும், ஓலைச்சுவடி வடிவில் (ஓலை நிலை: புள்ளி இல்லை, எ/ஏ, ஒ/ஓ ஒன்று; தொடர் எழுத்து; நூற்பா முடிவில் தமிழ் எண்).
+    படியெழுதியோர் சேர்ப்பு (உ, ஒத்து முடிவு, கைச்சாத்து) இல்லை. துளை இடைவெளி «  ○  »."""
+    out = [f"# {NOOL} — நூற்பா, ஓலைச்சுவடி வடிவில்", "",
+           f"1602 நூற்பா · மூன்று கட்டு · ஏடு {len(set((r['kattu'], r['edu']) for r in recs))} · பக்கத்துக்கு {PAKKA_VARI} வரி · வரிக்கு ≈ {VARI_EZHUTHU} எழுத்து (EAP1217/1/144 அளவு).",
+           "புள்ளி இல்லை; எ/ஏ, ஒ/ஓ ஒன்று; சொல் இடைவெளி இல்லை; நூற்பா முடிவில் தமிழ் எண்; ○ = துளை.", ""]
+    prev = None
+    for r in recs:
+        if r["kattu"] != prev:
+            out += ["", f"## {r['kattu']}", ""]; prev = r["kattu"]
+        if r["vari"] == 1:
+            out += ["", f"### ஏடு {OT.tamil_en(r['edu'])} · {r['pakkam']}", "", "```"]
+        v = r["vasippu"]
+        if r["serkkai"]:
+            v = v[:len(v) - len(r["serkkai"])] if v.endswith(r["serkkai"]) else v.replace(r["serkkai"], "", 1)
+        o = olai_of(v)
+        if r["thundu"] and not r["serkkai"]:
+            us = re.findall(r"[\u0b80-\u0bff][\u0bbe-\u0bcd\u0bd7]*|.", v); b, q = [0], 0
+            for L in r["thundu"]:
+                acc = 0
+                while acc < L and q < len(us): acc += len(us[q]); q += 1
+                b.append(q)
+            o = "  ○  ".join(olai_of("".join(us[b[j]:b[j + 1]])) for j in range(len(b) - 1))
+        out.append(o)
+        if r["vari"] == PAKKA_VARI or r is recs[-1] or recs[recs.index(r) + 1]["vari"] == 1:
+            out.append("```")
+    out += ["", "© 2026 தனுசாந்தன் வர்ணகுலசிங்கம் — தமிழுக்கும் உருவாக்கியவருக்குமான உரிமை; தொழில்நுட்ப உதவி: Claude (Anthropic).", ""]
+    return "\n".join(out)
+
+
 def main():
     S, recs = build(); T = tests(S, recs)
     os.makedirs(OUT, exist_ok=True)
@@ -192,7 +222,8 @@ def main():
     files = {"moolam_ola.jsonl": jl, "கைச்சாத்து.md": kaichaathu(sha["src"], n_edu),
              "moolam_olai_README.md": README.format(nool=NOOL, pv=PAKKA_VARI, ve=VARI_EZHUTHU),
              "moolam_olai.txt": "\n".join(f"{r['kattu'][:3]}{r['edu']}{r['pakkam']}{r['vari']}\t{r['olai']}" for r in recs) + "\n",
-             "moolam_olai.html": page(recs, T, sha)}
+             "moolam_olai.html": page(recs, T, sha),
+             "தொல்காப்பியம்_ஓலைச்சுவடி_நூற்பா.md": sutra_md(recs)}
     for f, c in files.items(): open(os.path.join(OUT, f), "w", encoding="utf-8").write(c)
     sums = "".join(f"{hashlib.sha256(files[f].encode()).hexdigest()}  {f}\n" for f in sorted(files))
     open(os.path.join(OUT, "moolam_olai_SHA256SUMS"), "w", encoding="utf-8").write(sums)
