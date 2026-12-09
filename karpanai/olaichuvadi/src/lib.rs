@@ -11,6 +11,9 @@
 //!
 //! [`Nool::olai_idam`] இரண்டையும் இணைக்கிறது: ஒவ்வொரு நூற்பாவும் எந்த ஓலை, எந்த வரியில் தொடங்குகிறது.
 //!
+//! மூலநூலின் மூன்று வடிவம், விதி மாறாமல் (மூன்றும் ஒன்றிலிருந்து ஒன்று மீள்கின்றன):
+//! Σ' உரை ([`Nool::urai`]), தமிழ் எழுத்துப் பிரதி ([`tamil`], [`Nool::tamil_urai`]), இரும வடிவம் ([`irumam`], [`Nool::irumam`]).
+//!
 //! ```
 //! use olaichuvadi::{Alagu, kuri};
 //! // ẏ₁₂ = தனி மெய் (புள்ளி, எழு. 15); y₅x₈ = உயிர்மெய் (எழு. 17, 18)
@@ -22,10 +25,12 @@
 
 pub mod alagu;
 pub mod en;
+pub mod irumam;
 pub mod kuri;
 pub mod nool;
 pub mod olai;
 pub mod pizhai;
+pub mod tamil;
 
 pub use alagu::Alagu;
 pub use nool::{Adi, AdiVagai, Athikaram, Nool, Nootpa, Othu, Seer};

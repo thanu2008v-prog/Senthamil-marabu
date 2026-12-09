@@ -13,4 +13,5 @@ python nool_amaippu.py
 python ezhuthu_oppeedu.py
 python vidhi_moolanool.py
 python moolanool_sothanai.py veliyeedu\karpanai_vidhi_moolanool.txt
+python tamil_moolanool.py
 pause

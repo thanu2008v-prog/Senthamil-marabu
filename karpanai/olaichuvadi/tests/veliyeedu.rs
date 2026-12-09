@@ -196,3 +196,28 @@ fn en_kurigal_ellaam_ezhuthil_illai() {
         .count();
     assert_eq!(e, 1602);
 }
+
+/// மூலநூல்: Σ' ↔ தமிழ் ↔ இரும — Python `tamil_moolanool.py` வெளியீட்டோடு பைட்டுக்குப் பைட்.
+#[test]
+fn moolanool_tamil_irumam() {
+    for stem in ["karpanai_moolanool", "karpanai_vidhi_moolanool"] {
+        let raw = std::fs::read_to_string(veliyeedu(&format!("{stem}.txt"))).unwrap();
+        let n = Nool::padi(&raw).unwrap();
+        assert_eq!(n.urai(), raw, "{stem}: Σ' மீளுருவாக்கம்");
+        let ta = n.tamil_urai();
+        assert_eq!(
+            ta,
+            std::fs::read_to_string(veliyeedu(&format!("{stem}_tamil.txt"))).unwrap(),
+            "{stem}: தமிழ் = Python"
+        );
+        assert_eq!(Nool::tamil_padi(&ta).unwrap(), n, "{stem}: தமிழ் → நூல்");
+        let bi = n.irumam();
+        assert_eq!(
+            bi,
+            std::fs::read(veliyeedu(&format!("{stem}.bin"))).unwrap(),
+            "{stem}: இரும = Python"
+        );
+        assert_eq!(Nool::irumam_padi(&bi).unwrap(), n, "{stem}: இரும → நூல்");
+        assert!(!ta.contains(['x', 'y', 'ε']));
+    }
+}

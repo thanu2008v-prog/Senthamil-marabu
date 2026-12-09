@@ -20,7 +20,8 @@
 | `nool_amaippu.py` | அதிகாரம் → ஓத்து → நூற்பா → அடி → சீர் → அலகு; ஓலை இடம் | 4/4 |
 | `vidhi_moolanool.py` | விதி வழி கற்பனை மூலநூல் (கட்டமைப்பு விதி / தேற்றங்களிலிருந்து) | 15/15 |
 | `ezhuthu_oppeedu.py` | கற்பனை எழுத்து ↔ தற்கால எழுத்து, முழு Unicode தமிழ் (123 குறிப்புள்ளி), தமிழ் எண் ௧…௲ | 8/8 |
-| `olaichuvadi/` (Rust) | ஓலைப் பதிப்பும் மூலநூலும் Rust அமைப்பாக: `Alagu` (Σ' 261), `OlaiPathippu` → `Olai` → வரி → குறி, `Nool` → `Athikaram` → `Othu` → `Nootpa` → `Adi` → `Seer`; `olai_idam` இணைப்பு. `cd olaichuvadi && cargo test` · `cargo run --release -- ../veliyeedu [ஓலை எண்]` | 4 + 8 + 1 (doc) சோதனை; `karpanai_nool_amaippu.json` உடன் ஓத்துதோறும் ஒப்பீடு |
+| `olaichuvadi/` (Rust) | ஓலைப் பதிப்பும் மூலநூலும் Rust அமைப்பாக: `Alagu` (Σ' 261), `OlaiPathippu` → `Olai` → வரி → குறி, `Nool` → `Athikaram` → `Othu` → `Nootpa` → `Adi` → `Seer`; `olai_idam` இணைப்பு. `cd olaichuvadi && cargo test` · `cargo run --release -- ../veliyeedu [ஓலை எண்]` | 6 + 9 + 1 (doc) சோதனை; `karpanai_nool_amaippu.json` உடன் ஓத்துதோறும் ஒப்பீடு |
+| `tamil_moolanool.py` | இரண்டு கற்பனை மூலநூலும் — விதி மாறாமல் — தமிழ் எழுத்துப் பிரதியும் (`*_tamil.txt`: Σ' → தமிழ் எழுத்து, சார்பு x̆ / y̆₁₁ → எழுத்து + ˘ U+0306, எண் → ௧…௯ ௰ ௱ ௲) இரும வடிவமும் (`*.bin`, «KMN\x01» பைட் ஓட்டம்; விவரம் நிரலின் `IRUMAM`). மூன்று வடிவமும் மூல உரைக்கு எழுத்துக்கு எழுத்து மீள்கின்றன. Rust இணை `olaichuvadi/src/{tamil,irumam}.rs` பைட்டுக்குப் பைட் ஒன்று; `cargo run --release -- maatru <கோப்பு> <அடைவு>` | 5/5 × 2 |
 
 ## முடிவுகள் (2026-12-09, உரியவர் முடிவுகள் உட்பட)
 - எழு. 74 நிரனிறை (சொல். 405); 4-க்குக் குறைந்த அடி சொற்சீர் அடி (515); 355 / 356 அகலத் தேற்றம்; «பற்றுவிடுதல்» ஒரு சொல்; ஐ இரு வடிவம் (54, 56).
