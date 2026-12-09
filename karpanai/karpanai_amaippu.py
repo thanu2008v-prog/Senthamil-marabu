@@ -572,7 +572,6 @@ def skeleton_word(bu, rnd, mark="", tries=4000):
             if nxt and nxt[0] == "x": js = [q for q in js if q in KAPPA]                   # அளபெடைக்கு முன் நெடில்
             if t == "k": js = [8]
             c, q = rnd.choice(cons), rnd.choice(js)
-            if p == 0 and not mudhal(("yx", c, q)): continue_flag = True
             out.append(("yx", c, q))
         else:
             if mark == "?": out[0] = ("x", 0, 5) if bu[0][0] == "x" else ("yx", 13, 2)     # எ… / யா… (சொல். 31, 32)
@@ -712,7 +711,7 @@ def uthi_code(n): return "υ" + en_uru(n)
 
 def utthi(S, book):
     """ஒவ்வொரு உத்திக்கும் (எண், பெயர், கற்பனைக் குறி, வகை, அளவு, நிறுவல்). அளவு = அந்த உத்தி இயங்கும் நூற்பா / இடங்களின் எண்ணிக்கை."""
-    K_ = {r["id"]: kol(r) for r in S}; T = thodarbu(S); B = {b["id"][2:]: b for b in book}
+    K_ = {r["id"]: kol(r) for r in S}; T = thodarbu(S)
     kinds = collections.Counter(k["வகை"] for k in K_.values())
     heads = [r for k_, r in enumerate(S) if k_ == 0 or S[k_ - 1]["othu"] != r["othu"]]
     head_ok = sum(K_[r["id"]]["வகை"] in ("enumeration", "definition", "classification", "meta") for r in heads)
@@ -723,7 +722,7 @@ def utthi(S, book):
     gaps = 0
     for o in {r["othu"] for r in S}:
         seq = [K_[r["id"]].get("கணம்") for r in S if r["othu"] == o]
-        seen, last = {}, None
+        seen = {}
         for p, c in enumerate(seq):
             if c in seen and seen[c] != p - 1: gaps += 1
             seen[c] = p

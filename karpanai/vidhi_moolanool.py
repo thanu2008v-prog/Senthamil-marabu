@@ -89,7 +89,7 @@ def render(book):
 
 
 def compare(S, book):
-    C = collections.Counter(); T = []
+    T = []
     src_lines = [[w for w in ln.split() if K.asai(K.units(w))] for r in S for ln in r["moolam"].split("\n")]
     img_lines = [a for b in book for a in b["அடி"]]
     T.append(("அடி எண்ணிக்கை = மூலம் (" + str(len(src_lines)) + ")", len(src_lines) == len(img_lines)))

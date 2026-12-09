@@ -17,7 +17,7 @@ def main():
     ot = open(os.path.join(D, "karpanai_nool_olai.txt"), encoding="utf-8").read()
     P = parse(mt)
     # ஓலை: ஒவ்வொரு நூற்பாவும் தொடங்கும் ஓலை / வரி
-    start, leaf, line, cur = [], 1, 0, None
+    start, leaf, cur = [], 1, None
     for blk in ot.strip("\n").split("\n\n"):
         for li, ln in enumerate(blk.split("\n"), 1):
             for u in odecode(ln)[0]:

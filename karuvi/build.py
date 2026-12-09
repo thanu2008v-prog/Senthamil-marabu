@@ -12,6 +12,11 @@ GFONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link re
           '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@500;700&family=Hind+Madurai:wght@400;500;600&display=swap">')
 logic = (H / "logic.js").read_text("utf-8").replace("if (typeof module", "if (false && typeof module")
 
+# ── நூல் சொற்கள் (நூலுள் வரும் சொல் — «மாறு» → «ஒருதலை»): நூற்பா மூலத்திலிருந்தே ஒவ்வொரு முறையும்;
+#    Python இணை senthamil_marabu/ilakkanam._bookwords() — இரண்டும் ஒரே பட்டியல் (நூல்விதித் திருத்தம் 2026-12 போன்ற மூல மாற்றத்தின் பின்னும்)
+_moolam = json.loads((ROOT / "sources/moolam.json").read_text("utf-8"))
+(H / "bookwords.json").write_text(json.dumps(sorted({w for v in _moolam.values() for w in v.split()}), ensure_ascii=False, separators=(",", ":")), "utf-8")
+
 # ── Claude-இல் வெளியிடும் பக்கங்கள்
 page = (H / "page.html").read_text("utf-8").replace("/*LOGIC*/", logic).replace("/*BOOKWORDS*/", (H / "bookwords.json").read_text("utf-8"))
 (H / "noolvazhi.html").write_text(page, "utf-8")
@@ -81,6 +86,12 @@ def icon(size, pad, path, radius):
     ft = ImageFont.truetype(str(ROOT / "book/fonts/noto-serif-tamil-tamil-700-normal.woff2"), int(size * (1 - 2 * pad) * 0.62))
     l, t, r, b = d.textbbox((0, 0), "செ", font=ft)
     d.text(((size - (r - l)) / 2 - l, (size - (b - t)) / 2 - t), "செ", font=ft, fill=(246, 244, 234, 255))
+    # படம் (pixel) மாறாவிடின் கோப்பை மீண்டும் எழுதாதே — Pillow பதிப்புக்குப் பதிப்பு PNG பைட் வேறுபடுவதால்
+    # service worker கைரேகையும் (CACHE) தேவையின்றி மாறும்; மீளுருவாக்கம் நிலையாக இருக்க.
+    if path.exists():
+        with Image.open(path) as old:
+            if old.size == im.size and old.mode == im.mode and old.tobytes() == im.tobytes():
+                return
     im.save(path)
 icon(192, 0.08, APP / "icons/icon-192.png", 40)
 icon(512, 0.08, APP / "icons/icon-512.png", 108)

@@ -83,6 +83,12 @@ ok("6. நூலில் ஆங்கிலம் இல்லை", not eng, ",
 places = ["README.md", "karuvi/noolvazhi.html", "karuvi/aakkam.html", "app/aakkam/index.html", "scripts/build_book.py", "LICENSE.md"]
 ok("7. உரிமை வரி", all(FOOTER in T(p) for p in places) and not any(FOOT in T(p) for p in places), str([p for p in places if FOOTER not in T(p)]))
 
+# 8. நூல் மூல முத்திரை (SHA256SUMS) — CI-யின் முதல் படி; make check-இலும் (உருவாக்கிய தரவு மாறின் முத்திரையும் புதுப்பிக்க)
+import hashlib  # noqa: E402
+seal = [ln.split(None, 1) for ln in T("SHA256SUMS").splitlines() if ln.strip()]
+stale = [p.strip() for h, p in seal if not (ROOT / p.strip()).exists() or hashlib.sha256((ROOT / p.strip()).read_bytes()).hexdigest() != h]
+ok("8. நூல் மூல முத்திரை (SHA256SUMS)", seal and not stale, "பொருந்தாதவை: " + ", ".join(stale))
+
 w = max(len(n) for n, _, _ in R)
 for n, c, d in R:
     print(f"{'✓' if c else '✘'} {n:<{w}}  {'' if c else d}")

@@ -78,10 +78,12 @@ def check(text):
         vagai, vref = adi_vagai(n)
         sec = lambda w: w["ls"][1] if len(w["ls"]) > 1 else None
         within = []
-        if len(W) >= 3 and _same(sec(W[0]), sec(W[2])): within.append(("பொழிப்பு எதுகை", "பொருள். 403"))
-        if len(W) >= 4 and _same(sec(W[0]), sec(W[3])): within.append(("ஒரூஉ எதுகை", "பொருள். 404"))
-        if any(any(i > 0 and l["k"] == "உயிர்" and has_uyir(w["ls"][i - 1]) for i, l in enumerate(w["ls"])) for w in W):
-            within.append(("அளபெடை", "பொருள். 402"))
+        # (தொடை, நூற்பா, சான்றுச் சொல்) — logic.js-ஓடு ஒன்றே (CONTRIBUTING: இரண்டும் ஒரே முடிவு)
+        if len(W) >= 3 and _same(sec(W[0]), sec(W[2])): within.append(("பொழிப்பு எதுகை", "பொருள். 403", f"{W[0]['s']} · {W[2]['s']}"))
+        if len(W) >= 4 and _same(sec(W[0]), sec(W[3])): within.append(("ஒரூஉ எதுகை", "பொருள். 404", f"{W[0]['s']} · {W[3]['s']}"))
+        alabu = [w for w in W if any(i > 0 and l["k"] == "உயிர்" and has_uyir(w["ls"][i - 1]) for i, l in enumerate(w["ls"]))]
+        if alabu:
+            within.append(("அளபெடை", "பொருள். 402", ", ".join(w["s"] for w in alabu)))
         adi = {4: ("நாற்சீர் அடி", "பொருள். 340"), 2: ("இருசீர் அடி (வஞ்சி)", "பொருள். 352"),
                3: ("முச்சீர் அடி", "பொருள். 354")}.get(len(W), (f"{len(W)} சீர்", "பொருள். 340"))
         out.append({"line": line, "W": W, "seer": seer, "ezhuthu": n, "vagai": vagai, "vref": vref, "adi": adi, "within": within})
