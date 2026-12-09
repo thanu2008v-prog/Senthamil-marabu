@@ -1,0 +1,12 @@
+[package]
+name = "olaichuvadi"
+version = "0.1.0"
+edition = "2024"
+description = "கற்பனை நூல் — ஓலைச்சுவடிப் பதிப்பும் பிரதி வழி மூலநூலும், Rust அமைப்பாக"
+publish = false
+license-file = "../../LICENSE.md"
+
+[dependencies]
+
+[dev-dependencies]
+serde_json = "1"
