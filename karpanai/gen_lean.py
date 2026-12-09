@@ -1,0 +1,168 @@
+import os as _o, sys as _s; _s.path[:0] = [_o.path.dirname(_o.path.abspath(__file__)), _o.path.dirname(_o.path.dirname(_o.path.abspath(__file__)))]   # கற்பனை/ + களஞ்சிய வேர் (senthamil_marabu)
+"""கற்பனை அமைப்பின் விதிகளை Lean 4 தேற்றங்களாக எழுதுதல் → lean/SenthamilMarabu.lean
+ஒவ்வொரு தேற்றமும் முதலில் Python-இல் (karpanai_amaippu) உண்மை எனச் சரிபார்த்த பின்பே எழுதப்படுகிறது;
+Lean அதை மீண்டும் தனியே (decide / native_decide) நிறுவுகிறது — இரு தனிச் சரிபார்ப்பு."""
+import os, sys
+import karpanai_amaippu as K
+
+D = os.path.dirname(os.path.abspath(__file__))
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(D), "lean", "SenthamilMarabu.lean")
+KIND = {"x": 0, "y": 1, "yx": 2, "a": 3, "k": 4, "m": 5}
+enc = lambda u: f"⟨{KIND[u[0]]}, {u[1]}, {u[2]}⟩"
+L = lambda us: "[" + ", ".join(enc(u) for u in us) + "]"
+
+S247, SF = K.SIGMA, K.SIGMA_FULL
+assert len(S247) == 247 and len(SF) == 261
+n_mudhal = sum(1 for u in S247 if K.mudhal(u)); n_eeru = sum(1 for u in S247 if K.eeru(u))
+q = lambda u: int(K.M(u) * 4)
+sum247 = sum(q(u) for u in S247)
+E = sorted(K.E); assert len(E) == 86
+n_eer = sum(1 for a in K.N for b in K.N if K.EERORRU(a, b))
+# 74 நிரனிறை: நு, வூ இல்லை; நூ, வு உண்டு
+assert not K.eeru(("yx", 10, 8)) and not K.eeru(("yx", 16, 9)) and K.eeru(("yx", 10, 9)) and K.eeru(("yx", 16, 8))
+# குற்றியலுகரப் புணர்ச்சி எடுத்துக்காட்டுகள் (Python punar-இலிருந்து)
+EX = [("காடு", "அழகு"), ("பதினான்கு", "ஆயிரம்"), ("நாடு", "அரசு"), ("எட்டு", "ஆயிரம்")]
+exs = []
+for a, b in EX:
+    A, B = K.units(a), K.units(b); R = K.punar(A, B)
+    exs.append((a, b, A, B, R, "".join(K.tamil(u) for u in R)))
+assert exs[0][5] == "காடழகு" and exs[1][5] == "பதினான்காயிரம்"
+
+lean = f'''/-
+  செந்தமிழ் மரபு — கற்பனை அமைப்பின் எழுத்ததிகார விதிகள், Lean 4 தேற்றங்களாக (Mathlib தேவையில்லை).
+  © 2026 Thanushanthan Varnakulasingam (தனுசாந்தன் வர்ணகுலசிங்கம்). அனுமதியின்றிப் பயன்படுத்தவோ பிற AI ஆக்கத்துக்கோ கூடாது.
+  தொழில்நுட்ப உதவி: Claude (Anthropic).
+
+  karpanai/gen_lean.py உருவாக்கியது. ஒவ்வொரு தேற்றமும் Python-இல் (karpanai_amaippu.py) முதலில் உண்மை எனச் சோதித்த பின்பே
+  எழுதப்படுகிறது; Lean அதைத் தனியே நிறுவுகிறது.
+
+  அலகு ⟨வகை, மெய் i, உயிர் j⟩: வகை 0 உயிர் xⱼ, 1 மெய் yᵢ, 2 உயிர்மெய் yᵢxⱼ, 3 ஆய்தம் ∴, 4 சார்பு உயிர்மெய் (x̆), 5 மகரக் குறுக்கம் (y̆₁₁).
+  உயிர் j: 1 அ 2 ஆ 3 இ 4 ஈ 5 எ 6 ஏ 7 ஐ 8 உ 9 ஊ 10 ஒ 11 ஓ 12 ஔ — குறில் {{1,3,5,8,10}} (எழு. 3).
+  மெய் i: 1 க 2 ச 3 ட 4 த 5 ப 6 ற | 7 ங 8 ஞ 9 ண 10 ந 11 ம 12 ன | 13 ய 14 ர 15 ல 16 வ 17 ழ 18 ள (எழு. 19–21).
+  மாத்திரை கால் அலகில் (×4): குறில் 4, நெடில் 8, மெய் / ஆய்தம் / சார்பு 2, மகரக் குறுக்கம் 1 (எழு. 3, 4, 11, 12, 13).
+-/
+
+namespace SenthamilMarabu
+
+structure U where
+  t : Nat
+  i : Nat
+  j : Nat
+deriving DecidableEq, Repr
+
+def kuril (j : Nat) : Bool := j == 1 || j == 3 || j == 5 || j == 8 || j == 10
+def vallinam (i : Nat) : Bool := 1 ≤ i && i ≤ 6
+
+/-- Σ' = 247 + 14 சார்பு -/
+def sigma : List U := {L(SF)}
+def sigma247 : List U := sigma.take 247
+
+/-- மாத்திரை, கால் அலகில் (ஐ = 2 மாத்திரை, எழு. 54) -/
+def q (u : U) : Nat :=
+  if u.t == 1 || u.t == 3 || u.t == 4 then 2 else if u.t == 5 then 1 else if kuril u.j then 4 else 8
+
+/-- மொழிமுதல் — எழு. 59–65 -/
+def mudhal (u : U) : Bool :=
+  if u.t == 0 then true                                           -- 59
+  else if u.t != 2 then false                                     -- மெய், ஆய்தம், சார்பு (60, 101)
+  else if [1, 4, 5, 10, 11].contains u.i then true               -- 61 க த ந ப ம
+  else if u.i == 2 then !([1, 7, 12].contains u.j)               -- 62 சகரம் — அ ஐ ஔ அலங்கடை
+  else if u.i == 16 then !([8, 9, 10, 11].contains u.j)          -- 63 வகரம் — உ ஊ ஒ ஓ இல்லை
+  else if u.i == 8 then [2, 5, 10].contains u.j                  -- 64 ஞகரம் — ஆ எ ஒ
+  else if u.i == 13 then u.j == 2                                -- 65 யகரம் — ஆ
+  else false
+
+/-- மொழியீறு — எழு. 69–74, 78 (74 நிரனிறை: சொல். 405) -/
+def eeru (u : U) : Bool :=
+  if u.t == 1 then decide (u.i ≥ 8)                                            -- 78 ஞ ண ந ம ன ய ர ல வ ழ ள
+  else if u.t == 3 then false
+  else if u.t == 4 || u.t == 5 then true
+  else if u.j == 12 then u.t == 2 && (u.i == 1 || u.i == 16)                   -- 69, 70
+  else if u.t == 2 && u.j == 5 then false                                       -- 71
+  else if u.t == 2 && u.j == 10 && u.i != 10 then false                         -- 72
+  else if u.t == 2 && u.i == 8 && (u.j == 6 || u.j == 11) then false            -- 73
+  else if u.t == 2 && ((u.i == 10 && u.j == 8) || (u.i == 16 && u.j == 9)) then false   -- 74 நிரனிறை
+  else true
+
+/-- மெய்ம்மயக்கம் (மூன்று கூறு நூற்பா, எழு. 23–30): 86 இணை -/
+def mayakkam : List (Nat × Nat) := [{", ".join(f"({a}, {b})" for a, b in E)}]
+
+/-- ஈரொற்று — எழு. 48 (ய ர ழ + க ச த ப ங ஞ ந ம), எழு. 51 (ன் ம்) -/
+def eerorru (a b : Nat) : Bool :=
+  ([13, 14, 17].contains a && [1, 2, 4, 5, 7, 8, 10, 11].contains b) || (a == 12 && b == 11)
+
+/-! ## தேற்றங்கள் -/
+
+theorem sigma_card : sigma.length = 261 := by decide
+theorem sigma247_card : sigma247.length = 247 := by decide
+theorem uyir_12 : (sigma.filter (·.t == 0)).length = 12 := by decide
+theorem mey_18 : (sigma.filter (·.t == 1)).length = 18 := by decide
+theorem uyirmei_216 : (sigma.filter (·.t == 2)).length = 216 := by decide
+theorem saarbu_14 : (sigma.filter (fun u => u.t == 4 || u.t == 5)).length = 14 := by decide
+theorem kutriyalugaram_vallinam : (sigma.filter (fun u => u.t == 4 && u.j == 8)).all (fun u => vallinam u.i) = true := by decide
+
+/-- 247 எழுத்தின் மாத்திரைக் கூட்டு (கால் அலகு) -/
+theorem maathirai_247 : (sigma247.map q).foldl (· + ·) 0 = {sum247} := by decide
+
+/-- எழு. 59: பன்னீருயிரும் மொழிமுதல் -/
+theorem ezhu59 : (sigma.filter (·.t == 0)).all mudhal = true := by decide
+/-- எழு. 60: மெய் மொழிமுதல் ஆகா -/
+theorem ezhu60 : (sigma.filter (·.t == 1)).all (fun u => !mudhal u) = true := by decide
+/-- எழு. 62: சகரம் அ ஐ ஔ உடன் மொழிமுதல் ஆகாது -/
+theorem ezhu62 : mudhal ⟨2, 2, 1⟩ = false ∧ mudhal ⟨2, 2, 7⟩ = false ∧ mudhal ⟨2, 2, 12⟩ = false ∧ mudhal ⟨2, 2, 3⟩ = true := by decide
+theorem mudhal_count : (sigma247.filter mudhal).length = {n_mudhal} := by decide
+theorem eeru_count : (sigma247.filter eeru).length = {n_eeru} := by decide
+/-- எழு. 78: பதினொரு புள்ளி யிறுதி -/
+theorem ezhu78 : (sigma.filter (fun u => u.t == 1 && eeru u)).length = 11 := by decide
+/-- எழு. 74 «உ ஊ காரம் நவவொடு நவிலா» — நிரனிறைப் பொருள் (சொல். 405): நு, வூ இல்லை; நூ, வு உண்டு -/
+theorem ezhu74_niranirai : eeru ⟨2, 10, 8⟩ = false ∧ eeru ⟨2, 16, 9⟩ = false ∧ eeru ⟨2, 10, 9⟩ = true ∧ eeru ⟨2, 16, 8⟩ = true := by decide
+
+theorem mayakkam_86 : mayakkam.length = 86 := by decide
+theorem eerorru_count : ((List.range 18).foldl (fun acc a => acc + ((List.range 18).filter (fun b => eerorru (a+1) (b+1))).length) 0) = {n_eer} := by decide
+/-- ஈரொற்றின் முதல் இணை மெய்ம்மயக்கத்துள் அடங்கும் -/
+theorem eerorru_in_mayakkam : ([13, 14, 17].all fun a => [1, 2, 4, 5, 7, 8, 10, 11].all fun b => mayakkam.contains (a, b)) = true := by decide
+
+/-! ## குற்றியலுகரப் புணர்ச்சி (எழு. 105 «உயிர் வரின் உக்குறள் மெய்விட்டோடும்» — நன்னூல் 164 ஒப்பு) -/
+
+/-- நிலைமொழி ஈறு குற்றியலுகரம் (வல்லின மெய் + உ), வருமொழி முதல் உயிர் → உகரம் கெட்டு மெய் உயிரோடு புணரும் -/
+def punarU (a b : List U) : List U :=
+  match a.getLast?, b.head? with
+  | some x, some y =>
+    if (x.t == 2 || x.t == 4) && x.j == 8 && vallinam x.i && y.t == 0 then a.dropLast ++ [⟨2, x.i, y.j⟩] ++ b.tail
+    else a ++ b
+  | _, _ => a ++ b
+'''
+for n, (a, b, A, B, R, w) in enumerate(exs, 1):
+    lean += f'''
+/-- {a} + {b} = {w} -/
+theorem punar_{n} : punarU {L(A)} {L(B)} = {L(R)} := by decide
+'''
+lean += '''
+/-! ## தமிழ் எண் ௧ … ௲ (Π ↔ ௰, Ν ↔ ௱, Α ↔ ௲) — எழுதலும் படித்தலும் ஒன்றுக்கொன்று -/
+
+/-- எண் → தமிழ் எண் குறிகள் (1 முதல் 9999): ௧–௯ = 1–9, 10 = ௰, 11 = ௱, 12 = ௲ -/
+def tamilEn (n : Nat) : List Nat :=
+  let a := n / 1000; let h := n % 1000 / 100; let t := n % 100 / 10; let u := n % 10
+  (if a == 0 then [] else (if a == 1 then [] else [a]) ++ [12]) ++
+  (if h == 0 then [] else (if h == 1 then [] else [h]) ++ [11]) ++
+  (if t == 0 then [] else (if t == 1 then [] else [t]) ++ [10]) ++
+  (if u == 0 then [] else [u])
+
+/-- தமிழ் எண் குறிகள் → எண் -/
+def tamilMathi (s : List Nat) : Nat :=
+  let step := fun (acc : Nat × Nat) (c : Nat) =>
+    let (tot, cur) := acc
+    if c == 12 then (tot + (if cur == 0 then 1 else cur) * 1000, 0)
+    else if c == 11 then (tot + (if cur == 0 then 1 else cur) * 100, 0)
+    else if c == 10 then (tot + (if cur == 0 then 1 else cur) * 10, 0)
+    else (tot, c)
+  let (tot, cur) := s.foldl step (0, 0)
+  tot + cur
+
+theorem tamilEn_1602 : tamilEn 1602 = [12, 6, 11, 2] := by decide
+theorem tamilEn_roundtrip : ((List.range 9999).all fun k => tamilMathi (tamilEn (k + 1)) == k + 1) = true := by native_decide
+
+end SenthamilMarabu
+'''
+open(OUT, "w", encoding="utf-8").write(lean)
+print("எழுதியது", OUT, "| mudhal", n_mudhal, "eeru", n_eeru, "maathirai×4", sum247, "eerorru", n_eer, "| எடுத்துக்காட்டு", [e[5] for e in exs])

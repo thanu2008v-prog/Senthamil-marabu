@@ -16,4 +16,4 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Check theorems
         working-directory: lean
-        run: lean TamilUyirmei.lean
+        run: lean TamilUyirmei.lean && lean SenthamilMarabu.lean
