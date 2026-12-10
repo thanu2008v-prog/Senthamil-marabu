@@ -17,6 +17,8 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: lake update + build (மாதிரிப் பதிவிறக்கம் இல்லை)
         working-directory: lean/copilot
+        env:
+          CMAKE_POLICY_VERSION_MINIMUM: "3.5"   # CMake 4: பழைய cmake_minimum_required உள்ள துணைத் திட்டங்கள்
         run: |
           lake update LeanCopilot
           lake build

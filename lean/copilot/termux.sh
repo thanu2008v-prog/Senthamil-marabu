@@ -10,6 +10,7 @@ proot-distro login ubuntu -- bash -lc '
   apt-get update && apt-get install -y curl git build-essential cmake clang python3 ca-certificates
   [ -x "$HOME/.elan/bin/elan" ] || curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
   export PATH="$HOME/.elan/bin:$PATH"
+  export CMAKE_POLICY_VERSION_MINIMUM=3.5   # CMake 4 உடன் CTranslate2 கட்டமைப்புக்கு
   [ -d "$HOME/Senthamil-marabu" ] || git clone https://github.com/thanu2008v-prog/Senthamil-marabu "$HOME/Senthamil-marabu"
   cd "$HOME/Senthamil-marabu/lean/copilot"
   lake update LeanCopilot
