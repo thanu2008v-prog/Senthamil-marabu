@@ -1,0 +1,22 @@
+# © Thanushanthan Varnakulasingam — LeanCopilot இணைப்பு (lean/copilot) கட்டமைப்புச் சோதனை
+name: lean-copilot
+on:
+  push:
+    paths: ["lean/copilot/**", "lean/*.lean", ".github/workflows/lean-copilot.yml"]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and build tools
+        run: |
+          sudo apt-get update && sudo apt-get install -y cmake build-essential
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: lake update + build (மாதிரிப் பதிவிறக்கம் இல்லை)
+        working-directory: lean/copilot
+        run: |
+          lake update LeanCopilot
+          lake build

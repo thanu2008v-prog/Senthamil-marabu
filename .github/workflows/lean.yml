@@ -17,3 +17,8 @@ jobs:
       - name: Check theorems
         working-directory: lean
         run: lean TamilUyirmei.lean && lean SenthamilMarabu.lean
+      - name: Check theorems with Lean v4.35.0 (LeanCopilot version)
+        working-directory: lean
+        run: |
+          elan toolchain install leanprover/lean4:v4.35.0
+          lean +leanprover/lean4:v4.35.0 TamilUyirmei.lean && lean +leanprover/lean4:v4.35.0 SenthamilMarabu.lean

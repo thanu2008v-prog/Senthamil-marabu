@@ -25,3 +25,10 @@
 - வரைவின் அடிப்படைகள் (மெய் இனம், சகர முதல்) நம் நூலோடு ஒத்தவை.
 - வேறுபாடுகள்: எழுத்து எண்ணிக்கை (369 / 30 + 10 ↔ 261), அளவு (இரண்டு நிலை ↔ கால் அலகு), எழு. 74 பொருள் (நான்கும் ↔ நிரனிறை), புணர்ச்சி நிரல் (இடைச் சரம் ↔ முழுச் சொல்).
 - வரைவின் எண் முடிவுகள் (99.8 %, 100 %) தரவின்றி உள்ளன; நம் Lean தேற்றங்கள் ஒவ்வொன்றும் CI-இல் சரிபார்க்கப்படுகின்றன.
+
+## LeanCopilot இணைப்பு (`lean/copilot/`)
+
+- Lake திட்டம், Lean v4.35.0; `require LeanCopilot` — உரியவரின் fork `thanu2008v-prog/leancopilot` (commit 0781355).
+- `SenthamilMarabu`, `TamilUyirmei` தேற்றக் கோப்புகள் மாற்றமின்றி (srcDir `..`); `Inaippu.lean` இரண்டையும் import செய்கிறது; `Mathiri.lean` — `suggest_tactics`, `search_proof`, `select_premises` மாதிரி (editor-இல்).
+- Termux (Android arm64): `lean/copilot/termux.sh` — proot-distro Ubuntu உள்ளே elan, `lake update LeanCopilot`, `lake exe LeanCopilot/download`, `lake build`.
+- CI: «lean» பணி இரு Lean பதிப்பிலும் (v4.15.0, v4.35.0) தேற்றங்களைச் சரிபார்க்கிறது; «lean-copilot» பணி `lake build` இணைப்பைக் கட்டுகிறது.
