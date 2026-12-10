@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # ubuntu-latest (26.04, புதிய GCC) இல் CTranslate2 kernels_avx2 இணைப்புப் பிழை
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
