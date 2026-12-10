@@ -14,7 +14,9 @@ proot-distro login ubuntu -- bash -lc '
   [ -d "$HOME/Senthamil-marabu" ] || git clone https://github.com/thanu2008v-prog/Senthamil-marabu "$HOME/Senthamil-marabu"
   cd "$HOME/Senthamil-marabu/lean/copilot"
   lake update LeanCopilot
+  lake build LeanCopilot
+  export LD_LIBRARY_PATH="$PWD/.lake/packages/LeanCopilot/.lake/build/lib:$LD_LIBRARY_PATH"
   lake exe LeanCopilot/download
   lake build
-  echo "முடிந்தது: lake env lean Mathiri.lean  — LeanCopilot மாதிரிகளோடு"
+  echo "முடிந்தது. பின்னர் ஒவ்வொரு முறையும்: export LD_LIBRARY_PATH=$PWD/.lake/packages/LeanCopilot/.lake/build/lib; lake env lean Mathiri.lean"
 '
