@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-24.04   # ubuntu-latest (26.04, புதிய GCC) இல் CTranslate2 kernels_avx2 இணைப்புப் பிழை
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install elan and build tools
         run: |
           sudo apt-get update && sudo apt-get install -y cmake build-essential
