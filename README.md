@@ -56,6 +56,31 @@
 | `docs/` | தரவு அகராதி, தரவு அட்டை |
 | `book/` | அச்சு, மின்னூல் வடிவமைப்பு (எழுத்துரு: Noto, OFL) |
 
+## ஒருங்கிணைந்த AI &amp; மொழிபெயர்ப்புப் பொறி (v6)
+
+`senthamil_marabu` தொகுப்பில் தொல்காப்பிய-அடிப்படையிலான பின்வரும் v6 கருவிகளும் சேர்க்கப்பட்டுள்ளன:
+
+- `BilingualEngine` — இருமொழிக் கணிப்பு, வேற்றுமை மற்றும் மரபு சார்ந்த பதில்
+- `CitaivuLinter` — மரபியல் 10 சிதைவுகள் மற்றும் 32 உத்தி தணிக்கை
+- `SeyaliTranslator` — SVO/SOV மாற்றத் திட்டம், வெளிப்புற மொழிபெயர்ப்பு தணிக்கை
+- `UniversalTranslator` — 14+ மொழி வகைப்பாடுகள் மற்றும் பயன்பாட்டுத் துறைகள்
+- `BookGapDetector` — 27 இயல்கள் முழுமைத் தணிக்கை
+- `InputInspector` / `CreativeStudio` — உள்ளீடு சீரமைப்பு, கவிதை மற்றும் கட்டுரை தணிக்கை
+- `UnifiedAIConsole` / CLI — ஒருங்கிணைந்த கட்டளை இடைமுகம்
+
+```bash
+python3 -m senthamil_marabu.cli kel "Rust Ownership"
+python3 -m senthamil_marabu.cli inspect "அவன் அங்கு சென்றான்"
+python3 -m unittest discover -s tests -v
+```
+
+கோப்பு இடம், மொழிபெயர்ப்பு விதிகள் மற்றும் ஒருங்கிணைப்புக்கான விவரங்கள்:
+
+- `V6_README.md`
+- `INTEGRATION_GUIDE.md`
+- `docs/senthamil-marabu-all-rules-compendium.md`
+- `karuvi/studio_widget.html`
+
 ## உருவாக்கல்
 
 ```
