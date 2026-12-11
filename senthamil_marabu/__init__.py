@@ -335,3 +335,29 @@ def kel(question, max_results=5):
     if results:
         return {"type": "search", "query": q, "results": results}
     return _nool_evidence(q, max_results)
+
+
+# v6 universal AI and translation engine
+from .bilingual_engine import BilingualEngine
+from .citaivu_linter import CITAVU_CATALOG, lint_text, lint_to_dicts, utti_audit
+from .seyali_translator import SeyaliTranslator
+from .input_inspector import InputInspector
+from .creative_studio import CreativeStudio
+from .ai_console_bridge import UnifiedAIConsole
+from .book_gap_detector import TOLKAPPIYAM_27_IYALS, BookGapDetector
+from .universal_translator import LanguageProfile, LANGUAGE_PROFILES, UniversalTranslator
+from .tamil_orthography_handler import (
+    apply_number_sandhi,
+    int_to_classical_tamil,
+    normalize_tamil_spacing_and_symbols,
+    tamil_numeral_to_int,
+)
+
+__all__ = [
+    "BilingualEngine", "CITAVU_CATALOG", "lint_text", "lint_to_dicts", "utti_audit",
+    "SeyaliTranslator", "InputInspector", "CreativeStudio", "UnifiedAIConsole",
+    "BookGapDetector", "TOLKAPPIYAM_27_IYALS", "UniversalTranslator",
+    "LanguageProfile", "LANGUAGE_PROFILES", "apply_number_sandhi",
+    "int_to_classical_tamil", "normalize_tamil_spacing_and_symbols",
+    "tamil_numeral_to_int",
+]
