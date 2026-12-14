@@ -37,10 +37,17 @@ def _en(m):
     o = OT.tamil_en(int(a)) or "௦"
     return o + ("." + "".join(OT.TD[int(c)] if c != "0" else "௦" for c in b) if b else "")
 def ta_ilakkam(t):
-    parts, i = [], 0
+    t = neekku(t); parts, i = [], 0
     for m in _KAAPPU.finditer(t):
         parts += [re.sub(r"\d+(?:\.\d+)?", _en, t[i:m.start()]), m.group(0)]; i = m.end()
     return "".join(parts + [re.sub(r"\d+(?:\.\d+)?", _en, t[i:])])
+def neekku(t):                              # உரியவர் (2026-12-15): வாசிக்கும் கோப்பில் அரபு இலக்க அடையாளம் எதுவும் வேண்டாம்
+    t = re.sub(r",?\s*SHA-256(?: \([^)]*\))?:?\s*[0-9a-f]{64}", "", t)
+    t = re.sub(r"`?moolam_olai_SHA256SUMS`?", "கைரேகைக் கோப்பு", t)
+    t = t.replace("EAP1217/1/144", "தமிழ்ப் பல்கலைக்கழகச் சுவடி")
+    return t
+
+
 def ta_html(h):                             # குறிச்சொல், style, script உள்ளே தொடாது
     out = []
     for seg in re.split(r"(<style.*?</style>|<script.*?</script>|<[^>]+>)", h, flags=re.S):
