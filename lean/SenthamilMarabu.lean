@@ -138,4 +138,48 @@ def tamilMathi (s : List Nat) : Nat :=
 theorem tamilEn_1602 : tamilEn 1602 = [12, 6, 11, 2] := by decide
 theorem tamilEn_roundtrip : ((List.range 9999).all fun k => tamilMathi (tamilEn (k + 1)) == k + 1) = true := by native_decide
 
+
+/-! ## அளவைக் கோட்பாட்டு இணைப்பு (பிறன் கோள்) — மாத்திரை ஓர் அளவு -/
+
+/-- மதிப்பு v (கால் அலகு) உடைய எழுத்துக் கணத்தின் அளவு (எண்ணிக்கை) -/
+def muOf (v : Nat) : Nat := (sigma247.filter (fun u => q u == v)).length
+
+/-- லெபெக் முறைக் கூட்டு: மதிப்பால் பிரித்து Σ v · μ{q = v} — நேரடிக் கூட்டோடு ஒன்று (1482 கால் = 370½ மாத்திரை) -/
+theorem maathirai_lebesgue : 1 * muOf 1 + 2 * muOf 2 + 4 * muOf 4 + 8 * muOf 8 = (sigma247.map q).foldl (· + ·) 0 := by native_decide
+/-- மதிப்புப் பிரிவு: ½ → 19, 1 → 95, 2 → 133 (247 எழுத்து; ¼ சார்பில் மட்டும்) -/
+theorem maathirai_pirivu : muOf 1 = 0 ∧ muOf 2 = 19 ∧ muOf 4 = 95 ∧ muOf 8 = 133 := by native_decide
+/-- எழு. 5 «மூவள பிசைத்தல் ஓரெழுத் தின்றே»: 3 மாத்திரை (12 கால்) எழுத்துக் கணம் வெறுமை — அளவு 0 -/
+theorem ezhu5_alavu_poojyam : (sigma.filter (fun u => q u == 12)).length = 0 := by native_decide
+
+/-! ## குறியீட்டுக் கோட்பாட்டு இணைப்பு (பிறன் கோள்) — பொருள். 650 «ஐயமும் மருட்கையும் நீக்கி ஒரு பொருள்» ≈ ஒற்றைப் பிழை திருத்தம் -/
+
+def xor3 (a b c : Bool) : Bool := xor (xor a b) c
+
+/-- Hamming(7,4): (P1 P2 D1 P4 D2 D3 D4) -/
+def hEnc (d1 d2 d3 d4 : Bool) : List Bool :=
+  [xor3 d1 d2 d4, xor3 d1 d3 d4, d1, xor3 d2 d3 d4, d2, d3, d4]
+
+def flip (w : List Bool) (k : Nat) : List Bool := w.mapIdx fun i b => if i == k then !b else b
+
+/-- syndrome (S4 S2 S1)₂ — பிழை இடம் (1–7), 0 = பிழையில்லை -/
+def syndrome (w : List Bool) : Nat :=
+  let b := fun i => w.getD (i - 1) false
+  let s1 := xor (xor3 (b 1) (b 3) (b 5)) (b 7)
+  let s2 := xor (xor3 (b 2) (b 3) (b 6)) (b 7)
+  let s4 := xor (xor3 (b 4) (b 5) (b 6)) (b 7)
+  (if s4 then 4 else 0) + (if s2 then 2 else 0) + (if s1 then 1 else 0)
+
+def hDec (w : List Bool) : List Bool := let s := syndrome w; if s == 0 then w else flip w (s - 1)
+
+/-- PDF எடுத்துக்காட்டு: 1011 → 0110011; 6-ஆம் பிட் பிழை → syndrome 6 -/
+theorem hamming_pdf : hEnc true false true true = [false, true, true, false, false, true, true] ∧
+    syndrome (flip (hEnc true false true true) 5) = 6 := by decide
+
+def bools : List Bool := [false, true]
+
+/-- 16 தரவுச் சொல் × 7 இடம்: ஒவ்வொரு ஒற்றைப் பிழையும் திருத்தப்படும்; பிழையில்லாச் சொல் மாறாது -/
+theorem hamming_corrects_single : (bools.all fun a => bools.all fun b => bools.all fun c => bools.all fun d =>
+    let w := hEnc a b c d
+    syndrome w == 0 && (List.range 7).all fun k => hDec (flip w k) == w) = true := by native_decide
+
 end SenthamilMarabu
