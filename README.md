@@ -81,6 +81,17 @@ python3 -m unittest discover -s tests -v
 - `docs/senthamil-marabu-all-rules-compendium.md`
 - `karuvi/studio_widget.html`
 
+## ஓலைச்சுவடி வார்ப்புரு & சரிபார்ப்பு
+
+- வார்ப்புரு: `karpanai/olai_chuvadi_template.md`
+- சரிபார்ப்புக் கருவி: `scripts/olai_validator.py`
+- உருவாக்கப்படும் JSON report: `data_v2/karpanai_olai_validation.json`
+
+```bash
+python3 scripts/olai_validator.py
+make olai
+```
+
 ## உருவாக்கல்
 
 ```
