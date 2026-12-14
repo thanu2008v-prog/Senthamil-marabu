@@ -20,6 +20,95 @@ def tamil_en(n):                                           # ezhuthu_oppeedu.tam
     return o
 
 
+# எல்லா இலக்கமும் தமிழ் எண்ணாக (௧ ௰ ௱ ௲; பின்னம் புள்ளிக்குப் பின் இலக்கம் இலக்கமாக; ௦ = சுழி).
+# மாற்றாதவை: SHA-256 கைரேகை, நூலக அடையாள எண் EAP1217/1/144, «SHA-256» என்ற பெயர் — இவை அடையாளங்கள், எண்ணிக்கை அல்ல.
+_KAAPPU = re.compile(r"SHA-256|SHA256SUMS|U\+[0-9A-F]+")
+def _en(m):
+    a, _, b = m.group(0).partition(".")
+    o = tamil_en(int(a)) or "௦"
+    return o + ("." + "".join(TD[int(c)] if c != "0" else "௦" for c in b) if b else "")
+def ta_ilakkam(t):
+    t = neekku(t); parts, i = [], 0
+    for m in _KAAPPU.finditer(t):
+        parts += [re.sub(r"\d+(?:\.\d+)?", _en, t[i:m.start()]), m.group(0)]; i = m.end()
+    return "".join(parts + [re.sub(r"\d+(?:\.\d+)?", _en, t[i:])])
+def neekku(t):                              # உரியவர் (2026-12-15): வாசிக்கும் கோப்பில் அரபு இலக்க அடையாளம் எதுவும் வேண்டாம்
+    t = re.sub(r",?\s*SHA-256(?: \([^)]*\))?:?\s*[0-9a-f]{40,64}", "", t)
+    t = re.sub(r"\s*\b[0-9a-f]{40,64}\b", "", t)                     # மற்ற கைரேகைகள்
+    t = re.sub(r"`?\w*SHA256SUMS`?", "கைரேகைக் கோப்பு", t)
+    t = re.sub(r"https?://\S+|\b[\w.-]+\.(?:uk|org|com)/\S*", "இணைப்பு", t)  # இணைப்பு முகவரி (href மாறாது)
+    t = re.sub(r"EAP\d+(?:[/-]\d+)*", "தமிழ்ப் பல்கலைக்கழகச் சுவடி", t)
+    t = t.replace("U+0B80–U+0BFF", "தமிழ் Unicode அடைவு")
+    return t
+
+
+def ta_html(h):                             # குறிச்சொல், style, script உள்ளே தொடாது
+    out = []
+    for seg in re.split(r"(<style.*?</style>|<script.*?</script>|<[^>]+>)", h, flags=re.S):
+        out.append(seg if seg.startswith("<") else ta_ilakkam(seg))
+    return "".join(out)
+
+
+def en_vasippu():
+    """தமிழ் எண் வாசிக்கும் முறை — பொருள், உரை (உரியவர் 2026-12-15). சொல் வடிவும் விதியும் senthamil_marabu.en இலிருந்தே;
+    இங்கே புதிதாக எழுதிய வடிவு எதுவும் இல்லை. எண்கள் அரபு இலக்கத்தில் எழுதப்பட்டு ta_ilakkam மூலம் தமிழ் எண்ணாகும்."""
+    from senthamil_marabu import en as EN
+    pe = lambda n: EN.peyar(n)["peyar"]
+    sut = lambda n: ", ".join(dict.fromkeys(v["sutra"] for v in EN.peyar(n)["vithi"])) or "இயல்பு"
+    L = ["## எண் வாசிக்கும் முறை", "",
+         "### குறிகள்", "", "| குறி | பெயர் | மதிப்பு |", "|---|---|---|"]
+    L += [f"| {TD[d]} | {pe(d)} | {d} |" for d in range(1, 10)]
+    L += [f"| {g} | {pe(v)} | {v} |" for g, v in (("௰", 10), ("௱", 100), ("௲", 1000))]
+    L += ["", "### பொருள்", "",
+          "தமிழ் எண் இடமதிப்பு எண் அல்ல; சொல்லைப் போல எழுதப்படுகிறது. பெரியது முதலில் வரும். "
+          "௰ ௱ ௲ என்னும் மூன்று குறிக்கு முன் நிற்கும் இலக்கம் அதைப் பெருக்கும்; பின் நிற்பது கூட்டப்படும். "
+          "ஒன்று பெருக்குவதாயின் எழுதப்படாது (௰௩, ௲௬௱௨); சுழிக் குறி தேவையில்லை — இல்லாத இடம் வெறுமனே விடப்படும் "
+          "(நாள் போன்ற இடங்களில் மட்டும் ௦ = சுழி).", "",
+          "### உரை", "",
+          "இம்முறை நூலின் எண் கூற்றையே ஒத்தது: அடுக்கி வருதல் பெருக்கல் — «ஈர் ஐங் குற்றம்» = 2 × 5 = 10 (பொருள். 644); "
+          "«தலை இட்ட» கூட்டல் — «மூன்றுதலை யிட்ட முப்பது» = 30 + 3 (எழு. 103); «குறை» கழித்தல் (பொருள். 406). "
+          "௪௰ என்பது «நான்கு பத்து» (பெருக்கல்), ௪௰௪ என்பது «நான்கு பத்துத் தலை இட்ட நான்கு» (கூட்டல்). "
+          "குறியை அப்படியே சொல்லாகப் படிப்பதில்லை: சொற்கள் புணரும்போது எண்ணுப்பெயர் விதிகள் (எழு. 433–480) இயங்கும். "
+          "கீழே ஒவ்வொரு வாசிப்பும் எண் பொறியின் (senthamil_marabu/en.py) வெளியீடு; அதன் விதிச் சூத்திரங்கள் உடன்.", "",
+          "### இப்பதிப்பில் வரும் எண்கள் — வாசிப்பு", "", "| எழுத்து | வாசிப்பு | விதி | வரும் இடம் |", "|---|---|---|---|"]
+    for n, where in ((13, "பக்கத்துக்கு வரி"), (23, "நூற்பா எண் (எ.கா.)"), (44, "ஏட்டுத் தொகை"), (65, "வரிக்கு எழுத்து"),
+                     (483, "எழுத்ததிகாரம்"), (463, "சொல்லதிகாரம்"), (656, "பொருளதிகாரம்"), (1602, "நூற்பாத் தொகை"), (2026, "ஆண்டு")):
+        L.append(f"| {tamil_en(n)} | {pe(n)} | {sut(n)} | {where} |")
+    L += ["", "நூற்பா எண்: ஒவ்வொரு நூற்பாவின் முடிவில் அடுத்த சொல்லோடு ஒட்டி வரும் எண் அந்நூற்பாவின் எண் — "
+          f"«…தெரியுஙகாலை{tamil_en(21)}» = நூற்பா {pe(21)}. ஒவ்வோர் அதிகாரத்திலும் ௧ முதல் புதிதாக எண்ணப்படும்.", "",
+          "பின்னமும் நாளும் (நூலில் விதி இல்லை — ஒருதலை அன்மை): ௰௮.௬ = பதினெட்டும் பத்தில் ஆறும்; "
+          "நாள் ௨௲௨௰௬-௰௨-௯ = ஆண்டு, திங்கள், நாள் என்ற வரிசை.", ""]
+    for n in range(1, 2027):                # சரிபார்ப்பு: இப்பதிப்பின் எல்லா எண்ணும் (௧–௨௲௨௰௬) எழுத்து ↔ மதிப்பு ↔ பெயர்
+        assert en_mathi(tamil_en(n)) == n and pe(n)
+    return "\n".join(L)
+
+
+def en_mathi(t):                            # தமிழ் எண் எழுத்து → மதிப்பு (வாசிப்பு முறையின் சரிபார்ப்பு)
+    V = {v: k for k, v in TD.items()}; tot = acc = pend = 0
+    for ch in t:
+        if ch in V: pend = V[ch]
+        elif ch in "௰௱": acc += (pend or 1) * (10 if ch == "௰" else 100); pend = 0
+        elif ch == "௲": tot += ((acc + pend) or 1) * 1000; acc = pend = 0
+    return tot + acc + pend
+
+
+def md_html(md):                           # en_vasippu பகுதியை HTML ஆக்க (தலைப்பு, அட்டவணை, பத்தி மட்டும்)
+    out, rows = [], []
+    def flush():
+        if rows:
+            out.append("<table class='ev'>" + "".join("<tr>" + "".join(f"<td>{html.escape(c.strip())}</td>" for c in r) + "</tr>" for r in rows) + "</table>"); rows.clear()
+    for ln in md.split("\n"):
+        if ln.startswith("|"):
+            if not set(ln) <= set("|-"): rows.append(ln.strip("|").split("|"))
+            continue
+        flush()
+        if ln.startswith("### "): out.append(f"<h4>{html.escape(ln[4:])}</h4>")
+        elif ln.startswith("## "): out.append(f"<h3>{html.escape(ln[3:])}</h3>")
+        elif ln.strip(): out.append(f"<p>{html.escape(ln)}</p>")
+    flush()
+    return "<div class='ev'>" + "".join(out) + "</div>"
+
+
 def line_ta(s):
     us, ok = O.odecode(s)
     assert ok, s[:40]
@@ -65,7 +154,7 @@ def main():
     sha = hashlib.sha256(text.encode()).hexdigest()
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, "karpanai_nool_olai_tamil.txt"), "w", encoding="utf-8").write(text + "\n")
-    open(os.path.join(OUT, "karpanai_nool_olai_tamil.html"), "w", encoding="utf-8").write(page(TL, sha, T))
+    open(os.path.join(OUT, "karpanai_nool_olai_tamil.html"), "w", encoding="utf-8").write(ta_html(page(TL, sha, T).replace("<div class='t'>", md_html(en_vasippu()) + "<div class='t'>", 1)))
     for name, ok in T: print("நிறுவு" if ok else "மறு", name)
     print(f"{sum(ok for _, ok in T)}/{len(T)} | ஓலை {len(TL)} | நூற்பா {len(nums)} | SHA {sha[:12]}")
 

@@ -107,6 +107,6 @@ if __name__ == "__main__":
     sha = hashlib.sha256(text.encode()).hexdigest()
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, "karpanai_nool_olai.txt"), "w", encoding="utf-8").write(text + "\n")
-    open(os.path.join(OUT, "karpanai_nool_olai.html"), "w", encoding="utf-8").write(page(leaves, sha))
+    open(os.path.join(OUT, "karpanai_nool_olai.html"), "w", encoding="utf-8").write(__import__("olai_tamil").ta_html(page(leaves, sha)))
     for name, ok in T: print("நிறுவு" if ok else "மறு", name)
     print(f"{sum(ok for _, ok in T)}/{len(T)} | நூற்பா {count} | ஓலை {len(leaves)} | SHA {sha[:12]}")

@@ -29,32 +29,6 @@ NAMES = json.load(open(os.path.join(next(p for p in (os.path.join(os.path.dirnam
 PADKEY = {"ezhu": "ezhuthu", "sol": "sol", "porul": "porul"}
 
 
-# எல்லா இலக்கமும் தமிழ் எண்ணாக (௧ ௰ ௱ ௲; பின்னம் புள்ளிக்குப் பின் இலக்கம் இலக்கமாக; ௦ = சுழி).
-# மாற்றாதவை: SHA-256 கைரேகை, நூலக அடையாள எண் EAP1217/1/144, «SHA-256» என்ற பெயர் — இவை அடையாளங்கள், எண்ணிக்கை அல்ல.
-_KAAPPU = re.compile(r"[0-9a-f]{64}|EAP\d+/\d+/\d+|SHA-256|SHA256SUMS|U\+[0-9A-F]+")
-def _en(m):
-    a, _, b = m.group(0).partition(".")
-    o = OT.tamil_en(int(a)) or "௦"
-    return o + ("." + "".join(OT.TD[int(c)] if c != "0" else "௦" for c in b) if b else "")
-def ta_ilakkam(t):
-    t = neekku(t); parts, i = [], 0
-    for m in _KAAPPU.finditer(t):
-        parts += [re.sub(r"\d+(?:\.\d+)?", _en, t[i:m.start()]), m.group(0)]; i = m.end()
-    return "".join(parts + [re.sub(r"\d+(?:\.\d+)?", _en, t[i:])])
-def neekku(t):                              # உரியவர் (2026-12-15): வாசிக்கும் கோப்பில் அரபு இலக்க அடையாளம் எதுவும் வேண்டாம்
-    t = re.sub(r",?\s*SHA-256(?: \([^)]*\))?:?\s*[0-9a-f]{64}", "", t)
-    t = re.sub(r"`?moolam_olai_SHA256SUMS`?", "கைரேகைக் கோப்பு", t)
-    t = t.replace("EAP1217/1/144", "தமிழ்ப் பல்கலைக்கழகச் சுவடி")
-    return t
-
-
-def ta_html(h):                             # குறிச்சொல், style, script உள்ளே தொடாது
-    out = []
-    for seg in re.split(r"(<style.*?</style>|<script.*?</script>|<[^>]+>)", h, flags=re.S):
-        out.append(seg if seg.startswith("<") else ta_ilakkam(seg))
-    return "".join(out)
-
-
 def olai_of(t):                            # §3: புள்ளி இல்லை; எ/ஏ, ஒ/ஓ ஒன்று
     return OT.chuvadi(t)
 
@@ -212,7 +186,7 @@ def sutra_md(recs):
     படியெழுதியோர் சேர்ப்பு (உ, ஒத்து முடிவு, கைச்சாத்து) இல்லை. துளை இடைவெளி «  ○  »."""
     out = [f"# {NOOL} — நூற்பா, ஓலைச்சுவடி வடிவில்", "",
            f"1602 நூற்பா · மூன்று கட்டு · ஏடு {len(set((r['kattu'], r['edu']) for r in recs))} · பக்கத்துக்கு {PAKKA_VARI} வரி · வரிக்கு ≈ {VARI_EZHUTHU} எழுத்து (EAP1217/1/144 அளவு).",
-           "புள்ளி இல்லை; எ/ஏ, ஒ/ஓ ஒன்று; சொல் இடைவெளி இல்லை; நூற்பா முடிவில் தமிழ் எண்; ○ = துளை.", ""]
+           "புள்ளி இல்லை; எ/ஏ, ஒ/ஓ ஒன்று; சொல் இடைவெளி இல்லை; நூற்பா முடிவில் தமிழ் எண்; ○ = துளை.", "", OT.en_vasippu(), ""]
     prev = None
     for r in recs:
         if r["kattu"] != prev:
@@ -245,11 +219,11 @@ def main():
     jl = "\n".join(json.dumps(r, ensure_ascii=False) for r in recs) + "\n"
     sha["ola"] = hashlib.sha256(jl.encode()).hexdigest()
     n_edu = {k: max(r["edu"] for r in recs if r["kattu"] == k) for k in PADALAM.values()}
-    files = {"moolam_ola.jsonl": jl, "கைச்சாத்து.md": ta_ilakkam(kaichaathu(sha["src"], n_edu)),
-             "moolam_olai_README.md": ta_ilakkam(README.format(nool=NOOL, pv=PAKKA_VARI, ve=VARI_EZHUTHU)),
+    files = {"moolam_ola.jsonl": jl, "கைச்சாத்து.md": OT.ta_ilakkam(kaichaathu(sha["src"], n_edu)),
+             "moolam_olai_README.md": OT.ta_ilakkam(README.format(nool=NOOL, pv=PAKKA_VARI, ve=VARI_EZHUTHU)),
              "moolam_olai.txt": "\n".join(f"{r['kattu'][:3]}{OT.tamil_en(r['edu'])}{r['pakkam']}{OT.tamil_en(r['vari'])}\t{r['olai']}" for r in recs) + "\n",
-             "moolam_olai.html": ta_html(page(recs, T, sha)),
-             "தொல்காப்பியம்_ஓலைச்சுவடி_நூற்பா.md": ta_ilakkam(sutra_md(recs))}
+             "moolam_olai.html": OT.ta_html(page(recs, T, sha)),
+             "தொல்காப்பியம்_ஓலைச்சுவடி_நூற்பா.md": OT.ta_ilakkam(sutra_md(recs))}
     for f, c in files.items(): open(os.path.join(OUT, f), "w", encoding="utf-8").write(c)
     sums = "".join(f"{hashlib.sha256(files[f].encode()).hexdigest()}  {f}\n" for f in sorted(files))
     open(os.path.join(OUT, "moolam_olai_SHA256SUMS"), "w", encoding="utf-8").write(sums)
