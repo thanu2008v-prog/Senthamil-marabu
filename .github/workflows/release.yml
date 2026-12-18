@@ -77,7 +77,7 @@ jobs:
           mkdir -p dist
           cp build/book/senthamil_marabu.pdf build/book/senthamil_marabu.epub dist/
           zip -j dist/senthamil-marabu-data-${GITHUB_REF_NAME}.zip senthamil_marabu/data/sutras.jsonl build/sutras_v2.csv build/senthamil_v2.db datapackage.json docs/TARAVU.md docs/DATA_CARD.md schema/sutra.v2.schema.json LICENSE.md CITATION.cff
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           files: dist/*
           generate_release_notes: true
