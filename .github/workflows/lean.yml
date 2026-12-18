@@ -28,11 +28,11 @@ jobs:
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Check theorems
+      - name: Build Lake targets and check standalone theorems
         working-directory: lean
-        run: lean TamilUyirmei.lean && lean SenthamilMarabu.lean && lean MuzhuNoorpa.lean
+        run: lake -Kjobs=1 build SenthamilMarabu && lake -Kjobs=1 build SenthamilMarabuKanitham && lake env lean MuzhuNoorpa.lean && lean TamilUyirmei.lean && lean SenthamilMarabu.lean
       - name: Check theorems with Lean v4.35.0 (LeanCopilot version)
         working-directory: lean
         run: |
           elan toolchain install leanprover/lean4:v4.35.0
-          lean +leanprover/lean4:v4.35.0 TamilUyirmei.lean && lean +leanprover/lean4:v4.35.0 SenthamilMarabu.lean && lean +leanprover/lean4:v4.35.0 MuzhuNoorpa.lean
+          lean +leanprover/lean4:v4.35.0 TamilUyirmei.lean && lean +leanprover/lean4:v4.35.0 SenthamilMarabu.lean

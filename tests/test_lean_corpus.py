@@ -1,7 +1,12 @@
 import unittest
 from pathlib import Path
 
-from scripts.generate_lean_pothu import ROOT, load_corpus, render_lean
+from scripts.generate_lean_pothu import (
+    ROOT,
+    load_corpus,
+    render_lean,
+    render_lean_modules,
+)
 from senthamil_marabu.punarchi import punar
 
 
@@ -19,8 +24,33 @@ class LeanCorpusTests(unittest.TestCase):
         self.assertEqual(len({sutra["id"] for sutra, _ in records}), 1602)
         self.assertEqual(
             render_lean(records),
-            (ROOT / "lean" / "MuzhuNoorpa.lean").read_text(encoding="utf-8"),
+            (ROOT / "lean" / "SenthamilMarabu" / "MuzhuNool.lean").read_text(encoding="utf-8"),
         )
+
+    def test_generator_splits_by_othu_and_does_not_guess_missing_iyal(self):
+        records = load_corpus(ROOT)
+        generated = render_lean_modules(records)
+        corpus_modules = [
+            content for path, content in generated.items()
+            if path.startswith("SenthamilMarabu/NoolCorpus/")
+        ]
+        self.assertEqual(
+            sum(content.count(": PothuNoorpa :=") for content in corpus_modules),
+            1602,
+        )
+        self.assertEqual(
+            len(corpus_modules),
+            len(list((ROOT / "data_v2").glob("*/*.jsonl"))),
+        )
+        lakefile = (ROOT / "lean" / "lakefile.lean").read_text(encoding="utf-8")
+        for path in generated:
+            if path.startswith("SenthamilMarabu/NoolCorpus/"):
+                module_name = Path(path).stem
+                self.assertIn(f"`SenthamilMarabu.NoolCorpus.{module_name}", lakefile)
+        ezhu_302_module = generated[
+            "SenthamilMarabu/NoolCorpus/EzhuthuOthu08.lean"
+        ]
+        self.assertIn("linguisticTier := none", ezhu_302_module)
 
     def test_ezhu_302_example_matches_repository_rule_and_engine(self):
         records = {sutra["id"]: (sutra, rule) for sutra, rule in load_corpus(ROOT)}

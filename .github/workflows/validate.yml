@@ -98,7 +98,7 @@ jobs:
       - name: Check (validate, migrate, nool-check, rules, nool, build-v2)
         run: make check
       - name: Uncommitted changes after build (data_v2, packed data, docs, Lean corpus)
-        run: git diff --exit-code -- data_v2 senthamil_marabu/data docs datapackage.json lean/MuzhuNoorpa.lean
+        run: git diff --exit-code -- data_v2 senthamil_marabu/data docs datapackage.json lean/MuzhuNoorpa.lean lean/SenthamilMarabu/MuzhuNool.lean lean/SenthamilMarabu/NoolCorpus
       - name: Install package and run example
         run: |
           pip install .
