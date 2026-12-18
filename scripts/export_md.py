@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 import senthamil_marabu as sm                                        # noqa: E402
 from thoguppu import KOPPU, edu                                      # noqa: E402
+from senthamil_marabu.number_format import preserve_sutra_moolam  # noqa: E402
 
 OUT = ROOT / "build" / "thani_md"
 ZIP = ROOT / "build" / "senthamil-marabu-md.zip"
@@ -47,7 +48,7 @@ for r in sm.sutras():
     if k != cur:
         cur = k
         nl += [f"## {NAMES[r['padalam']]['_']} · ஓத்து {r['othu']} — {NAMES[r['padalam']][str(r['othu'])]}", ""]
-    nl += [f"### {PAD[r['padalam']]} {r['sutra']}", "", "  \n".join(r["moolam"].split("\n")), ""]
+    nl += [f"### {PAD[r['padalam']]} {r['sutra']}", "", "  \n".join(preserve_sutra_moolam(r["moolam"]).split("\n")), ""]
     n_s += 1
 assert n_s == 1602
 nool = f"{len(keys) + 1:02d}_nool_1602.md"

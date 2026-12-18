@@ -30,3 +30,12 @@ def test_nool_kootru_mathippu(idam, kootru, enn):
 def test_suzharchi():
     for n in list(range(1, 2000)) + list(range(2000, 100001, 97)):
         assert n in en.mathippu(en.peyar(n)["peyar"]), n
+
+
+def test_number_output_scopes():
+    from senthamil_marabu.number_format import nool_enn, reader_enn, reader_percent
+
+    assert nool_enn(625) == "அறுநூற்று இருபத்தைந்து"
+    assert reader_enn(1602) == "1602"
+    assert reader_enn(625) == "625"
+    assert reader_percent(99.8) == "99.8%"

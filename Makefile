@@ -39,7 +39,7 @@ pack:
 	$(PY) scripts/pack_data.py
 	$(PY) docs/make_docs.py
 test:
-	$(PY) -m pytest -q tests/test_api.py tests/test_punarchi.py tests/test_thanisol.py tests/test_en.py tests/test_en_adai.py tests/test_urupu.py tests/test_vinai.py tests/test_vili.py tests/test_pothu.py tests/test_adimaanam.py tests/test_isai_kanakku.py
+	$(PY) -m pytest -q tests/test_api.py tests/test_punarchi.py tests/test_thanisol.py tests/test_en.py tests/test_en_adai.py tests/test_urupu.py tests/test_vinai.py tests/test_vili.py tests/test_pothu.py tests/test_adimaanam.py tests/test_isai_kanakku.py tests/test_olai_validator.py tests/test_two_pass_compiler.py tests/test_lean_corpus.py tests/test_number_source_scope.py tests/test_sutra_derivation.py
 sothanai:
 	$(PY) scripts/build_sothanai.py
 	$(PY) scripts/build_nunnarivu.py
@@ -61,13 +61,19 @@ pothu:
 	$(PY) scripts/build_isai_sol.py
 	$(PY) scripts/build_isai_kanakku.py
 	$(PY) scripts/build_tharukkam.py
+lean-data: v2 pothu
+	$(PY) scripts/generate_lean_pothu.py
+derivation:
+	$(PY) karpanai/sutra_derivation.py
 alavai:
 	$(PY) scripts/build_alavai.py
 kalanjiyam:
 	$(PY) scripts/kalanjiyam.py
-check: validate v2 sithaivu nool-check rules nool build-v2 kuri pack punarchi pothu test sothanai alavai site llm md kalanjiyam
+olai:
+	$(PY) scripts/olai_validator.py
+check: validate v2 sithaivu nool-check rules nool build-v2 kuri pack punarchi pothu test sothanai alavai site llm md kalanjiyam olai lean-data derivation
 
-.PHONY: sothanai md llm pothu punarchi alavai site kalanjiyam pack test kuri sithaivu v2 nool-check rules nool build-v2 yaml-import check book
+.PHONY: sothanai md llm pothu punarchi alavai site kalanjiyam olai pack test kuri sithaivu v2 nool-check rules nool build-v2 yaml-import check book lean-data
 
 urai-kit:
 	python3 scripts/make_urai_kit.py
