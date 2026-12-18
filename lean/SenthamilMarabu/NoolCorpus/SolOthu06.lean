@@ -159,24 +159,24 @@ def sol_205 : PothuNoorpa :=
     pindam := 1
     sutra := 205
     moolam := "க ட த ற என்னும்\nஅந் நான்கு ஊர்ந்த குன்றியலுகரமொடு\nஏன் அல் என வரூஉம் ஏழும்\nதன் வினை உரைக்கும் தன்மைச் சொல்லே"
-    kaandigai := .objectValue [("en", .objectValue [("enniyathu", .intValue 6), ("kooruvathu", .intValue 7)]), ("ethu", .stringValue "204 தன்மைப் பன்மை என்றது; தன்மை ஒருமைக்கு 7 வடிவம் — க ட த ற ஊர்ந்த குற்றியலுகரம் + ஏன் + அல்."), ("porul", .stringValue "தன்மை ஒருமை ஈறுகள்: கு, டு, து, று (க ட த ற ஊர்ந்த குற்றியலுகரம்), ஏன், அல் — நூற்பா \"ஏழும்\" என்கிறது; ஆனால் இப்பாடத்தில் பெயரிடப்பட்டவை ஆறே (4 + 2 = 6). 210-இன் மொத்தம் 23 வர இங்கு ஏழு தேவை. ஏழாவது எது என்பது இப்பாடத்தில் இல்லை — ஒருதலை அன்மை (பாட வேறுபாடு இருக்கலாம்).")]
-    urai := .objectValue [("iyaipu", .arrayValue [.stringValue "sol.204", .stringValue "sol.206", .stringValue "sol.210"]), ("text", .stringValue "இயைபு (649): 204 தன்மைப் பன்மை; 206 செய்கு. எண்: ஏழு (நூற்பா); பெயரிட்டவை கு டு து று (4) + ஏன், அல் (2) = 6; 'என' என்பதை என் ஈறாகவும் கொண்டால் ஏழு — வாசிப்பு ஐயம் — ஒருதலை அன்மை. எடுத்துக்காட்டு நூல் தரவில்லை."), ("thunivu", .stringValue "விதி நூலில் நேரடியாக; எண் ஒருதலை அன்மை"), ("vagai", .stringValue "விதி")]
-    kanini := .objectValue [("class", .stringValue "தன்மை_ஒருமை_ஈறு"), ("count", .intValue 7), ("count_ambiguous", .boolValue true), ("items", .arrayValue [.stringValue "கு", .stringValue "டு", .stringValue "து", .stringValue "று", .stringValue "ஏன்", .stringValue "அல்", .stringValue "(not_named)"]), ("kind", .stringValue "enumeration")]
+    kaandigai := .objectValue [("en", .objectValue [("enniyathu", .intValue 7), ("kooruvathu", .intValue 7)]), ("ethu", .stringValue "204 தன்மைப் பன்மை என்றது; தன்மை ஒருமைக்கு 7 வடிவம் — க ட த ற ஊர்ந்த குற்றியலுகரம் + ஏன் + அல்."), ("porul", .stringValue "தன்மை ஒருமை ஈறுகள்: கு, டு, து, று (க ட த ற ஊர்ந்த குற்றியலுகரம்), என், ஏன், அல். நூற்பா \"ஏழும்\" என்கிறது; சொல்.210-இன் 23 = 8 + 7 + 4 + 4 ஆக ஏழு உறுதியாகிறது.")]
+    urai := .objectValue [("iyaipu", .arrayValue [.stringValue "sol.204", .stringValue "sol.206", .stringValue "sol.210"]), ("text", .stringValue "இயைபு (649): 204 தன்மைப் பன்மை; 206 செய்கு. தன்மை ஒருமை ஏழு ஈறுகள்: கு, டு, து, று, என், ஏன், அல்; 210-இன் 23 = 8 + 7 + 4 + 4 என ஏழு உறுதியாகிறது."), ("thunivu", .stringValue "விதி நூலில் நேரடியாக"), ("vagai", .stringValue "விதி")]
+    kanini := .objectValue [("class", .stringValue "தன்மை_ஒருமை_ஈறு"), ("count", .intValue 7), ("count_ambiguous", .boolValue false), ("items", .arrayValue [.stringValue "கு", .stringValue "டு", .stringValue "து", .stringValue "று", .stringValue "என்", .stringValue "ஏன்", .stringValue "அல்"]), ("kind", .stringValue "enumeration")]
     links := [.stringValue "sol.210"]
     utthi := [.objectValue [("peyar", .stringValue "தொகுத்துக் கூறல்"), ("saanru", .stringValue "அந் நான்கு")]]
-    nilaiMoolam := "ஒருதலை அன்மை"
+    nilaiMoolam := "நூலில் நேரடியாக"
     vagai := "எண்ணல்"
     ezhuvaai := ["தன்மை ஒருமை ஈறு"]
     nibanthanai := []
     vilaivu := ["தன்மைச் சொல்லே"]
-    uruppugal := [.stringValue "கு", .stringValue "டு", .stringValue "து", .stringValue "று", .stringValue "ஏன்", .stringValue "அல்", .stringValue "(not named)"]
+    uruppugal := [.stringValue "கு", .stringValue "டு", .stringValue "து", .stringValue "று", .stringValue "என்", .stringValue "ஏன்", .stringValue "அல்"]
     alavu := some 7
     murai := ["நேர்க் கூற்று"]
     muraiMothal := none
     maatteru := none
-    saanru := [("alavu", .arrayValue [.stringValue "ஏழும்"]), ("ezhuvaai", .arrayValue [.stringValue "அந் நான்கு ஊர்ந்த குன்றியலுகரமொடு ஏன் அல் என வரூஉம் ஏழும் தன் வினை உரைக்கும்"]), ("uruppugal", .arrayValue [.stringValue "கு", .stringValue "டு", .stringValue "ஏன்", .stringValue "அல்"]), ("vilaivu", .arrayValue [.stringValue "தன்மைச் சொல்லே"])]
+    saanru := [("alavu", .arrayValue [.stringValue "ஏழும்"]), ("ezhuvaai", .arrayValue [.stringValue "அந் நான்கு ஊர்ந்த குன்றியலுகரமொடு ஏன் அல் என வரூஉம் ஏழும் தன் வினை உரைக்கும்"]), ("uruppugal", .arrayValue [.stringValue "கு", .stringValue "டு", .stringValue "என்", .stringValue "ஏன்", .stringValue "அல்"]), ("vilaivu", .arrayValue [.stringValue "தன்மைச் சொல்லே"])]
     saanruVazhi := [("ezhuvaai", .stringValue "அமைப்பு"), ("vilaivu", .stringValue "அமைப்பு")]
-    nilai := .oruthalaiAnmai
+    nilai := .noolilNeradiyaga
     iyakkam := ["வினைமுற்று ஈறு"]
   }
 def sol_206 : PothuNoorpa :=
@@ -304,9 +304,9 @@ def sol_210 : PothuNoorpa :=
     pindam := 1
     sutra := 210
     moolam := "பன்மையும் ஒருமையும் பால் அறி வந்த\nஅந் நால் ஐந்தும் மூன்று தலை இட்ட\nமுன்னுறக் கிளந்த உயர்திணையவ்வே"
-    kaandigai := .objectValue [("en", .objectValue [("enniyathu", .intValue 23), ("kooruvathu", .intValue 23)]), ("ethu", .stringValue "204–209 தன்மை, படர்க்கை உயர்திணை வினை ஈறுகளைச் சொன்னது; அவற்றை 'நால் ஐந்தும் மூன்று தலை இட்ட' (இருபத்து மூன்று) எனத் தொகுக்கிறது."), ("porul", .stringValue "பன்மையும் ஒருமையும் பால் அறிய வரும் \"நால் ஐந்தும் மூன்று\" (4 × 5 + 3 = 23) உயர்திணையன. எண்ணிக்கை: 8 (204) + 7 (205) + 4 (207) + 3 (208) + 1 (209) = 23 — 205 \"ஏழும்\" என்கிறது, பெயரிடப்பட்டவை ஆறே; எண்ணியது 22, நூல் கூறும் 23 (ஒருதலை அன்மை — நூலின் எண்ணால் சான்று).")]
-    urai := .objectValue [("iyaipu", .arrayValue [.stringValue "sol.203", .stringValue "sol.204", .stringValue "sol.205", .stringValue "sol.207", .stringValue "sol.208", .stringValue "sol.209"]), ("text", .stringValue "இயைபு (649): 204 (8) + 205 (7) + 207 (4) + 208 (3) + 209 (1) = 23 = 'நால் ஐந்தும் மூன்று தலை இட்ட'. எடுத்துக்காட்டு நூல் தரவில்லை."), ("thunivu", .stringValue "நூலில் நேரடியாக"), ("vagai", .stringValue "விதி")]
-    kanini := .objectValue [("class", .stringValue "உயர்திணை_வினை_ஈறு"), ("count", .intValue 23), ("derivation", .stringValue "8+7+4+3+1=23"), ("kind", .stringValue "enumeration")]
+    kaandigai := .objectValue [("en", .objectValue [("enniyathu", .intValue 23), ("kooruvathu", .intValue 23)]), ("ethu", .stringValue "204–209 தன்மை, படர்க்கை உயர்திணை வினை ஈறுகளைச் சொன்னது; அவற்றை 'நால் ஐந்தும் மூன்று தலை இட்ட' (இருபத்து மூன்று) எனத் தொகுக்கிறது."), ("porul", .stringValue "பன்மையும் ஒருமையும் பால் அறிய வரும் \"நால் ஐந்தும் மூன்று\" (4 × 5 + 3 = 23) உயர்திணையன. எண்ணிக்கை: 8 (204) + 7 (205) + 4 (207) + 4 (208–209) = 23. படர்க்கைப் பன்மை ஈறுகள் அர், ஆர், ப, மார்.")]
+    urai := .objectValue [("iyaipu", .arrayValue [.stringValue "sol.203", .stringValue "sol.204", .stringValue "sol.205", .stringValue "sol.207", .stringValue "sol.208", .stringValue "sol.209"]), ("text", .stringValue "இயைபு (649): 204 (8) + 205 (7) + 207 (4) + 208–209 (அர், ஆர், ப, மார் = 4) = 23 = 'நால் ஐந்தும் மூன்று தலை இட்ட'. எடுத்துக்காட்டு நூல் தரவில்லை."), ("thunivu", .stringValue "நூலில் நேரடியாக"), ("vagai", .stringValue "விதி")]
+    kanini := .objectValue [("class", .stringValue "உயர்திணை_வினை_ஈறு"), ("count", .intValue 23), ("derivation", .stringValue "8+7+4+4=23"), ("kind", .stringValue "enumeration")]
     links := [.stringValue "sol.204", .stringValue "sol.205", .stringValue "sol.207", .stringValue "sol.208", .stringValue "sol.209"]
     utthi := [.objectValue [("peyar", .stringValue "தொகுத்துக் கூறல்"), ("saanru", .stringValue "நால் ஐந்தும்")], .objectValue [("peyar", .stringValue "கூறிற்று என்றல்"), ("saanru", .stringValue "கிளந்த")]]
     nilaiMoolam := "நூலில் நேரடியாக"

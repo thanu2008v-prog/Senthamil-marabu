@@ -2856,12 +2856,12 @@ def porul_643 : PothuNoorpa :=
     pindam := 1
     sutra := 643
     moolam := "தொகுத்தல் விரித்தல் தொகைவிரி மொழிபெயர்த்து\nஅதர்ப்பட யாத்தலொடு அனை மரபினவே"
-    kaandigai := .objectValue [("en", .objectValue [("enniyathu", .intValue 5), ("kooruvathu", .intValue 4)]), ("ethu", .stringValue "642 4 என்றது; இது அதன் தொடர்ச்சி."), ("porul", .stringValue "தொகுத்தல், விரித்தல், தொகைவிரி, மொழிபெயர்ப்பு — அதர்ப்பட யாத்தலோடு. செந்தமிழ் மரபு இந்நூற்பாவின்படி \"வழிநூல் (தொகுத்தல்)\" எனத் தன்னைக் குறிக்கிறது.")]
-    urai := .objectValue [("iyaipu", .arrayValue [.stringValue "porul.642", .stringValue "porul.644"]), ("text", .stringValue "இயைபு (649): 642 வழி 4; 644 நூல் இயல்பு. எண்: நான்கு (642 'நால் வகைத்து') = நான்கு (தொகுத்தல், விரித்தல், தொகைவிரி, மொழிபெயர்த்து). 'அனை மரபினவே' — மேலும் உள — ஒருதலை அன்மை."), ("thunivu", .stringValue "விதி நூலில் நேரடியாக; 'அனை மரபினவே' ஒருதலை அன்மை"), ("vagai", .stringValue "விதி")]
-    kanini := .objectValue [("class", .stringValue "vazhi_nool_vagai"), ("count", .intValue 5), ("kind", .stringValue "classification")]
+    kaandigai := .objectValue [("en", .objectValue [("enniyathu", .intValue 4), ("kooruvathu", .intValue 4)]), ("ethu", .stringValue "642 4 என்றது; தொகுத்தல், விரித்தல், தொகைவிரி, மொழிபெயர்த்து அதர்ப்பட யாத்தல் — அனைமரபினவே."), ("porul", .stringValue "642 \"நான்கு வகை\" என்பதையும் 643-இன் நான்கு வழிப் பெயர்களையும் இணைத்துப் பொருள்: தொகுத்தல், விரித்தல், தொகைவிரி, மொழிபெயர்ப்பு — அதர்ப்பட யாத்தல். \"அனை மரபினவே\" என்பது நான்கு வகைக்கும் பொருந்தும் மரபை அல்லது மேல் எல்லையைச் சுட்டும், ஐந்தாவது வகையாக மாற்றாது.")]
+    urai := .objectValue [("iyaipu", .arrayValue [.stringValue "porul.642", .stringValue "porul.644"]), ("text", .stringValue "இயைபு (649): 642 வழி 4; 643 நான்கு வழி பெயர்களை விரிக்கிறது; 644 நூல் இயல்பு. எண்: நான்கு (642 'நால் வகைத்து') = நான்கு (தொகுத்தல், விரித்தல், தொகைவிரி, மொழிபெயர்த்து). 'அனை மரபினவே' ஐந்தாவது வகையாக எண்ணப்படாது."), ("thunivu", .stringValue "விதி நூலில் நேரடியாக"), ("vagai", .stringValue "விதி")]
+    kanini := .objectValue [("class", .stringValue "vazhi_nool_vagai"), ("count", .intValue 4), ("kind", .stringValue "classification")]
     links := []
     utthi := [.objectValue [("peyar", .stringValue "பிறன் உடன்பட்டது தான் உடம்படுதல்"), ("saanru", .stringValue "மொழிபெயர்த்து")]]
-    nilaiMoolam := "ஒருதலை அன்மை"
+    nilaiMoolam := "நூலில் நேரடியாக"
     vagai := "பகுப்பு"
     ezhuvaai := ["தொகுத்தல் விரித்தல் தொகைவிரி மொழிபெயர்த்து அதர்ப்பட யாத்தலொடு"]
     nibanthanai := []
@@ -2873,7 +2873,7 @@ def porul_643 : PothuNoorpa :=
     maatteru := none
     saanru := [("ezhuvaai", .arrayValue [.stringValue "தொகுத்தல் விரித்தல் தொகைவிரி மொழிபெயர்த்து அதர்ப்பட யாத்தலொடு"]), ("vilaivu", .arrayValue [.stringValue "அனை மரபினவே"])]
     saanruVazhi := [("ezhuvaai", .stringValue "அமைப்பு"), ("vilaivu", .stringValue "அமைப்பு")]
-    nilai := .oruthalaiAnmai
+    nilai := .noolilNeradiyaga
     iyakkam := []
   }
 def porul_644 : PothuNoorpa :=
