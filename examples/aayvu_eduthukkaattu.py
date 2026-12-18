@@ -14,10 +14,10 @@ for p in sm.PADALAM:
     n = sum(v for (a, _), v in t.items() if a == p)
     print(f"   {sm.PADALAM[p]:6} " + "  ".join(f"{k}: {t[(p, k)]} ({100 * t[(p, k)] / n:.1f}%)" for k in sm.NILAI))
 
-# 2. ஒவ்வோர் அதிகாரத்தின் மாத்திரைக் கூட்டு — குறியாக்கத்திலிருந்தே (எழு. 3, 4, 11, 12)
+# 2. ஒவ்வோர் அதிகாரத்தின் மாத்திரைக் கூட்டு — குறியாக்கத்திலிருந்தே (எழு. 3, 4, 11, 12; சார்பெழுத்து — குற்றியலுகரம் 36, குற்றியலிகரம் 34 — saarbu_kuri வழி அரை)
 print("2. மாத்திரை")
 for p in sm.PADALAM:
-    total = sum(kuri.maathirai(c) for r in sm.by_padalam(p) for c in kuri.encode(r["moolam"]) if kuri.is_ezhuthu(c))
+    total = sum(kuri.maathirai(c) for r in sm.by_padalam(p) for c in kuri.saarbu_kuri(kuri.encode(r["moolam"])) if kuri.is_ezhuthu(c))
     print(f"   {sm.PADALAM[p]:6} {total}")
 
 # 3. பிறரால் அதிகம் சுட்டப்படும் சூத்திரங்கள் — நூலுள் மைய விதிகள்

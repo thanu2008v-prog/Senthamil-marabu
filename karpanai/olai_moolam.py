@@ -187,7 +187,7 @@ def sutra_md(recs):
     படியெழுதியோர் சேர்ப்பு (உ, ஒத்து முடிவு, கைச்சாத்து) இல்லை. துளை இடைவெளி «  ○  »."""
     out = [f"# {NOOL} — நூற்பா, ஓலைச்சுவடி வடிவில்", "",
            f"1602 நூற்பா · மூன்று கட்டு · ஏடு {len(set((r['kattu'], r['edu']) for r in recs))} · பக்கத்துக்கு {PAKKA_VARI} வரி · வரிக்கு ≈ {VARI_EZHUTHU} எழுத்து (EAP1217/1/144 அளவு).",
-           "புள்ளி இல்லை; எ/ஏ, ஒ/ஓ ஒன்று; சொல் இடைவெளி இல்லை; நூற்பா முடிவில் தமிழ் எண்; ○ = துளை.", ""]
+           "புள்ளி இல்லை; எ/ஏ, ஒ/ஓ ஒன்று; சொல் இடைவெளி இல்லை; நூற்பா முடிவில் தமிழ் எண்; ○ = துளை.", "", OT.en_vasippu(), ""]
     prev = None
     for r in recs:
         if r["kattu"] != prev:
@@ -220,11 +220,11 @@ def main():
     jl = "\n".join(json.dumps(r, ensure_ascii=False) for r in recs) + "\n"
     sha["ola"] = hashlib.sha256(jl.encode()).hexdigest()
     n_edu = {k: max(r["edu"] for r in recs if r["kattu"] == k) for k in PADALAM.values()}
-    files = {"moolam_ola.jsonl": jl, "கைச்சாத்து.md": kaichaathu(sha["src"], n_edu),
-             "moolam_olai_README.md": README.format(nool=NOOL, pv=PAKKA_VARI, ve=VARI_EZHUTHU),
-             "moolam_olai.txt": "\n".join(f"{r['kattu'][:3]}{r['edu']}{r['pakkam']}{r['vari']}\t{r['olai']}" for r in recs) + "\n",
-             "moolam_olai.html": page(recs, T, sha),
-             "தொல்காப்பியம்_ஓலைச்சுவடி_நூற்பா.md": sutra_md(recs)}
+    files = {"moolam_ola.jsonl": jl, "கைச்சாத்து.md": OT.ta_ilakkam(kaichaathu(sha["src"], n_edu)),
+             "moolam_olai_README.md": OT.ta_ilakkam(README.format(nool=NOOL, pv=PAKKA_VARI, ve=VARI_EZHUTHU)),
+             "moolam_olai.txt": "\n".join(f"{r['kattu'][:3]}{OT.tamil_en(r['edu'])}{r['pakkam']}{OT.tamil_en(r['vari'])}\t{r['olai']}" for r in recs) + "\n",
+             "moolam_olai.html": OT.ta_html(page(recs, T, sha)),
+             "தொல்காப்பியம்_ஓலைச்சுவடி_நூற்பா.md": OT.ta_ilakkam(sutra_md(recs))}
     for f, c in files.items(): open(os.path.join(OUT, f), "w", encoding="utf-8").write(c)
     sums = "".join(f"{hashlib.sha256(files[f].encode()).hexdigest()}  {f}\n" for f in sorted(files))
     open(os.path.join(OUT, "moolam_olai_SHA256SUMS"), "w", encoding="utf-8").write(sums)

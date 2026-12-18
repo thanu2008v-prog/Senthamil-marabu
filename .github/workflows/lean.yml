@@ -21,7 +21,7 @@ jobs:
   theorems:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check generated corpus
         run: python3 scripts/generate_lean_pothu.py --check
       - name: Install elan

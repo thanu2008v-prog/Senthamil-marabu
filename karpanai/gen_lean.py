@@ -26,6 +26,9 @@ exs = []
 for a, b in EX:
     A, B = K.units(a), K.units(b); R = K.punar(A, B)
     exs.append((a, b, A, B, R, "".join(K.tamil(u) for u in R)))
+import collections as _c
+_mc = _c.Counter(q(u) for u in S247); assert (_mc[1], _mc[2], _mc[4], _mc[8]) == (0, 19, 95, 133), _mc
+assert not any(q(u) == 12 for u in SF)
 assert exs[0][5] == "காடழகு" and exs[1][5] == "பதினான்காயிரம்"
 
 lean = f'''/-
@@ -44,17 +47,21 @@ lean = f'''/-
 
 namespace SenthamilMarabu
 
+/-- எழுத்து அலகு ⟨வகை, மெய் i, உயிர் j⟩ -/
 structure U where
   t : Nat
   i : Nat
   j : Nat
 deriving DecidableEq, Repr
 
+/-- குறில் உயிர் (எழு. 3): அ இ எ உ ஒ -/
 def kuril (j : Nat) : Bool := j == 1 || j == 3 || j == 5 || j == 8 || j == 10
+/-- வல்லின மெய் (எழு. 19): க ச ட த ப ற -/
 def vallinam (i : Nat) : Bool := 1 ≤ i && i ≤ 6
 
 /-- Σ' = 247 + 14 சார்பு -/
 def sigma : List U := {L(SF)}
+/-- முதல் 247 (சார்பு நீங்கலாக) -/
 def sigma247 : List U := sigma.take 247
 
 /-- மாத்திரை, கால் அலகில் (ஐ = 2 மாத்திரை, எழு. 54) -/
@@ -162,7 +169,126 @@ def tamilMathi (s : List Nat) : Nat :=
 theorem tamilEn_1602 : tamilEn 1602 = [12, 6, 11, 2] := by decide
 theorem tamilEn_roundtrip : ((List.range 9999).all fun k => tamilMathi (tamilEn (k + 1)) == k + 1) = true := by native_decide
 
+
+/-! ## அளவைக் கோட்பாட்டு இணைப்பு (பிறன் கோள்) — மாத்திரை ஓர் அளவு -/
+
+/-- மதிப்பு v (கால் அலகு) உடைய எழுத்துக் கணத்தின் அளவு (எண்ணிக்கை) -/
+def muOf (v : Nat) : Nat := (sigma247.filter (fun u => q u == v)).length
+
+/-- லெபெக் முறைக் கூட்டு: மதிப்பால் பிரித்து Σ v · μ{q = v} — நேரடிக் கூட்டோடு ஒன்று (1482 கால் = 370½ மாத்திரை) -/
+theorem maathirai_lebesgue : 1 * muOf 1 + 2 * muOf 2 + 4 * muOf 4 + 8 * muOf 8 = (sigma247.map q).foldl (· + ·) 0 := by native_decide
+/-- மதிப்புப் பிரிவு: ½ → 19, 1 → 95, 2 → 133 (247 எழுத்து; ¼ சார்பில் மட்டும்) -/
+theorem maathirai_pirivu : muOf 1 = 0 ∧ muOf 2 = 19 ∧ muOf 4 = 95 ∧ muOf 8 = 133 := by native_decide
+/-- எழு. 5 «மூவள பிசைத்தல் ஓரெழுத் தின்றே»: 3 மாத்திரை (12 கால்) எழுத்துக் கணம் வெறுமை — அளவு 0 -/
+theorem ezhu5_alavu_poojyam : (sigma.filter (fun u => q u == 12)).length = 0 := by native_decide
+
+/-! ## குறியீட்டுக் கோட்பாட்டு இணைப்பு (பிறன் கோள்) — பொருள். 650 «ஐயமும் மருட்கையும் நீக்கி ஒரு பொருள்» ≈ ஒற்றைப் பிழை திருத்தம் -/
+
+/-- மூன்றின் XOR -/
+def xor3 (a b c : Bool) : Bool := xor (xor a b) c
+
+/-- Hamming(7,4): (P1 P2 D1 P4 D2 D3 D4) -/
+def hEnc (d1 d2 d3 d4 : Bool) : List Bool :=
+  [xor3 d1 d2 d4, xor3 d1 d3 d4, d1, xor3 d2 d3 d4, d2, d3, d4]
+
+/-- k-ஆம் பிட்டை மாற்றுதல் (பிழை) -/
+def flip (w : List Bool) (k : Nat) : List Bool := w.mapIdx fun i b => if i == k then !b else b
+
+/-- syndrome (S4 S2 S1)₂ — பிழை இடம் (1–7), 0 = பிழையில்லை -/
+def syndrome (w : List Bool) : Nat :=
+  let b := fun i => w.getD (i - 1) false
+  let s1 := xor (xor3 (b 1) (b 3) (b 5)) (b 7)
+  let s2 := xor (xor3 (b 2) (b 3) (b 6)) (b 7)
+  let s4 := xor (xor3 (b 4) (b 5) (b 6)) (b 7)
+  (if s4 then 4 else 0) + (if s2 then 2 else 0) + (if s1 then 1 else 0)
+
+/-- syndrome கொண்டு திருத்துதல் -/
+def hDec (w : List Bool) : List Bool := let s := syndrome w; if s == 0 then w else flip w (s - 1)
+
+/-- PDF எடுத்துக்காட்டு: 1011 → 0110011; 6-ஆம் பிட் பிழை → syndrome 6 -/
+theorem hamming_pdf : hEnc true false true true = [false, true, true, false, false, true, true] ∧
+    syndrome (flip (hEnc true false true true) 5) = 6 := by decide
+
+/-- இரு பூலியன் மதிப்பும் -/
+def bools : List Bool := [false, true]
+
+/-- 16 தரவுச் சொல் × 7 இடம்: ஒவ்வொரு ஒற்றைப் பிழையும் திருத்தப்படும்; பிழையில்லாச் சொல் மாறாது -/
+theorem hamming_corrects_single : (bools.all fun a => bools.all fun b => bools.all fun c => bools.all fun d =>
+    let w := hEnc a b c d
+    syndrome w == 0 && (List.range 7).all fun k => hDec (flip w k) == w) = true := by native_decide
+
+
+/-! ## இரும வன்பொருள் இணைப்பு (பிறன் கோள்) — எழு. 6 «கூட்டி யெழூஉதல்» ≈ கூட்டல் -/
+
+/-- அரைக் கூட்டி: (கூட்டு, ஏற்றம்) = (a XOR b, a AND b) -/
+def halfAdd (a b : Bool) : Bool × Bool := (xor a b, a && b)
+
+/-- முழுக் கூட்டி: இரண்டு அரைக் கூட்டி + OR -/
+def fullAdd (a b c : Bool) : Bool × Bool :=
+  let (s1, c1) := halfAdd a b
+  let (s, c2) := halfAdd s1 c
+  (s, c1 || c2)
+
+/-- பிட்டை எண்ணாக -/
+def bv (b : Bool) : Nat := if b then 1 else 0
+
+/-- முழுக் கூட்டி சரி: a + b + c = கூட்டு + 2 × ஏற்றம் (8 உள்ளீடும்) -/
+theorem fullAdd_correct : (bools.all fun a => bools.all fun b => bools.all fun c =>
+    bv a + bv b + bv c == bv (fullAdd a b c).1 + 2 * bv (fullAdd a b c).2) = true := by decide
+
+/-- அலை ஏற்றக் கூட்டி (ripple-carry), குறைந்த பிட் முதலில் -/
+def ripple : List Bool → List Bool → Bool → List Bool
+  | a :: as, b :: bs, c => let (s, c') := fullAdd a b c; s :: ripple as bs c'
+  | _, _, c => [c]
+
+/-- n பிட் பட்டியல் → எண் (குறைந்த பிட் முதலில்) -/
+def toNat : List Bool → Nat
+  | [] => 0
+  | b :: bs => bv b + 2 * toNat bs
+
+/-- எண் → n பிட் -/
+def ofNat : Nat → Nat → List Bool
+  | 0, _ => []
+  | n + 1, k => (k % 2 == 1) :: ofNat n (k / 2)
+
+/-- 4-பிட் அலை ஏற்றக் கூட்டி: 0–15 இன் எல்லா 256 இணைக்கும் சரியான கூட்டு -/
+theorem ripple4_correct : ((List.range 16).all fun x => (List.range 16).all fun y =>
+    toNat (ripple (ofNat 4 x) (ofNat 4 y) false) == x + y) = true := by native_decide
+
+/-! ## மீளக்கூடிய வாயில் (பிறன் கோள்) — பொருள். 655 «எதிர் மறுத்து உணரின் அத் திறத்தவும் அவையே» ≈ மீள்தன்மை -/
+
+/-- டோஃபோலி (CCNOT): a, b இரண்டும் 1 எனில் c மாறும் -/
+def toffoli (x : Bool × Bool × Bool) : Bool × Bool × Bool :=
+  let (a, b, c) := x; (a, b, xor c (a && b))
+
+/-- டோஃபோலி தன்னைத் தானே மீட்கும் (இருமுறை = மாற்றமில்லை) — 8 நிலையும் -/
+theorem toffoli_reversible : (bools.all fun a => bools.all fun b => bools.all fun c =>
+    toffoli (toffoli (a, b, c)) == (a, b, c)) = true := by decide
+
+/-- டோஃபோலியிலிருந்து AND (c = 0), NAND (c = 1), NOT (a = b = 1) -/
+theorem toffoli_universal : (bools.all fun a => bools.all fun b =>
+    (toffoli (a, b, false)).2.2 == (a && b) && (toffoli (a, b, true)).2.2 == !(a && b) &&
+    (toffoli (true, true, a)).2.2 == !a) = true := by decide
+
+/-! ## யூனிகோட் இணைப்பு (பிறன் கோள்) — தமிழ் எழுத்தின் UTF-8 குறியாக்கம் -/
+
+/-- 3 பைட் UTF-8 (U+0800–U+FFFF) -/
+def utf8_3 (cp : Nat) : List Nat := [0xE0 + cp / 4096, 0x80 + cp / 64 % 64, 0x80 + cp % 64]
+
+/-- «த» U+0BA4 = 2980 → E0 AE A4 = 11100000 10101110 10100100; Lean தன் String குறியாக்கத்தோடும் ஒன்று -/
+theorem utf8_tha : 0x0BA4 = 2980 ∧ utf8_3 0x0BA4 = [224, 174, 164] ∧
+    ("த".toUTF8.toList.map (·.toNat)) = utf8_3 0x0BA4 := by native_decide
+
+/-- தமிழ் அடைவு U+0B80–U+0BFF முழுவதும்: நம் குறியாக்கம் = Lean String குறியாக்கம் -/
+theorem utf8_tamil_block : ((List.range 128).all fun k =>
+    let cp := 0x0B80 + k
+    (String.singleton (Char.ofNat cp)).toUTF8.toList.map (·.toNat) == utf8_3 cp) = true := by native_decide
+
 end SenthamilMarabu
+
+-- அடிக்கோள் சரிபார்ப்பு: native_decide தேற்றங்கள் Lean.ofReduceBool-ஐயும் சார்ந்தவை
+#print axioms SenthamilMarabu.sigma_card
+#print axioms SenthamilMarabu.mayakkam_86
 '''
 open(OUT, "w", encoding="utf-8").write(lean)
 print("எழுதியது", OUT, "| mudhal", n_mudhal, "eeru", n_eeru, "maathirai×4", sum247, "eerorru", n_eer, "| எடுத்துக்காட்டு", [e[5] for e in exs])
