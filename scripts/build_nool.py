@@ -9,11 +9,12 @@ python3 scripts/build_nool.py
 """
 import json, glob, re, sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+ROOT = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(ROOT), str(Path(__file__).resolve().parent)]
 from aayvugal import appendix, remap  # noqa: E402
 import sithaivu  # noqa: E402
+from senthamil_marabu.number_format import preserve_sutra_moolam, reader_enn  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "build/senthamil_marabu.md"
 TA = {"ezhuthu": "எழு", "sol": "சொல்", "porul": "பொருள்"}
 PAD_NO = {"ezhuthu": 1, "sol": 2, "porul": 3}
@@ -37,6 +38,11 @@ def clean(t):
     return re.sub(r"\s{2,}", " ", t).strip()
 
 
+def reader_number(value):
+    """வாசகருக்கான சாதாரண இலக்க வடிவம்; நூல்விதிச் சூத்திரத்தின் மூலப்பாடம் அல்ல."""
+    return reader_enn(value)
+
+
 def main():
     global APPX, A2N
     APPX, A2N, left = appendix()
@@ -47,7 +53,7 @@ def main():
             for l in open(p, encoding="utf-8")]
     recs.sort(key=lambda r: (PAD_NO[r["padalam"]], r["sutra"]))
     out = ["# செந்தமிழ் மரபு", "",
-           "1602 நூற்பா · வழிநூல்: தனுசாந்தன் வர்ணகுலசிங்கம் · தொழில்நுட்ப உதவி: Claude",
+           f"{reader_number(1602)} நூற்பா · வழிநூல்: தனுசாந்தன் வர்ணகுலசிங்கம் · தொழில்நுட்ப உதவி: Claude",
            ""]
     cur_p = cur_o = None
     for r in recs:
@@ -57,12 +63,15 @@ def main():
             cur_p, cur_o = p, None
         if o != cur_o:
             grp = [x["sutra"] for x in recs if x["padalam"] == p and x["othu"] == o]
-            out += [f"### ஓத்து {o}: {names[p][str(o)]}", "",
-                    f"{len(grp)} சூத்திரங்கள் · {TA[p]}. {min(grp)}–{max(grp)}", ""]
+            out += [f"### ஓத்து {reader_number(o)}: {names[p][str(o)]}", "",
+                    f"{reader_number(len(grp))} சூத்திரங்கள் · {TA[p]}. "
+                    f"{reader_number(min(grp))}–{reader_number(max(grp))}", ""]
             cur_o, k_in = o, 0
         k_in += 1
-        lines = r["moolam"].split("\n")
-        out.append(f"**{k_in}** · {TA[p]}. {r['sutra']}\\")
+        lines = preserve_sutra_moolam(r["moolam"]).split("\n")
+        out.append(
+            f"**{reader_number(k_in)}** · {TA[p]}. {reader_number(r['sutra'])}\\"
+        )
         out += [ln + "\\" for ln in lines[:-1]] + [lines[-1], ""]
         k = r["kaandigai"]
         kt = clean(k["porul"])

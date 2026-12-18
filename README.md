@@ -50,6 +50,10 @@
 | `scripts/` | நூல் உருவாக்கல், சோதனை, தொகுப்பு |
 | `sources/` | உரை மூலக் கோப்புகள், முன்னுரைப் பகுதிகள் |
 | `senthamil_marabu/` | Python தொகுப்பு — தரவு, இலக்கணம், யாப்பு, குறியாக்கம் |
+| `lean/lakefile.lean` | தூய Lean 4 நூற்பா அடுக்கு மற்றும் தனி Mathlib கணித அடுக்கு |
+| `lean/SenthamilMarabu/Maiyam.lean` | நூற்பா வகைகள், துணிவு மற்றும் பொது தரவு அமைப்பு |
+| `lean/SenthamilMarabu/NoolCorpus/` | ஒவ்வொரு ஓத்துக்கும் `data_v2/` + `pothu/`-இலிருந்து உருவாகும் Lean module |
+| `lean/SenthamilMarabu/MuzhuNool.lean` | ஓத்து modules பட்டியல் மற்றும் 1,602 பதிவெண்ணிக்கைச் சான்று |
 | `app/`, `index.html` | தேடிப் படிக்கும் செயலி |
 | `karuvi/` | நூல்வழிச் சோதனை இணையப் பக்கம் |
 | `kuriyaakkam/`, `orunguri/` | மரபுக் குறியாக்கம், நூல் வழி ஒருங்குறி மாதிரி |
@@ -80,6 +84,17 @@ python3 -m unittest discover -s tests -v
 - `INTEGRATION_GUIDE.md`
 - `docs/senthamil-marabu-all-rules-compendium.md`
 - `karuvi/studio_widget.html`
+
+## ஓலைச்சுவடி வார்ப்புரு & சரிபார்ப்பு
+
+- வார்ப்புரு: `karpanai/olai_chuvadi_template.md`
+- சரிபார்ப்புக் கருவி: `scripts/olai_validator.py`
+- உருவாக்கப்படும் JSON report: `data_v2/karpanai_olai_validation.json`
+
+```bash
+python3 scripts/olai_validator.py
+make olai
+```
 
 ## உருவாக்கல்
 
