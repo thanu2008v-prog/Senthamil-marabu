@@ -728,7 +728,7 @@ def ezhu_320 : PothuNoorpa :=
     saanru := [("ezhuvaai", .arrayValue [.stringValue "படர்க்கைப் பெயரும் முன்னிலைப் பெயரும் தொடக்கங் குறுகும் பெயர்நிலைக் கிளவியும்"]), ("nibanthanai", .arrayValue [.stringValue "வேற்றுமை யாயின்"]), ("vilaivu", .arrayValue [.stringValue "உருபியல் நிலையும் மெல்லெழுத்து மிகுத லாவயி னான"])]
     saanruVazhi := [("ezhuvaai", .stringValue "அமைப்பு"), ("nibanthanai", .stringValue "அமைப்பு"), ("vilaivu", .stringValue "அமைப்பு")]
     nilai := .oruthalaiAnmai
-    iyakkam := []
+    iyakkam := ["தனிச்சொல் புணர்ச்சி"]
   }
 def ezhu_321 : PothuNoorpa :=
   {
@@ -757,7 +757,7 @@ def ezhu_321 : PothuNoorpa :=
     saanru := [("ezhuvaai", .arrayValue [.stringValue "அல்லது கிளப்பின்"]), ("vilaivu", .arrayValue [.stringValue "இயற்கை யாகும்"])]
     saanruVazhi := [("ezhuvaai", .stringValue "அமைப்பு"), ("vilaivu", .stringValue "அமைப்பு")]
     nilai := .noolilNeradiyaga
-    iyakkam := []
+    iyakkam := ["தனிச்சொல் புணர்ச்சி"]
   }
 def ezhu_322 : PothuNoorpa :=
   {

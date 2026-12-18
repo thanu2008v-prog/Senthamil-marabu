@@ -42,7 +42,7 @@ def sol_121 : PothuNoorpa :=
     iyal := 4
     pindam := 1
     sutra := 121
-    moolam := "அவ்வே\nஇவ் என அறிதற்கு மெய் பெறக் கிளப்ப"
+    moolam := "அவ்வே இவ் என அறிதற்கு மெய் பெறக் கிளப்ப"
     kaandigai := .objectValue [("ethu", .stringValue "120 விளி இயற்கை என்றது; 'இவ்' சுட்டு அறியப்பட மெய் (உடம்பு/மெய்யெழுத்து) பெறக் கிளத்தல்."), ("porul", .stringValue "அவற்றை \"இவை\" என அறியும்படி மெய்ம்மையாகக் கூறுவர்.")]
     urai := .objectValue [("iyaipu", .arrayValue [.stringValue "sol.120", .stringValue "sol.122", .stringValue "sol.144"]), ("text", .stringValue "இயைபு (649): 120 இயற்கை; 122 நான்கு ஈறு; 144 சுட்டுமுதற்பெயர். 'மெய்' = மெய்யெழுத்தா/மெய்ப்பொருளா என்பது நூலில் விரியவில்லை — ஒருதலை அன்மை. எடுத்துக்காட்டு நூல் தரவில்லை."), ("thunivu", .stringValue "விதி நூலில் நேரடியாக; 'மெய்' என்பதன் பொருள் ஒருதலை அன்மை"), ("vagai", .stringValue "விதி")]
     kanini := .objectValue [("kind", .stringValue "rule"), ("op", .stringValue "மெய்பெற_கிளத்தல்")]
@@ -71,7 +71,7 @@ def sol_122 : PothuNoorpa :=
     iyal := 4
     pindam := 1
     sutra := 122
-    moolam := "அவைதாம்\nஇ உ ஐ ஓ என்னும் இறுதி\nஅப் பால் நான்கே உயர்திணை மருங்கின்\nமெய்ப் பொருள் சுட்டிய விளி கொள் பெயரே"
+    moolam := "அவைதாம் இ உ ஐ ஓ என்னும் இறுதி\nஅப் பால் நான்கே உயர்திணை மருங்கின்\nமெய்ப் பொருள் சுட்டிய விளி கொள் பெயரே"
     kaandigai := .objectValue [("en", .objectValue [("enniyathu", .intValue 4), ("kooruvathu", .intValue 4)]), ("ethu", .stringValue "120–121 விளிகொள் பெயர் என்றது; உயர்திணையுள் மெய்ப்பொருள் சுட்டிய (உடம்பு-சார்ந்த) பெயரின் இ, உ, ஐ, ஓ ஆகிய நான்கு உயிர் ஈறுகளே விளிகொள்."), ("porul", .stringValue "உயர்திணையில் விளி கொள்ளும் உயிரீற்றுப் பெயர்: இ, உ, ஐ, ஓ — நான்கு (\"அப் பால் நான்கே\"; எண்ணி நாடியது).")]
     urai := .objectValue [("iyaipu", .arrayValue [.stringValue "sol.120", .stringValue "sol.121", .stringValue "sol.123", .stringValue "sol.126", .stringValue "sol.130"]), ("text", .stringValue "இயைபு (649): 121 மெய்; 123 இ-ஈறு மாற்றம்; 126 விலக்கு; 130 புள்ளி ஈறு — 122 உயிர் ஈற்றுக்கு மட்டும். எண்: நான்கு (நூற்பா) = நான்கு (இ, உ, ஐ, ஓ). எடுத்துக்காட்டு நூல் தரவில்லை."), ("thunivu", .stringValue "நூலில் நேரடியாக"), ("vagai", .stringValue "விதி")]
     kanini := .objectValue [("class", .stringValue "உயர்திணை_விளி_உயிரீறு"), ("count", .intValue 4), ("items", .arrayValue [.stringValue "இ", .stringValue "உ", .stringValue "ஐ", .stringValue "ஓ"]), ("kind", .stringValue "enumeration")]
@@ -100,7 +100,7 @@ def sol_123 : PothuNoorpa :=
     iyal := 4
     pindam := 1
     sutra := 123
-    moolam := "அவற்றுள்\nஇ ஈ ஆகும் ஐ ஆய் ஆகும்"
+    moolam := "அவற்றுள் இ ஈ ஆகும் ஐ ஆய் ஆகும்"
     kaandigai := .objectValue [("en", .objectValue [("enniyathu", .intValue 2), ("kooruvathu", .intValue 2)]), ("ethu", .stringValue "122 இ-ஈறு/ஐ-ஈறு சொன்னது; இது அதன் தொடர்ச்சி."), ("porul", .stringValue "அவற்றுள் இ → ஈ ஆகும்; ஐ → ஆய் ஆகும்.")]
     urai := .objectValue [("iyaipu", .arrayValue [.stringValue "sol.122", .stringValue "sol.124", .stringValue "sol.125", .stringValue "sol.128", .stringValue "sol.133"]), ("text", .stringValue "இயைபு (649): 122 நான்கு ஈறு; 124 ஓ-ஈறு; 125 உ-ஈறு; 128 ஐ-முறைப்பெயர்; 133 அண்மை-அகரம். எடுத்துக்காட்டு நூல் தரவில்லை."), ("thunivu", .stringValue "நூலில் நேரடியாக"), ("vagai", .stringValue "விதி")]
     kanini := .objectValue [("kind", .stringValue "rule"), ("transforms", .objectValue [("இ", .stringValue "ஈ"), ("ஐ", .stringValue "ஆய்")])]

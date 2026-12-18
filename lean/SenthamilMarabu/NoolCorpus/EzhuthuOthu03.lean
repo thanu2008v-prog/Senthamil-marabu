@@ -42,7 +42,7 @@ def ezhu_84 : PothuNoorpa :=
     iyal := 3
     pindam := 1
     sutra := 84
-    moolam := "அவ்வழிப்\nபன்னீ ருயிரும் தந்நிலை திரியா\nமிடற்றுப் பிறந்த வளியின் இசைக்கும்"
+    moolam := "அவ்வழிப் பன்னீ ருயிரும் தந்நிலை திரியா\nமிடற்றுப் பிறந்த வளியின் இசைக்கும்"
     kaandigai := .objectValue [("en", .objectValue [("enniyathu", .intValue 12), ("kooruvathu", .intValue 12)]), ("ethu", .stringValue "உயிர் பன்னிரண்டும் (எழு. 8) ஒரே இடமாகிய மிடற்றில் பிறப்பதால் \"தந்நிலை திரியா\"; அவற்றுக்குள் வேறுபாடு 85–87 கூறும் வாய் நிலையால்."), ("porul", .stringValue "அவ்வழி, பன்னிரண்டு உயிரும் தம் நிலை திரியாமல் மிடற்றில் பிறந்த வளியால் ஒலிக்கும்.")]
     urai := .objectValue [("iyaipu", .arrayValue [.stringValue "ezhu.8", .stringValue "ezhu.83", .stringValue "ezhu.85", .stringValue "ezhu.86", .stringValue "ezhu.87"]), ("text", .stringValue "இயைபு (649): உயிர் பன்னிரண்டு (எழு. 8); 83-இன் எட்டு நிலையுள் \"மிடற்றினும்\" (எழு. 83). எண்: 85, 86, 87 — 2 + 5 + 5 = 12 — பன்னிரண்டு (நூற்பா) = பன்னிரண்டு (எண்ணியது)."), ("thunivu", .stringValue "நூலில் நேரடியாக"), ("vagai", .stringValue "விதி")]
     kanini := .objectValue [("class", .stringValue "உயிர்"), ("count", .intValue 12), ("kind", .stringValue "rule"), ("links_to", .stringValue "ezhu.8"), ("origin", .stringValue "மிடறு")]
@@ -71,7 +71,7 @@ def ezhu_85 : PothuNoorpa :=
     iyal := 3
     pindam := 1
     sutra := 85
-    moolam := "அவற்றுள்\nஅ ஆ ஆயிரண் டங்காந் தியலும்"
+    moolam := "அவற்றுள் அ ஆ ஆயிரண் டங்காந் தியலும்"
     kaandigai := .objectValue [("en", .objectValue [("enniyathu", .intValue 2), ("kooruvathu", .intValue 2)]), ("ethu", .stringValue "அ, ஆ — குறிலும் நெடிலும் ஒரே பிறப்பு; வேறுபாடு அளவால் (எழு. 3, 4)."), ("porul", .stringValue "அவற்றுள் அ, ஆ இரண்டும் (வாய்) அங்காந்து பிறக்கும்.")]
     urai := .objectValue [("iyaipu", .arrayValue [.stringValue "ezhu.3", .stringValue "ezhu.4", .stringValue "ezhu.84", .stringValue "ezhu.88"]), ("text", .stringValue "இயைபு (649): குறில்–நெடில் இணை ஒரே பிறப்பு; வேறுபாடு மாத்திரையால் (எழு. 3, 4) — அதுவே \"தத்தம் திரிபே சிறிய\" (எழு. 88). 85, 86, 87 மூன்றும் உயிரை வாய் நிலையால் மூன்றாகப் பகுக்கின்றன."), ("thunivu", .stringValue "நூலில் நேரடியாக"), ("vagai", .stringValue "விதி")]
     kanini := .objectValue [("class", .stringValue "உயிர்"), ("items", .arrayValue [.stringValue "அ", .stringValue "ஆ"]), ("kind", .stringValue "rule"), ("mode", .stringValue "அங்காந்து"), ("op", .stringValue "பிறப்பு")]
@@ -100,7 +100,7 @@ def ezhu_86 : PothuNoorpa :=
     iyal := 3
     pindam := 1
     sutra := 86
-    moolam := "இ ஈ எ ஏ ஐயென இசைக்கும்\nஅப்பால் ஐந்தும் அவற்றோ ரன்ன\nஅவைதாம்\nஅண்பல் முதனா விளிம்புறல் உடைய"
+    moolam := "இ ஈ எ ஏ ஐயென இசைக்கும்\nஅப்பால் ஐந்தும் அவற்றோ ரன்ன\nஅவைதாம் அண்பல் முதனா விளிம்புறல் உடைய"
     kaandigai := .objectValue [("en", .objectValue [("enniyathu", .intValue 5), ("kooruvathu", .intValue 5)]), ("ethu", .stringValue "\"அவற்றோ ரன்ன\" — 85-இன் அங்காப்பு இவற்றுக்கும்; கூடுதலாக நாவிளிம்பு அண்பல் முதலை உறுதல்."), ("porul", .stringValue "இ, ஈ, எ, ஏ, ஐ — ஐந்தும் அவ்வாறே (அங்காப்போடு), அண்பல் முதலில் நாவிளிம்பு உறுதலும் உடையன.")]
     urai := .objectValue [("iyaipu", .arrayValue [.stringValue "ezhu.85", .stringValue "ezhu.96", .stringValue "ezhu.54"]), ("text", .stringValue "இயைபு (649): \"அண்பல் முதல்\" என்ற இடம் லகர ளகரப் பிறப்பிலும் வருகிறது — \"நாவிளிம்பு வீங்கி யண்பன் முதலுற\" (எழு. 96). ஐ இவ்வைந்துள் வருவதும் \"அகர இகரம் ஐகார மாகும்\" (எழு. 54) என்பதும் இயைகின்றன: அகரம் 85, இகரம் 86. எண்: ஐந்து (நூற்பா) = ஐந்து (பட்டியல்)."), ("thunivu", .stringValue "நூலில் நேரடியாக"), ("vagai", .stringValue "விதி")]
     kanini := .objectValue [("class", .stringValue "உயிர்"), ("contact", .stringValue "பல்"), ("items", .arrayValue [.stringValue "இ", .stringValue "ஈ", .stringValue "எ", .stringValue "ஏ", .stringValue "ஐ"]), ("kind", .stringValue "rule"), ("mode", .stringValue "அங்காப்பு+நாவிளிம்பு"), ("op", .stringValue "பிறப்பு")]

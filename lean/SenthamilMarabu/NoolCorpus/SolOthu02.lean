@@ -71,7 +71,7 @@ def sol_65 : PothuNoorpa :=
     iyal := 2
     pindam := 1
     sutra := 65
-    moolam := "அவைதாம்\nபெயர் ஐ ஒடு கு\nஇன் அது கண் விளி என்னும் ஈற்ற"
+    moolam := "அவைதாம் பெயர் ஐ ஒடு கு\nஇன் அது கண் விளி என்னும் ஈற்ற"
     kaandigai := .objectValue [("en", .objectValue [("enniyathu", .intValue 8), ("kooruvathu", .intValue 8)]), ("ethu", .stringValue "63-64 வேற்றுமை எண்ணிக்கை சொன்னது; வடிவங்கள் எட்டு — பெயர், ஐ, ஒடு, கு, இன், அது, கண், விளி."), ("porul", .stringValue "அவை: பெயர், ஐ, ஒடு, கு, இன், அது, கண், விளி — எட்டு ஈறுகள் (64-இன் எண்ணோடு ஒக்கும்; எண்ணி நாடியது). மூன்றாம் வேற்றுமைக்கு நூல் தரும் பெயர் \"ஒடு\" (74) — நூலில் நேரடியாக.")]
     urai := .objectValue [("iyaipu", .arrayValue [.stringValue "sol.63", .stringValue "sol.64", .stringValue "ezhu.113", .stringValue "sol.120"]), ("text", .stringValue "இயைபு (649): எழு. 113 ஆறு; 66 எழுவாய்; 120 விளி — 6 + 1 + 1 = 8. எண்: எட்டு (64) = எட்டு (பட்டியல்)."), ("thunivu", .stringValue "நூலில் நேரடியாக"), ("vagai", .stringValue "விதி")]
     kanini := .objectValue [("class", .stringValue "வேற்றுமை_உருபு"), ("count", .intValue 8), ("items", .arrayValue [.stringValue "பெயர்", .stringValue "ஐ", .stringValue "ஒடு", .stringValue "கு", .stringValue "இன்", .stringValue "அது", .stringValue "கண்", .stringValue "விளி"]), ("kind", .stringValue "enumeration")]
@@ -100,7 +100,7 @@ def sol_66 : PothuNoorpa :=
     iyal := 2
     pindam := 1
     sutra := 66
-    moolam := "அவற்றுள்\nஎழுவாய் வேற்றுமை பெயர் தோன்று நிலையே"
+    moolam := "அவற்றுள் எழுவாய் வேற்றுமை பெயர் தோன்று நிலையே"
     kaandigai := .objectValue [("ethu", .stringValue "65 எட்டு வடிவம் சொன்னது; இது அதன் தொடர்ச்சி."), ("porul", .stringValue "அவற்றுள் எழுவாய் வேற்றுமை பெயர் தோன்றும் நிலை (உருபில்லாத பெயரே).")]
     urai := .objectValue [("iyaipu", .arrayValue [.stringValue "sol.63", .stringValue "sol.65", .stringValue "sol.67"]), ("text", .stringValue "இயைபு (649): 63 ஏழ் (6 + 1) — இங்கே முதல் உருபிலி என்பது விளங்குகிறது. 67 பெயர்ப்பயனிலை."), ("thunivu", .stringValue "நூலில் நேரடியாக"), ("vagai", .stringValue "விதி")]
     kanini := .objectValue [("class", .stringValue "எழுவாய்_வேற்றுமை"), ("kind", .stringValue "rule"), ("property", .stringValue "உருபில்லா_பெயர்")]
