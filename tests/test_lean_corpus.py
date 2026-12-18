@@ -2,6 +2,7 @@ import unittest
 from pathlib import Path
 
 from scripts.generate_lean_pothu import ROOT, load_corpus, render_lean
+from senthamil_marabu.punarchi import punar
 
 
 class LeanCorpusTests(unittest.TestCase):
@@ -20,6 +21,18 @@ class LeanCorpusTests(unittest.TestCase):
             render_lean(records),
             (ROOT / "lean" / "MuzhuNoorpa.lean").read_text(encoding="utf-8"),
         )
+
+    def test_ezhu_302_example_matches_repository_rule_and_engine(self):
+        records = {sutra["id"]: (sutra, rule) for sutra, rule in load_corpus(ROOT)}
+        sutra, rule = records["ezhu.302"]
+        self.assertEqual((sutra["padalam"], sutra["othu"], sutra["sutra"]), ("ezhuthu", 8, 302))
+        self.assertEqual(sutra["links"], ["ezhu.303", "ezhu.309"])
+        self.assertEqual(rule["ezhuvaai"], ["ண ஈறு"])
+        self.assertEqual(rule["nibanthanai"], ["வேற்றுமை"])
+        self.assertEqual(rule["vilaivu"], ["ண→ட"])
+        self.assertNotIn("maatteru", rule)
+        self.assertEqual(punar("மண்", "குடம்", "வேற்றுமை")[0]["sol"], "மட்குடம்")
+        self.assertEqual(punar("மண்", "கடிது", "அல்வழி")[0]["sol"], "மண்கடிது")
 
 
 if __name__ == "__main__":

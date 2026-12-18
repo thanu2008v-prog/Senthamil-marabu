@@ -18,6 +18,18 @@ THUNIVU = {
     "ஒருதலை அன்மை": "oruthalaiAnmai",
     "நூலில் இல்லை": "noolilIllai",
 }
+PATHU_SITHAIVU = (
+    "kooriyathuKooral",
+    "maaruKolaKooral",
+    "kundrakKooral",
+    "migaiPadaKooral",
+    "porulIlKooral",
+    "mayangaKooral",
+    "ketporkkuInnaaYaappu",
+    "pazhiththaMozhi",
+    "thannaanOruPorul",
+    "ennaVagaiyinumManam",
+)
 
 
 def _read_jsonl(paths: list[Path]) -> list[dict[str, Any]]:
@@ -135,6 +147,11 @@ def _validate_records(
         if len(parts) != 2 or parts[0] not in counts or not parts[1].isdigit():
             raise ValueError(f"invalid sutra ID: {sutra_id!r}")
         counts[parts[0]] += 1
+        expected_padalam = {"ezhu": "ezhuthu", "sol": "sol", "porul": "porul"}[
+            parts[0]
+        ]
+        if sutra.get("padalam") != expected_padalam:
+            raise ValueError(f"{sutra_id}: padalam does not match its ID")
         if not isinstance(sutra.get("moolam"), str) or not sutra["moolam"].strip():
             raise ValueError(f"{sutra_id}: missing canonical moolam")
         if sutra["moolam"] != source_texts[sutra_id]:
@@ -142,7 +159,16 @@ def _validate_records(
         rule = rule_by_id[sutra_id]
         if rule.get("nilai") not in THUNIVU:
             raise ValueError(f"{sutra_id}: unsupported nilai {rule.get('nilai')!r}")
-        references = (rule.get("maatteru") or {}).get("suttu", [])
+        if sutra.get("nilai") != rule.get("nilai"):
+            raise ValueError(f"{sutra_id}: data_v2 and pothu nilai differ")
+        maatteru = rule.get("maatteru")
+        if maatteru is not None and not isinstance(maatteru, dict):
+            raise ValueError(f"{sutra_id}: maatteru must be an object or null")
+        references = maatteru.get("suttu", []) if maatteru else []
+        if not isinstance(references, list) or not all(
+            isinstance(reference, str) for reference in references
+        ):
+            raise ValueError(f"{sutra_id}: maatteru.suttu must contain IDs")
         if any(reference not in known_ids for reference in references):
             raise ValueError(f"{sutra_id}: maatteru contains an unknown sutra ID")
         joined.append((sutra, rule))
@@ -182,6 +208,8 @@ def _render_record(sutra: dict[str, Any], rule: dict[str, Any]) -> str:
         raise ValueError(f"{sutra_id}: data_v2 sutra number does not match ID")
     if isinstance(sutra.get("othu"), bool) or not isinstance(sutra.get("othu"), int):
         raise ValueError(f"{sutra_id}: data_v2 othu must be an integer")
+    if isinstance(sutra.get("pindam"), bool) or not isinstance(sutra.get("pindam"), int):
+        raise ValueError(f"{sutra_id}: data_v2 pindam must be an integer")
     if rule.get("id") != sutra_id:
         raise ValueError(f"{sutra_id}: mismatched pothu record")
     for field in (
@@ -203,6 +231,11 @@ def _render_record(sutra: dict[str, Any], rule: dict[str, Any]) -> str:
         for item in maatteru.get("suttu", []):
             if not isinstance(item, str):
                 raise ValueError(f"{sutra_id}: maatteru.suttu IDs must be strings")
+    utthi = sutra.get("utthi", [])
+    if utthi is None:
+        utthi = []
+    if not isinstance(utthi, list):
+        raise ValueError(f"{sutra_id}: data_v2 utthi must be a list")
     alavu = rule.get("alavu")
     if alavu is not None and (
         isinstance(alavu, bool) or not isinstance(alavu, int) or alavu < 0
@@ -212,9 +245,17 @@ def _render_record(sutra: dict[str, Any], rule: dict[str, Any]) -> str:
     return f"""  {{
     id := {_lean_string(sutra_id)}
     adhikaram := .{adhikaram}
+    padalam := {_lean_string(sutra["padalam"])}
+    pindam := {sutra["pindam"]}
     othu := {sutra["othu"]}
     sutra := {int(number)}
     moolam := {_lean_string(sutra["moolam"])}
+    kaandigai := {_lean_value(sutra["kaandigai"])}
+    urai := {_lean_value(sutra["urai"])}
+    kanini := {_lean_value(sutra["kanini"])}
+    links := {_lean_values(sutra["links"])}
+    utthi := {_lean_values(utthi)}
+    nilaiMoolam := {_lean_string(sutra["nilai"])}
     vagai := {_lean_string(rule.get("vagai", ""))}
     ezhuvaai := {_lean_list(rule.get("ezhuvaai", []))}
     nibanthanai := {_lean_list(rule.get("nibanthanai", []))}
@@ -232,7 +273,19 @@ def _render_record(sutra: dict[str, Any], rule: dict[str, Any]) -> str:
 
 
 def render_lean(records: list[tuple[dict[str, Any], dict[str, Any]]]) -> str:
-    rendered = ",\n".join(_render_record(sutra, rule) for sutra, rule in records)
+    rendered = []
+    example_record = None
+    for sutra, rule in records:
+        record = _render_record(sutra, rule)
+        if sutra["id"] == "ezhu.302":
+            example_record = record
+            rendered.append("  noorpaEzhuthu302")
+        else:
+            rendered.append(record)
+    if example_record is None:
+        raise ValueError("the canonical corpus is missing ezhu.302")
+    rendered_records = ",\n".join(rendered)
+    pathu_sithaivu = "\n".join(f"  | {name}" for name in PATHU_SITHAIVU)
     return f"""-- Generated by scripts/generate_lean_pothu.py; do not edit by hand.
 -- Source: data_v2/ and pothu/pothu.jsonl; source-text parity: sources/moolam.json.
 namespace SenthamilMarabu
@@ -248,6 +301,29 @@ inductive Thunivu where
   | oruthalaiAnmai
   | noolilIllai
   deriving DecidableEq, Repr
+
+inductive ThagavalMoolam where
+  | suthiramNeradi
+  | enniyathu
+  | paadaAiyam
+  | vadivamaippu
+  deriving DecidableEq, Repr
+
+inductive PathuSithaivu where
+{pathu_sithaivu}
+  deriving DecidableEq, Repr
+
+def adhikaramNoorpaCount : Adhikaram → Nat
+  | .ezhu => 483
+  | .sol => 463
+  | .porul => 656
+
+theorem muzhuNoorpa_1602 :
+    adhikaramNoorpaCount .ezhu + adhikaramNoorpaCount .sol +
+      adhikaramNoorpaCount .porul = 1602 := by decide
+
+def validEpistemicRule (thunivu : Thunivu) (source : ThagavalMoolam) : Prop :=
+  thunivu = .oruthalaiAnmai → source ≠ .suthiramNeradi
 
 inductive CorpusValue where
   | nullValue
@@ -269,9 +345,17 @@ structure Maatteru where
 structure PothuNoorpa where
   id : String
   adhikaram : Adhikaram
+  padalam : String
+  pindam : Nat
   othu : Nat
   sutra : Nat
   moolam : String
+  kaandigai : CorpusValue
+  urai : CorpusValue
+  kanini : CorpusValue
+  links : List CorpusValue
+  utthi : List CorpusValue
+  nilaiMoolam : String
   vagai : String
   ezhuvaai : List String
   nibanthanai : List String
@@ -287,9 +371,35 @@ structure PothuNoorpa where
   iyakkam : List String
   deriving DecidableEq, Repr
 
-def muzhuNoorpa : Array PothuNoorpa := #[\n{rendered}\n]
+def noorpaEzhuthu302 : PothuNoorpa :=
+{example_record}
+
+def muzhuNoorpa : Array PothuNoorpa := #[\n{rendered_records}\n]
 
 theorem muzhuNoorpa_ennikkai : muzhuNoorpa.size = 1602 := by rfl
+
+namespace PothuExamples
+
+inductive PunarchiPorul where
+  | vetrumai
+  | alvazhi
+  deriving DecidableEq, Repr
+
+def applyEzhu302 (stem ending next : String) (porul : PunarchiPorul) : String :=
+  if ending == "ண்" && porul == .vetrumai then
+    stem ++ "ட்" ++ next
+  else
+    stem ++ ending ++ next
+
+theorem ezhu302_data_id : noorpaEzhuthu302.id = "ezhu.302" := by rfl
+
+theorem ezhu302_vetrumai_example :
+    applyEzhu302 "ம" "ண்" "குடம்" .vetrumai = "மட்குடம்" := by rfl
+
+theorem ezhu302_alvazhi_exception :
+    applyEzhu302 "ம" "ண்" "கடிது" .alvazhi = "மண்கடிது" := by rfl
+
+end PothuExamples
 
 end SenthamilMarabu
 """
