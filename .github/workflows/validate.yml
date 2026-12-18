@@ -40,6 +40,7 @@ jobs:
             /fonts/
             /karuvi/
             /kuriyaakkam/
+            /lean/
             /orunguri/
             /pirankol/
             /pothu/
@@ -96,8 +97,8 @@ jobs:
         run: pip install -r requirements.txt pillow
       - name: Check (validate, migrate, nool-check, rules, nool, build-v2)
         run: make check
-      - name: Uncommitted changes after build (data_v2, packed data, docs)
-        run: git diff --exit-code -- data_v2 senthamil_marabu/data docs datapackage.json
+      - name: Uncommitted changes after build (data_v2, packed data, docs, Lean corpus)
+        run: git diff --exit-code -- data_v2 senthamil_marabu/data docs datapackage.json lean/MuzhuNoorpa.lean
       - name: Install package and run example
         run: |
           pip install .
