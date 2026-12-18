@@ -39,7 +39,7 @@ pack:
 	$(PY) scripts/pack_data.py
 	$(PY) docs/make_docs.py
 test:
-	$(PY) -m pytest -q tests/test_api.py tests/test_punarchi.py tests/test_thanisol.py tests/test_en.py tests/test_en_adai.py tests/test_urupu.py tests/test_vinai.py tests/test_vili.py tests/test_pothu.py tests/test_adimaanam.py tests/test_isai_kanakku.py tests/test_olai_validator.py tests/test_two_pass_compiler.py tests/test_lean_corpus.py
+	$(PY) -m pytest -q tests/test_api.py tests/test_punarchi.py tests/test_thanisol.py tests/test_en.py tests/test_en_adai.py tests/test_urupu.py tests/test_vinai.py tests/test_vili.py tests/test_pothu.py tests/test_adimaanam.py tests/test_isai_kanakku.py tests/test_olai_validator.py tests/test_two_pass_compiler.py tests/test_lean_corpus.py tests/test_number_source_scope.py
 sothanai:
 	$(PY) scripts/build_sothanai.py
 	$(PY) scripts/build_nunnarivu.py

@@ -35,6 +35,13 @@ VALID_TEMPLATE = """# செந்தமிழ் மரபு — வழிந�
 
 
 class TestOlaiChuvadiValidator(unittest.TestCase):
+    def test_world_comparison_is_explicitly_a_reconstruction(self):
+        comparison = Path(__file__).resolve().parent.parent / "docs" / "OLAI_OPPEEDU.md"
+        text = comparison.read_text(encoding="utf-8")
+        self.assertIn("மீளுருவாக்கம்", text)
+        self.assertIn("புரதநிலைப் பிரதியல்ல", text)
+        self.assertIn("உண்மையான சுவடியைக் காட்ட", text)
+
     def test_valid_template(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             file_path = Path(temp_dir) / "sample.md"

@@ -15,6 +15,8 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
+from .number_format import reader_enn, reader_percent
+
 __version__ = "1.0.0"
 DOI = "10.5281/zenodo.24011590"
 LICENSE = "CC-BY-NC-4.0"
