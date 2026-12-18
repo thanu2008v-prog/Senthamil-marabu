@@ -40,3 +40,15 @@ def test_every_rule_cites_book_and_fires():
     ids = {f"{'எழு.'} {r['sutra']}" for r in sm.sutras() if r["padalam"] == "ezhuthu"}
     for r in RULES:
         assert r["sutra"] and all(s in ids for s in r["sutra"]), r["id"]
+
+
+# எழு. 133, 125 — அத்து, வற்று சாரியை (சிறப்பு விதி பொது விதிக்கு முன்)
+@pytest.mark.parametrize("a,b,want,ids", [
+    ("மரம்", "அத்து", "மரத்து", {"133", "125"}), ("அவ்", "வற்று", "அவற்று", {"133"}), ("விள", "அத்து", "விளத்து", {"125"})])
+def test_athu_varru_133(a, b, want, ids):
+    r = punar(a, b, "வேற்றுமை")
+    assert r[0]["sol"] == want and ids <= {v["id"] for v in r[0]["vithi"]}, r
+
+
+def test_athu_pin_vallinam_133():
+    assert "மரத்துக்கண்" in [x["sol"] for x in punar(punar("மரம்", "அத்து", "வேற்றுமை")[0]["sol"], "கண்", "வேற்றுமை")]

@@ -36,7 +36,8 @@ ADIPPADAI = {
     "test_olai_validator.py": {"TestOlaiChuvadiValidator::test_valid_template": "இ", "TestOlaiChuvadiValidator::test_missing_sections_are_reported": "இ", "TestOlaiChuvadiValidator::test_json_output_is_valid_json": "இ", "TestOlaiChuvadiValidator::test_world_comparison_is_explicitly_a_reconstruction": "இ"},
     "test_pothu.py": {"test_ellaam_varaiyaraikku_inangum": "இ", "test_maatteru_sangili": "ஆ", "test_maatteru_vattam_illai": "இ", "test_murai": "ஆ",
                       "test_punarchi_porul_maatteruvodu_ottathu": "இ", "test_saanru_moolathil": "அ", "test_tharukkam_iyakkam": "இ"},
-    "test_punarchi.py": {"test_every_rule_cites_book_and_fires": "ஆ", "test_nool_eduthukkaattu": "அ", "test_oli_round_trip": "இ"},
+    "test_punarchi.py": {"test_every_rule_cites_book_and_fires": "ஆ", "test_nool_eduthukkaattu": "அ", "test_oli_round_trip": "இ",
+                         "test_athu_varru_133": "ஆ", "test_athu_pin_vallinam_133": "ஆ"},
     "test_sutra_derivation.py": {"TestSutraDerivation::test_all_1602_records_form_derivable_rules_with_source_evidence": "இ", "TestSutraDerivation::test_source_mismatch_is_detected_instead_of_silently_fixed": "இ"},
     "test_thanisol.py": {"test_pothu_vithi_maaravillai": "இ", "test_thanisol": "பிரிவு"},      # NOOL → அ, VITHI → ஆ
     "test_urupu.py": {"test_ennin_saariyai": "அ", "test_kurumuthal_naankan_aaran": "ஆ", "test_nool_vadivu": "அ", "test_nool_vadivu_161": "அ", "test_palavai_vatru": "ஆ"},
