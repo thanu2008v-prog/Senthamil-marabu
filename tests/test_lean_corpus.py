@@ -27,7 +27,7 @@ class LeanCorpusTests(unittest.TestCase):
             (ROOT / "lean" / "SenthamilMarabu" / "MuzhuNool.lean").read_text(encoding="utf-8"),
         )
 
-    def test_generator_splits_by_othu_and_does_not_guess_missing_iyal(self):
+    def test_generator_splits_by_iyal_as_othu(self):
         records = load_corpus(ROOT)
         generated = render_lean_modules(records)
         corpus_modules = [
@@ -47,10 +47,22 @@ class LeanCorpusTests(unittest.TestCase):
             if path.startswith("SenthamilMarabu/NoolCorpus/"):
                 module_name = Path(path).stem
                 self.assertIn(f"`SenthamilMarabu.NoolCorpus.{module_name}", lakefile)
+                self.assertIn(
+                    f"import SenthamilMarabu.NoolCorpus.{module_name}",
+                    generated["SenthamilMarabu/MuzhuNool.lean"],
+                )
         ezhu_302_module = generated[
             "SenthamilMarabu/NoolCorpus/EzhuthuOthu08.lean"
         ]
-        self.assertIn("linguisticTier := none", ezhu_302_module)
+        self.assertIn("iyal := 8", ezhu_302_module)
+
+    def test_letter_model_treats_uyirmei_forms_as_single_letters(self):
+        maiya_source = (
+            ROOT / "lean" / "SenthamilMarabu" / "Maiyam.lean"
+        ).read_text(encoding="utf-8")
+        for symbol in ("கா", "கீ", "கொ"):
+            self.assertIn(f'kuriyidu := "{symbol}"', maiya_source)
+        self.assertIn("kaKiKoSol : TamilSol := [kaEzhuthu, kiEzhuthu, koEzhuthu]", maiya_source)
 
     def test_ezhu_302_example_matches_repository_rule_and_engine(self):
         records = {sutra["id"]: (sutra, rule) for sutra, rule in load_corpus(ROOT)}

@@ -6,14 +6,39 @@ inductive Adhikaram where
   | porul
   deriving DecidableEq, Repr
 
-inductive LinguisticLayer where
-  | phonology
-  | morphophon
-  | morphology
-  | syntax
-  | semantics
-  | metaTheory
+/-- எழுத்து வகை — நூல் கூறும் ஐந்து குறியீட்டு வகைகள். -/
+inductive EzhuthuVagai where
+  | uyir
+  | mey
+  | uyirmei
+  | saarpu
+  | aytham
   deriving DecidableEq, Repr
+
+/-- ஒரு குறியீட்டு எழுத்து; சுட்டெழுத்து/குறியீடு தனித்த அலகு. -/
+structure TamilEzhuthu where
+  vagai : EzhuthuVagai
+  kuriyidu : String
+  meyEn : Option Nat
+  uyirEn : Option Nat
+  deriving DecidableEq, Repr
+
+/-- சொல் = தனித் TamilEzhuthu குறியீட்டு அலகுகளின் வரிசை. -/
+abbrev TamilSol := List TamilEzhuthu
+
+/-- கா, கீ, கொ — மெய்/உயிர் இணைப்பாக அல்ல, அவையெல்லாம் தனித் தமிழ் எழுத்துக்கள். -/
+def kaEzhuthu : TamilEzhuthu :=
+  { vagai := .uyirmei, kuriyidu := "கா", meyEn := some 1, uyirEn := some 2 }
+
+def kiEzhuthu : TamilEzhuthu :=
+  { vagai := .uyirmei, kuriyidu := "கீ", meyEn := some 1, uyirEn := some 4 }
+
+def koEzhuthu : TamilEzhuthu :=
+  { vagai := .uyirmei, kuriyidu := "கொ", meyEn := some 1, uyirEn := some 10 }
+
+def kaKiKoSol : TamilSol := [kaEzhuthu, kiEzhuthu, koEzhuthu]
+
+theorem ka_ki_ko_are_three_letters : kaKiKoSol.length = 3 := by rfl
 
 inductive Thunivu where
   | noolilNeradiyaga
@@ -62,10 +87,8 @@ structure PothuNoorpa where
   id : String
   adhikaram : Adhikaram
   padalam : String
-  iyal : Option String
-  linguisticTier : Option LinguisticLayer
+  iyal : Nat
   pindam : Nat
-  othu : Nat
   sutra : Nat
   moolam : String
   kaandigai : CorpusValue

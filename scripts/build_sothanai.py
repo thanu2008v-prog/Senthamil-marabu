@@ -31,7 +31,7 @@ ADIPPADAI = {
     "test_en.py": {"test_nool_kootru_mathippu": "அ", "test_nool_vadivu_peyaril": "அ", "test_suzharchi": "இ", "test_number_output_scopes": "இ"},
     "test_en_adai.py": {"test_adai_nool": "அ"},
     "test_isai_kanakku.py": {"test_35_thaalam": "உ", "test_72_melakartha": "உ", "test_ezh_perum_paalai": "உ"},
-    "test_lean_corpus.py": {"LeanCorpusTests::test_generated_lean_corpus_covers_authoritative_records": "இ", "LeanCorpusTests::test_generator_splits_by_othu_and_does_not_guess_missing_iyal": "இ", "LeanCorpusTests::test_ezhu_302_example_matches_repository_rule_and_engine": "இ"},
+    "test_lean_corpus.py": {"LeanCorpusTests::test_generated_lean_corpus_covers_authoritative_records": "இ", "LeanCorpusTests::test_generator_splits_by_iyal_as_othu": "இ", "LeanCorpusTests::test_letter_model_treats_uyirmei_forms_as_single_letters": "இ", "LeanCorpusTests::test_ezhu_302_example_matches_repository_rule_and_engine": "இ"},
     "test_number_source_scope.py": {"test_moolam_source_has_no_ascii_or_tamil_digits": "அ", "test_only_sutra_moolam_is_preserved_as_corpus_text": "இ"},
     "test_olai_validator.py": {"TestOlaiChuvadiValidator::test_valid_template": "இ", "TestOlaiChuvadiValidator::test_missing_sections_are_reported": "இ", "TestOlaiChuvadiValidator::test_json_output_is_valid_json": "இ", "TestOlaiChuvadiValidator::test_world_comparison_is_explicitly_a_reconstruction": "இ"},
     "test_pothu.py": {"test_ellaam_varaiyaraikku_inangum": "இ", "test_maatteru_sangili": "ஆ", "test_maatteru_vattam_illai": "இ", "test_murai": "ஆ",
