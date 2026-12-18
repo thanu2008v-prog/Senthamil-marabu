@@ -1,0 +1,26 @@
+# © Thanushanthan Varnakulasingam — LeanCopilot இணைப்பு (lean/copilot) கட்டமைப்புச் சோதனை
+name: lean-copilot
+on:
+  push:
+    paths: ["lean/copilot/**", "lean/*.lean", ".github/workflows/lean-copilot.yml"]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-24.04   # ubuntu-latest (26.04, புதிய GCC) இல் CTranslate2 kernels_avx2 இணைப்புப் பிழை
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install elan and build tools
+        run: |
+          sudo apt-get update && sudo apt-get install -y cmake build-essential
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: lake update + build (மாதிரிப் பதிவிறக்கம் இல்லை)
+        working-directory: lean/copilot
+        env:
+          CMAKE_POLICY_VERSION_MINIMUM: "3.5"   # CMake 4: பழைய cmake_minimum_required உள்ள துணைத் திட்டங்கள்
+        run: |
+          lake update LeanCopilot
+          lake build LeanCopilot
+          export LD_LIBRARY_PATH="$PWD/.lake/packages/LeanCopilot/.lake/build/lib:$LD_LIBRARY_PATH"
+          lake build

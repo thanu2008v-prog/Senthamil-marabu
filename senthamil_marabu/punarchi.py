@@ -249,9 +249,39 @@ def thani():
     return {}
 
 
+_MEY = "கஙசஞடணதநபமயரலவழளறன"
+
+
+def _athu_varru(a, b, vagai, inam):
+    """அத்து, வற்று சாரியை — சிறப்பு விதி, பொது விதிக்கு (எழு. 138–139) முன்:
+    எழு. 133 «அத்தே வற்றே ஆயிரு மொழிமேல் ஒற்றுமெய் கெடுதல்» (மரம் + அத்து → மரத்து; அவ் + வற்று → அவற்று);
+    எழு. 125 «அத்தின் அகரம் அகரமுனை இல்லை» (மர + அத்து → மரத்து; விள + அத்து → விளத்து).
+    133 இரண்டாம் பகுதி «அவற்றுமுன் வரூஉம் வல்லெழுத்து மிகுமே» அடுத்த புணர்ச்சியில் (மரத்து + கண் → மரத்துக்கண்)."""
+    if b not in ("அத்து", "வற்று") or not a:
+        return None
+    t, tr = a, []
+    if len(t) >= 2 and t[-1] == "\u0bcd" and t[-2] in _MEY:
+        t = t[:-2]
+        tr.append(dict(id="133", sutra=["எழு. 133"], nilai="நூலில் நேரடியாக", vilakkam="அத்து, வற்று முன் நிலைமொழி ஒற்றுமெய் கெடும்", viruppu=False))
+    if not t:
+        return None
+    if b == "வற்று":
+        return [dict(sol=t + b, vithi=tr, nilai="நூலில் நேரடியாக")] if tr else None
+    if t[-1] in _MEY:                                       # அகர ஈறு
+        tr.append(dict(id="125", sutra=["எழு. 125"], nilai="நூலில் நேரடியாக", vilakkam="அகர ஈற்றின் முன் அத்தின் அகரம் இல்லை", viruppu=False))
+        return [dict(sol=t + "த்து", vithi=tr, nilai="நூலில் நேரடியாக")]
+    if tr:
+        r = punar(t, b, vagai, inam)
+        return [dict(sol=x["sol"], vithi=tr + [v for v in x["vithi"] if v["id"] != "108"], nilai=x["nilai"]) for x in r]
+    return None
+
+
 def punar(nilaimozhi, varumozhi, vagai="அல்வழி", inam="பெயர்", thani_vithi=True):
     """நிலைமொழி + வருமொழி → விளைவுகள். ஒவ்வொன்றும் {sol, vithi: [{id, sutra, nilai, vilakkam}], nilai}.
-    நூல் தனி விதி கூறும் சொல்லெனில் (thanisol.py) அவ்விதி முந்தும்."""
+    நூல் தனி விதி கூறும் சொல்லெனில் (thanisol.py) அவ்விதி முந்தும்; அத்து, வற்று சாரியைக்கு எழு. 133, 125 முந்தும்."""
+    av = _athu_varru(nilaimozhi, varumozhi, vagai, inam)
+    if av:
+        return av
     if thani_vithi:
         from .thanisol import punar_thani
         import senthamil_marabu.punarchi as _self

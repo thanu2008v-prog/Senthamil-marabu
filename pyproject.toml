@@ -27,3 +27,6 @@ packages = ["senthamil_marabu"]
 
 [tool.setuptools.package-data]
 senthamil_marabu = ["data/*.jsonl", "data/*.json", "data/pori/*.att", "data/pori/*.json"]
+
+[project.scripts]
+senthamil-marabu-cli = "senthamil_marabu.cli:main"

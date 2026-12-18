@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Senthamil-marabu Studio</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 920px; margin: 24px auto; padding: 0 16px; }
+    textarea { width: 100%; min-height: 110px; box-sizing: border-box; }
+    button { margin-top: 10px; padding: 10px 18px; }
+    .card { border: 1px solid #ddd; padding: 14px; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <h1>செந்தமிழ் மரபு — AI பரிசோதகர்</h1>
+  <textarea id="inputBox" placeholder="தமிழ் அல்லது ஆங்கில உரையை உள்ளிடவும்"></textarea>
+  <button type="button" onclick="runAnalysis()">பரிசோதி</button>
+  <div id="output" class="card" hidden></div>
+  <script src="./citaivu_linter.js"></script>
+  <script>
+    function runAnalysis() {
+      const text = document.getElementById("inputBox").value;
+      const findings = SenthamilCitaivuLinter.lintText(text);
+      const output = document.getElementById("output");
+      output.hidden = false;
+      output.textContent = findings.length
+        ? findings.map(finding => `${finding.code}: ${finding.message}`).join("\n")
+        : "நூல் மரபுச் சிறப்பு";
+    }
+  </script>
+</body>
+</html>

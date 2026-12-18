@@ -51,11 +51,51 @@
 | `scripts/` | நூல் உருவாக்கல், சோதனை, தொகுப்பு |
 | `sources/` | உரை மூலக் கோப்புகள், முன்னுரைப் பகுதிகள் |
 | `senthamil_marabu/` | Python தொகுப்பு — தரவு, இலக்கணம், யாப்பு, குறியாக்கம் |
+| `lean/lakefile.lean` | தூய Lean 4 நூற்பா அடுக்கு மற்றும் தனி Mathlib கணித அடுக்கு |
+| `lean/SenthamilMarabu/Maiyam.lean` | நூற்பா வகைகள், துணிவு மற்றும் பொது தரவு அமைப்பு |
+| `lean/SenthamilMarabu/NoolCorpus/` | ஒவ்வொரு ஓத்துக்கும் `data_v2/` + `pothu/`-இலிருந்து உருவாகும் Lean module |
+| `lean/SenthamilMarabu/MuzhuNool.lean` | ஓத்து modules பட்டியல் மற்றும் 1,602 பதிவெண்ணிக்கைச் சான்று |
 | `app/`, `index.html` | தேடிப் படிக்கும் செயலி |
 | `karuvi/` | நூல்வழிச் சோதனை இணையப் பக்கம் |
 | `kuriyaakkam/`, `orunguri/` | மரபுக் குறியாக்கம், நூல் வழி ஒருங்குறி மாதிரி |
 | `docs/` | தரவு அகராதி, தரவு அட்டை |
 | `book/` | அச்சு, மின்னூல் வடிவமைப்பு (எழுத்துரு: Noto, OFL) |
+
+## ஒருங்கிணைந்த AI &amp; மொழிபெயர்ப்புப் பொறி (v6)
+
+`senthamil_marabu` தொகுப்பில் தொல்காப்பிய-அடிப்படையிலான பின்வரும் v6 கருவிகளும் சேர்க்கப்பட்டுள்ளன:
+
+- `BilingualEngine` — இருமொழிக் கணிப்பு, வேற்றுமை மற்றும் மரபு சார்ந்த பதில்
+- `CitaivuLinter` — மரபியல் 10 சிதைவுகள் மற்றும் 32 உத்தி தணிக்கை
+- `SeyaliTranslator` — SVO/SOV மாற்றத் திட்டம், வெளிப்புற மொழிபெயர்ப்பு தணிக்கை
+- `UniversalTranslator` — 14+ மொழி வகைப்பாடுகள் மற்றும் பயன்பாட்டுத் துறைகள்
+- `BookGapDetector` — 27 இயல்கள் முழுமைத் தணிக்கை
+- `InputInspector` / `CreativeStudio` — உள்ளீடு சீரமைப்பு, கவிதை மற்றும் கட்டுரை தணிக்கை
+- `UnifiedAIConsole` / CLI — ஒருங்கிணைந்த கட்டளை இடைமுகம்
+
+```bash
+python3 -m senthamil_marabu.cli kel "Rust Ownership"
+python3 -m senthamil_marabu.cli inspect "அவன் அங்கு சென்றான்"
+python3 -m unittest discover -s tests -v
+```
+
+கோப்பு இடம், மொழிபெயர்ப்பு விதிகள் மற்றும் ஒருங்கிணைப்புக்கான விவரங்கள்:
+
+- `V6_README.md`
+- `INTEGRATION_GUIDE.md`
+- `docs/senthamil-marabu-all-rules-compendium.md`
+- `karuvi/studio_widget.html`
+
+## ஓலைச்சுவடி வார்ப்புரு & சரிபார்ப்பு
+
+- வார்ப்புரு: `karpanai/olai_chuvadi_template.md`
+- சரிபார்ப்புக் கருவி: `scripts/olai_validator.py`
+- உருவாக்கப்படும் JSON report: `data_v2/karpanai_olai_validation.json`
+
+```bash
+python3 scripts/olai_validator.py
+make olai
+```
 
 ## உருவாக்கல்
 
@@ -90,6 +130,16 @@ from senthamil_marabu import ilakkanam, yappu, kuri, orunguri
 - வடிவங்கள்: JSON Lines, CSV, SQLite (முழு உரைத் தேடலோடு)
 - எடுத்துக்காட்டு ஆய்வு: `examples/aayvu_eduthukkaattu.py` · சோதனை: `make test`
 - இணையக் கருவி: `karuvi/noolvazhi.html` (இலக்கணச் சரிபார்ப்பு, யாப்புச் சோதனை)
+
+### ஆய்வுக் கருவிகள் (நூல் விதி மட்டும்; வெளி AI இல்லை)
+
+| கருவி | செய்வது |
+|---|---|
+| `python lean/kattam.py` | 12 × 18 கணிதக் கட்டம் (`lean/TamilUyirmei.lean` பகுதி C-இன் Python நிறுவல்): மூலம் → (m, v) → மூலம் மாறாமை; மொழிமுதல், புள்ளியீறு, மெய்ம்மயக்கம் — karpanai அமைப்போடு வேறுபாடு 0; குற்றியலுகரம் — `kuri.saarbu_kuri`-யோடு 0; காலம் காக்கப்படுதல் — மாத்திரை 64,877.5 (குற்றியலுகரம் 1,853, குற்றியலிகரம் 2 அரை — எழு. 12, 34, 36); இட அச்சு (எழு. 89–97, 100) → `build/kattam.json` |
+| `python -m senthamil_marabu.ipa «உரை»` | எழுத்து → ஒலி இரு அடுக்கு: ஒலியன் /…/ நூல் மாத்திரையோடு (சார்பெழுத்து ½, மகரக் குறுக்கம் ¼) · ஒலி […] நவீன மாற்றொலி |
+| `python scripts/nool_kural.py ezhu.36` | நூற்பா விளக்கம் நூல் தரவிலிருந்தே (மூலம், பொருள், எடுத்துக்காட்டு, ஏது, உரை, உத்தி); குரல் உரை (எண் → எண்ணுப்பெயர்); `--koppu` PDF/TXT, `--varudi` வருடிய PDF (உள்ளூர் Tesseract); `--kural --veli-anumathi` இணையக் குரல் (உரியவர் ஒப்புதலுடன் மட்டும்) |
+| `python scripts/nool_unarvu.py --urai உரை.txt` | வாக்கிய வாரி மெய்ப்பாடு (பொருள். 247–255, நிலைக்களன் மூலச் சொல்லே), புறத்து முப்பத்திரண்டு (256), கலப்பு, இன்மைக் குறிப்பு; `--vina` வினாவிடை → CSV |
+| `python tamizh_kuriyiyal/varaivu/vithi_padi.py` | விதி மொழி படிப்பான்; `நிரப்பு_கணினி_வரைவு.விதி` (166 நூற்பா) — உரியவரின் வரைவு விதிகளோடு 1602/1602 |
 
 ## இணையத்திலும் தொலைபேசியிலும்
 

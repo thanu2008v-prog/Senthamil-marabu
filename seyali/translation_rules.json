@@ -1,0 +1,23 @@
+{
+  "syntax_rules": {
+    "en_to_ta": {
+      "branching": "SVO to SOV",
+      "prepositions_to_cases": {
+        "instrumental": {"prepositions": ["with", "by"], "number": 3, "case": "ஆறாம் வேற்றுமை / கொண்ட வேற்றுமை", "marker": "ஆல்/கொண்டு", "ref": "சொல். 62-83"},
+        "dative": {"prepositions": ["to", "for"], "number": 4, "case": "நான்காம் வேற்றுமை", "marker": "கு", "ref": "சொல். 62-83"},
+        "ablative": {"prepositions": ["from"], "number": 5, "case": "ஐந்தாம் வேற்றுமை", "marker": "இல்/இன்/இடமிருந்து", "ref": "சொல். 62-83"},
+        "locative": {"prepositions": ["in", "on", "at"], "number": 7, "case": "ஏழாம் வேற்றுமை", "marker": "இல்/உள்/மேல்", "ref": "சொல். 62-83"},
+        "genitive": {"prepositions": ["of"], "number": 6, "case": "அஃறிணை/உயர்திணை ஐந்தாம் வகை", "marker": "அது/இன்", "ref": "சொல். 62-83"},
+        "comparative": {"prepositions": ["than"], "number": 5, "case": "ஐந்தாம் வேற்றுமை", "marker": "விட", "ref": "சொல். 62-83"}
+      }
+    },
+    "ta_to_en": {"branching": "SOV to SVO"}
+  },
+  "pragmatic_registers": {
+    "iravin_kilavi_giving": {
+      "inferior_to_superior": {"verb": "ஈ", "register": "humble"},
+      "equal_to_equal": {"verb": "கொடுப்பேன்", "register": "equal"},
+      "superior_to_inferior": {"verb": "கொடு", "register": "formal"}
+    }
+  }
+}

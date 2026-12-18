@@ -1,0 +1,124 @@
+﻿குறிப்புள்ளி,எழுத்து,Unicode பெயர்,என் அமைப்பு,ஒப்பீடு
+U+0B82,ஂ,TAMIL SIGN ANUSVARA,—,இணை இல்லை — தமிழ் எழுத்து முறையில் இல்லை
+U+0B83,ஃ,TAMIL SIGN VISARGA,∴,நேர் (எழு. 2) — பெயர் வேறு
+U+0B85,அ,TAMIL LETTER A,x₁,உயிர் (நேர்)
+U+0B86,ஆ,TAMIL LETTER AA,x₂,உயிர் (நேர்)
+U+0B87,இ,TAMIL LETTER I,x₃,உயிர் (நேர்)
+U+0B88,ஈ,TAMIL LETTER II,x₄,உயிர் (நேர்)
+U+0B89,உ,TAMIL LETTER U,x₈,உயிர் (நேர்)
+U+0B8A,ஊ,TAMIL LETTER UU,x₉,உயிர் (நேர்)
+U+0B8E,எ,TAMIL LETTER E,x₅,உயிர் (நேர்)
+U+0B8F,ஏ,TAMIL LETTER EE,x₆,உயிர் (நேர்)
+U+0B90,ஐ,TAMIL LETTER AI,x₇,உயிர் (நேர்)
+U+0B92,ஒ,TAMIL LETTER O,x₁₀,உயிர் (நேர்)
+U+0B93,ஓ,TAMIL LETTER OO,x₁₁,உயிர் (நேர்)
+U+0B94,ஔ,TAMIL LETTER AU,x₁₂,உயிர் (நேர்)
+U+0B95,க,TAMIL LETTER KA,y₁x₁ (ẏ₁ புள்ளியோடு),மெய் / அகர உயிர்மெய் (நேர்)
+U+0B99,ங,TAMIL LETTER NGA,y₇x₁ (ẏ₇ புள்ளியோடு),மெய் / அகர உயிர்மெய் (நேர்)
+U+0B9A,ச,TAMIL LETTER CA,y₂x₁ (ẏ₂ புள்ளியோடு),மெய் / அகர உயிர்மெய் (நேர்)
+U+0B9C,ஜ,TAMIL LETTER JA,—,இணை இல்லை — கிரந்த எழுத்து; நூலின் 30 எழுத்துள் இல்லை (எழு. 1)
+U+0B9E,ஞ,TAMIL LETTER NYA,y₈x₁ (ẏ₈ புள்ளியோடு),மெய் / அகர உயிர்மெய் (நேர்)
+U+0B9F,ட,TAMIL LETTER TTA,y₃x₁ (ẏ₃ புள்ளியோடு),மெய் / அகர உயிர்மெய் (நேர்)
+U+0BA3,ண,TAMIL LETTER NNA,y₉x₁ (ẏ₉ புள்ளியோடு),மெய் / அகர உயிர்மெய் (நேர்)
+U+0BA4,த,TAMIL LETTER TA,y₄x₁ (ẏ₄ புள்ளியோடு),மெய் / அகர உயிர்மெய் (நேர்)
+U+0BA8,ந,TAMIL LETTER NA,y₁₀x₁ (ẏ₁₀ புள்ளியோடு),மெய் / அகர உயிர்மெய் (நேர்)
+U+0BA9,ன,TAMIL LETTER NNNA,y₁₂x₁ (ẏ₁₂ புள்ளியோடு),மெய் / அகர உயிர்மெய் (நேர்)
+U+0BAA,ப,TAMIL LETTER PA,y₅x₁ (ẏ₅ புள்ளியோடு),மெய் / அகர உயிர்மெய் (நேர்)
+U+0BAE,ம,TAMIL LETTER MA,y₁₁x₁ (ẏ₁₁ புள்ளியோடு),மெய் / அகர உயிர்மெய் (நேர்)
+U+0BAF,ய,TAMIL LETTER YA,y₁₃x₁ (ẏ₁₃ புள்ளியோடு),மெய் / அகர உயிர்மெய் (நேர்)
+U+0BB0,ர,TAMIL LETTER RA,y₁₄x₁ (ẏ₁₄ புள்ளியோடு),மெய் / அகர உயிர்மெய் (நேர்)
+U+0BB1,ற,TAMIL LETTER RRA,y₆x₁ (ẏ₆ புள்ளியோடு),மெய் / அகர உயிர்மெய் (நேர்)
+U+0BB2,ல,TAMIL LETTER LA,y₁₅x₁ (ẏ₁₅ புள்ளியோடு),மெய் / அகர உயிர்மெய் (நேர்)
+U+0BB3,ள,TAMIL LETTER LLA,y₁₈x₁ (ẏ₁₈ புள்ளியோடு),மெய் / அகர உயிர்மெய் (நேர்)
+U+0BB4,ழ,TAMIL LETTER LLLA,y₁₇x₁ (ẏ₁₇ புள்ளியோடு),மெய் / அகர உயிர்மெய் (நேர்)
+U+0BB5,வ,TAMIL LETTER VA,y₁₆x₁ (ẏ₁₆ புள்ளியோடு),மெய் / அகர உயிர்மெய் (நேர்)
+U+0BB6,ஶ,TAMIL LETTER SHA,—,இணை இல்லை — கிரந்த எழுத்து; நூலின் 30 எழுத்துள் இல்லை (எழு. 1)
+U+0BB7,ஷ,TAMIL LETTER SSA,—,இணை இல்லை — கிரந்த எழுத்து; நூலின் 30 எழுத்துள் இல்லை (எழு. 1)
+U+0BB8,ஸ,TAMIL LETTER SA,—,இணை இல்லை — கிரந்த எழுத்து; நூலின் 30 எழுத்துள் இல்லை (எழு. 1)
+U+0BB9,ஹ,TAMIL LETTER HA,—,இணை இல்லை — கிரந்த எழுத்து; நூலின் 30 எழுத்துள் இல்லை (எழு. 1)
+U+0BBE,ா,TAMIL VOWEL SIGN AA,xⱼ (j = 2) உயிர்மெய்யில்,"உயிர்க் குறி (நேர், எழு. 17)"
+U+0BBF,ி,TAMIL VOWEL SIGN I,xⱼ (j = 3) உயிர்மெய்யில்,"உயிர்க் குறி (நேர், எழு. 17)"
+U+0BC0,ீ,TAMIL VOWEL SIGN II,xⱼ (j = 4) உயிர்மெய்யில்,"உயிர்க் குறி (நேர், எழு. 17)"
+U+0BC1,ு,TAMIL VOWEL SIGN U,xⱼ (j = 8) உயிர்மெய்யில்,"உயிர்க் குறி (நேர், எழு. 17)"
+U+0BC2,ூ,TAMIL VOWEL SIGN UU,xⱼ (j = 9) உயிர்மெய்யில்,"உயிர்க் குறி (நேர், எழு. 17)"
+U+0BC6,ெ,TAMIL VOWEL SIGN E,xⱼ (j = 5) உயிர்மெய்யில்,"உயிர்க் குறி (நேர், எழு. 17)"
+U+0BC7,ே,TAMIL VOWEL SIGN EE,xⱼ (j = 6) உயிர்மெய்யில்,"உயிர்க் குறி (நேர், எழு. 17)"
+U+0BC8,ை,TAMIL VOWEL SIGN AI,xⱼ (j = 7) உயிர்மெய்யில்,"உயிர்க் குறி (நேர், எழு. 17)"
+U+0BCA,ொ,TAMIL VOWEL SIGN O,xⱼ (j = 10) உயிர்மெய்யில்,"உயிர்க் குறி (நேர், எழு. 17)"
+U+0BCB,ோ,TAMIL VOWEL SIGN OO,xⱼ (j = 11) உயிர்மெய்யில்,"உயிர்க் குறி (நேர், எழு. 17)"
+U+0BCC,ௌ,TAMIL VOWEL SIGN AU,xⱼ (j = 12) உயிர்மெய்யில்,"உயிர்க் குறி (நேர், எழு. 17)"
+U+0BCD,்,TAMIL SIGN VIRAMA,ẏ (புள்ளி),நேர் (எழு. 15)
+U+0BD0,ௐ,TAMIL OM,—,இணை இல்லை — குறியீட்டுச் சொல்
+U+0BD7,ௗ,TAMIL AU LENGTH MARK,x₁₂-இன் கூறு,ஔ = ெ + ௗ (NFC இணைக்கும்)
+U+0BE6,௦,TAMIL DIGIT ZERO,—,இணை இல்லை — என் எண் உருவில் சுழியம் இல்லை (மரபு எண்ணும் அப்படியே)
+U+0BE7,௧,TAMIL DIGIT ONE,ε₁,எண் (நேர்)
+U+0BE8,௨,TAMIL DIGIT TWO,ε₂,எண் (நேர்)
+U+0BE9,௩,TAMIL DIGIT THREE,ε₃,எண் (நேர்)
+U+0BEA,௪,TAMIL DIGIT FOUR,ε₄,எண் (நேர்)
+U+0BEB,௫,TAMIL DIGIT FIVE,ε₅,எண் (நேர்)
+U+0BEC,௬,TAMIL DIGIT SIX,ε₆,எண் (நேர்)
+U+0BED,௭,TAMIL DIGIT SEVEN,ε₇,எண் (நேர்)
+U+0BEE,௮,TAMIL DIGIT EIGHT,ε₈,எண் (நேர்)
+U+0BEF,௯,TAMIL DIGIT NINE,ε₉,எண் (நேர்)
+U+0BF0,௰,TAMIL NUMBER TEN,Π,எண் அடி (நேர்)
+U+0BF1,௱,TAMIL NUMBER ONE HUNDRED,Ν,எண் அடி (நேர்)
+U+0BF2,௲,TAMIL NUMBER ONE THOUSAND,Α,எண் அடி (நேர்)
+U+0BF3,௳,TAMIL DAY SIGN,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+0BF4,௴,TAMIL MONTH SIGN,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+0BF5,௵,TAMIL YEAR SIGN,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+0BF6,௶,TAMIL DEBIT SIGN,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+0BF7,௷,TAMIL CREDIT SIGN,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+0BF8,௸,TAMIL AS ABOVE SIGN,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+0BF9,௹,TAMIL RUPEE SIGN,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+0BFA,௺,TAMIL NUMBER SIGN,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FC0,𑿀,TAMIL FRACTION ONE THREE-HUNDRED-AND-TWENTIETH,—,இணை இல்லை — பின்ன எண் (என் எண் அமைப்பு முழு எண் மட்டும்)
+U+11FC1,𑿁,TAMIL FRACTION ONE ONE-HUNDRED-AND-SIXTIETH,—,இணை இல்லை — பின்ன எண் (என் எண் அமைப்பு முழு எண் மட்டும்)
+U+11FC2,𑿂,TAMIL FRACTION ONE EIGHTIETH,—,இணை இல்லை — பின்ன எண் (என் எண் அமைப்பு முழு எண் மட்டும்)
+U+11FC3,𑿃,TAMIL FRACTION ONE SIXTY-FOURTH,—,இணை இல்லை — பின்ன எண் (என் எண் அமைப்பு முழு எண் மட்டும்)
+U+11FC4,𑿄,TAMIL FRACTION ONE FORTIETH,—,இணை இல்லை — பின்ன எண் (என் எண் அமைப்பு முழு எண் மட்டும்)
+U+11FC5,𑿅,TAMIL FRACTION ONE THIRTY-SECOND,—,இணை இல்லை — பின்ன எண் (என் எண் அமைப்பு முழு எண் மட்டும்)
+U+11FC6,𑿆,TAMIL FRACTION THREE EIGHTIETHS,—,இணை இல்லை — பின்ன எண் (என் எண் அமைப்பு முழு எண் மட்டும்)
+U+11FC7,𑿇,TAMIL FRACTION THREE SIXTY-FOURTHS,—,இணை இல்லை — பின்ன எண் (என் எண் அமைப்பு முழு எண் மட்டும்)
+U+11FC8,𑿈,TAMIL FRACTION ONE TWENTIETH,—,இணை இல்லை — பின்ன எண் (என் எண் அமைப்பு முழு எண் மட்டும்)
+U+11FC9,𑿉,TAMIL FRACTION ONE SIXTEENTH-1,—,இணை இல்லை — பின்ன எண் (என் எண் அமைப்பு முழு எண் மட்டும்)
+U+11FCA,𑿊,TAMIL FRACTION ONE SIXTEENTH-2,—,இணை இல்லை — பின்ன எண் (என் எண் அமைப்பு முழு எண் மட்டும்)
+U+11FCB,𑿋,TAMIL FRACTION ONE TENTH,—,இணை இல்லை — பின்ன எண் (என் எண் அமைப்பு முழு எண் மட்டும்)
+U+11FCC,𑿌,TAMIL FRACTION ONE EIGHTH,—,இணை இல்லை — பின்ன எண் (என் எண் அமைப்பு முழு எண் மட்டும்)
+U+11FCD,𑿍,TAMIL FRACTION THREE TWENTIETHS,—,இணை இல்லை — பின்ன எண் (என் எண் அமைப்பு முழு எண் மட்டும்)
+U+11FCE,𑿎,TAMIL FRACTION THREE SIXTEENTHS,—,இணை இல்லை — பின்ன எண் (என் எண் அமைப்பு முழு எண் மட்டும்)
+U+11FCF,𑿏,TAMIL FRACTION ONE FIFTH,—,இணை இல்லை — பின்ன எண் (என் எண் அமைப்பு முழு எண் மட்டும்)
+U+11FD0,𑿐,TAMIL FRACTION ONE QUARTER,¼ மாத்திரை,அளவுக் குறியாகப் பயன்படுத்தலாம் (மகரக் குறுக்கம் — எழு. 13)
+U+11FD1,𑿑,TAMIL FRACTION ONE HALF-1,½ மாத்திரை,"அளவுக் குறியாகப் பயன்படுத்தலாம் (மெய், சார்பு — எழு. 11, 12)"
+U+11FD2,𑿒,TAMIL FRACTION ONE HALF-2,½ மாத்திரை,"அளவுக் குறியாகப் பயன்படுத்தலாம் (மெய், சார்பு — எழு. 11, 12)"
+U+11FD3,𑿓,TAMIL FRACTION THREE QUARTERS,—,இணை இல்லை — பின்ன எண் (என் எண் அமைப்பு முழு எண் மட்டும்)
+U+11FD4,𑿔,TAMIL FRACTION DOWNSCALING FACTOR KIIZH,—,இணை இல்லை — பின்ன எண் (என் எண் அமைப்பு முழு எண் மட்டும்)
+U+11FD5,𑿕,TAMIL SIGN NEL,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FD6,𑿖,TAMIL SIGN CEVITU,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FD7,𑿗,TAMIL SIGN AAZHAAKKU,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FD8,𑿘,TAMIL SIGN UZHAKKU,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FD9,𑿙,TAMIL SIGN MUUVUZHAKKU,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FDA,𑿚,TAMIL SIGN KURUNI,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FDB,𑿛,TAMIL SIGN PATHAKKU,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FDC,𑿜,TAMIL SIGN MUKKURUNI,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FDD,𑿝,TAMIL SIGN KAACU,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FDE,𑿞,TAMIL SIGN PANAM,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FDF,𑿟,TAMIL SIGN PON,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FE0,𑿠,TAMIL SIGN VARAAKAN,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FE1,𑿡,TAMIL SIGN PAARAM,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FE2,𑿢,TAMIL SIGN KUZHI,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FE3,𑿣,TAMIL SIGN VELI,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FE4,𑿤,TAMIL WET CULTIVATION SIGN,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FE5,𑿥,TAMIL DRY CULTIVATION SIGN,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FE6,𑿦,TAMIL LAND SIGN,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FE7,𑿧,TAMIL SALT PAN SIGN,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FE8,𑿨,TAMIL TRADITIONAL CREDIT SIGN,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FE9,𑿩,TAMIL TRADITIONAL NUMBER SIGN,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FEA,𑿪,TAMIL CURRENT SIGN,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FEB,𑿫,TAMIL AND ODD SIGN,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FEC,𑿬,TAMIL SPENT SIGN,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FED,𑿭,TAMIL TOTAL SIGN,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FEE,𑿮,TAMIL IN POSSESSION SIGN,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FEF,𑿯,TAMIL STARTING FROM SIGN,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FF0,𑿰,TAMIL SIGN MUTHALIYA,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FF1,𑿱,TAMIL SIGN VAKAIYARAA,—,இணை இல்லை — நாள் / பணம் / அளவை / கணக்குக் குறி
+U+11FFF,𑿿,TAMIL PUNCTUATION END OF TEXT,'.' நூற்பா முடிவு,பயன்படுத்தலாம் (பொருள். 471)

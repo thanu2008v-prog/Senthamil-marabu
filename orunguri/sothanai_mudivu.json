@@ -4,11 +4,11 @@
  "cp": {
   "unicode_tamil": 110342,
   "model_tamil": 105583,
-  "unicode_utf8": 346661,
-  "model_utf8": 332384
+  "unicode_utf8": 346675,
+  "model_utf8": 332398
  },
- "words": 5145,
- "order_same_position": 511,
+ "words": 5144,
+ "order_same_position": 513,
  "order_examples": [
   {
    "pair": [

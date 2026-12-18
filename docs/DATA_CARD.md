@@ -2,7 +2,7 @@
 
 *An English summary for researchers. The book itself and all commentary are in Tamil.*
 
-**What it is.** All 1602 sutras of the Tolkappiyam (Ezhuthu 483, Sol 463, Porul 656), each with a new commentary written in the structure the Tolkappiyam itself prescribes for commentary (Porul 645–650): *kaandigai* (meaning, reason, internal examples), *urai* (rule/exception, connections, counter-question) and a single *thunivu* (conclusion) with a three-way status: stated in the text (1386), not settled by the text (215), not in the text (1). The only authority used is the text itself; no later commentator is cited.
+**What it is.** All 1602 sutras of the Tolkappiyam (Ezhuthu 483, Sol 463, Porul 656), each with a new commentary written in the structure the Tolkappiyam itself prescribes for commentary (Porul 645–650): *kaandigai* (meaning, reason, internal examples), *urai* (rule/exception, connections, counter-question) and a single *thunivu* (conclusion) with a three-way status: stated in the text (1388), not settled by the text (213), not in the text (1). The only authority used is the text itself; no later commentator is cited.
 
 **Formats.** JSON Lines (`senthamil_marabu/data/sutras.jsonl`, schema in `schema/sutra.v2.schema.json`), CSV (`build/sutras_v2.csv`), SQLite with full-text search (`build/senthamil_v2.db`), Frictionless `datapackage.json`. Field definitions: `docs/TARAVU.md`.
 

@@ -115,3 +115,46 @@ theorem pairs_435 : choose2 30 = 435 ∧ choose2 30 = choose2 12 + choose2 18 + 
 
 /-- சமச்சீர் S₆³ × S₅ × S₇ (வல்லினம்/மெல்லினம்/இடையினம் 6 ஆறு; குறில் 5; நெடில் 7) -/
 theorem symmetry_order : 720 ^ 3 * 120 * 5040 = 225740390400000 := by decide
+
+/-! ## பகுதி C — 12 × 18 கட்டத்தில் நூல் விதிகள் (எண்ணால் மட்டும்)
+  (0, v) உயிர் · (m, 0) மெய் · (m, v) உயிர்மெய் · (0, 0) ஆய்தம்.
+  எழுத்துப் பொறியோடு எல்லாப் புள்ளியிலும் ஒப்பீடு: senthamil_ds/kattam.py (வேறுபாடு 0). -/
+
+def val (m : Nat) : Bool := m == 1 || m == 3 || m == 5 || m == 7 || m == 9 || m == 17
+def mel (m : Nat) : Bool := m == 2 || m == 4 || m == 6 || m == 8 || m == 10 || m == 18
+
+/-- மொழிமுதல் (எழு. 59–62) -/
+def muthal (m v : Nat) : Bool :=
+  if v == 0 then false
+  else if m == 0 then true
+  else if m == 1 || m == 7 || m == 8 || m == 9 || m == 10 then true
+  else if m == 3 then !(v == 1 || v == 9 || v == 12)
+  else if m == 14 then !(v == 5 || v == 6 || v == 10 || v == 11)
+  else if m == 4 then v == 2 || v == 7 || v == 10
+  else if m == 11 then v == 2
+  else false
+
+/-- புள்ளியீறு (எழு. 78): ஞ ண ந ம ன ய ர ல வ ழ ள -/
+def eeruMei (m : Nat) : Bool := !val m && m != 2
+
+/-- கட்டப் புள்ளிகள்: 13 × 19 = 247 = ஆய்தம் 1 + உயிர் 12 + மெய் 18 + உயிர்மெய் 216 -/
+theorem points_247 : 19 * 13 = 247 ∧ 1 + 12 + 18 + 216 = 247 := by decide
+
+/-- மொழிமுதலாகும் உயிர்மெய் 81 (216-இல் 3/8); உயிருடன் 93 -/
+theorem muthal_81 :
+    (pairs.filter (fun p => muthal p.1 p.2)).length = 81 ∧
+    (V.filter (fun v => muthal 0 v)).length = 12 := by native_decide
+
+/-- மெய் மொழிமுதல் ஆகாது -/
+theorem mei_not_initial : (M.filter (fun m => muthal m 0)).length = 0 := by native_decide
+
+/-- புள்ளியீறு 11 மெய் (எழு. 78 «அப்பதினொன்றே») -/
+theorem eeru_11 : (M.filter eeruMei).length = 11 := by native_decide
+
+/-- வல்லினம் எதுவும் புள்ளியீறு ஆகாது; ஙகரம் தவிர மெல்லினம் எல்லாம் ஆகும் -/
+theorem eeru_val_mel :
+    (M.filter (fun m => val m && eeruMei m)).length = 0 ∧
+    (M.filter (fun m => mel m && !eeruMei m)) = [2] := by native_decide
+
+/-- இன இணை: ஒவ்வொரு வல்லினம் m-க்கும் மெல்லினம் m + 1 (க-ங, ச-ஞ, ட-ண, த-ந, ப-ம, ற-ன; எழு. 19–21, 89–97) -/
+theorem inam_pair : (M.filter val).all (fun m => mel (m + 1)) = true := by native_decide
